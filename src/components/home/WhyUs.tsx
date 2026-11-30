@@ -76,10 +76,10 @@ export function WhyUs() {
           </Link>
         </div>
 
-        <div className="grid gap-4 sm:grid-cols-2">
-          <div className="rounded-2xl border border-white/10 bg-white/5 p-6 backdrop-blur">
+        <div className="grid grid-cols-2 gap-3 sm:gap-4">
+          <div className="rounded-2xl border border-white/10 bg-white/5 p-4 backdrop-blur sm:p-6">
             <Users className="h-6 w-6 text-gold-400" />
-            <p className="mt-4 font-display text-4xl font-semibold text-white">
+            <p className="mt-4 font-display text-2xl font-semibold text-white sm:text-4xl">
               23,000+
             </p>
             <p className="mt-1 text-sm font-semibold text-navy-100">
@@ -91,9 +91,9 @@ export function WhyUs() {
             </p>
           </div>
 
-          <div className="rounded-2xl border border-gold-400/30 bg-gold-500 p-6 text-navy-950">
+          <div className="rounded-2xl border border-gold-400/30 bg-gold-500 p-4 text-navy-950 sm:p-6">
             <BadgeCheck className="h-6 w-6" />
-            <p className="mt-4 font-display text-4xl font-semibold">Free</p>
+            <p className="mt-4 font-display text-2xl font-semibold sm:text-4xl">Free</p>
             <p className="mt-1 text-sm font-bold">Demo class</p>
             <p className="mt-2 text-xs leading-relaxed text-navy-900/80">
               Meet the tutor, judge the teaching, then decide. No advance
@@ -101,8 +101,8 @@ export function WhyUs() {
             </p>
           </div>
 
-          <div className="rounded-2xl border border-white/10 bg-white/5 p-6 backdrop-blur">
-            <span className="font-display text-3xl font-semibold text-gold-400">
+          <div className="rounded-2xl border border-white/10 bg-white/5 p-4 backdrop-blur sm:p-6">
+            <span className="font-display text-xl font-semibold text-gold-400 sm:text-3xl">
               30 min
             </span>
             <p className="mt-2 text-sm font-bold text-white">
@@ -114,8 +114,8 @@ export function WhyUs() {
             </p>
           </div>
 
-          <div className="rounded-2xl border border-white/10 bg-white/5 p-6 backdrop-blur">
-            <span className="font-display text-3xl font-semibold text-gold-400">
+          <div className="rounded-2xl border border-white/10 bg-white/5 p-4 backdrop-blur sm:p-6">
+            <span className="font-display text-xl font-semibold text-gold-400 sm:text-3xl">
               6 cities
             </span>
             <p className="mt-2 text-sm font-bold text-white">

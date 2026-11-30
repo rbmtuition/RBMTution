@@ -1,16 +1,10 @@
 "use client";
 
-import { usePathname } from "next/navigation";
-import { FileText, MessageCircle, Phone, Search } from "lucide-react";
+import { MessageCircle, Phone, Search } from "lucide-react";
 import { siteConfig } from "@/data/site";
-import { webContact } from "@/data/webSolutions";
 import { EnquireLink } from "@/components/ui/EnquireLink";
 
 export function StickyMobileBar() {
-  const pathname = usePathname();
-  const isWebSolutions = pathname.startsWith("/web-solutions");
-  const whatsapp = isWebSolutions ? webContact.whatsapp : siteConfig.whatsapp;
-
   return (
     <nav
       aria-label="Quick contact"
@@ -25,7 +19,7 @@ export function StickyMobileBar() {
           <span className="text-[10px] font-bold">Call</span>
         </a>
         <a
-          href={whatsapp}
+          href={siteConfig.whatsapp}
           target="_blank"
           rel="noopener noreferrer"
           className="flex flex-col items-center justify-center gap-0.5 rounded-xl py-1.5 text-green-700"
@@ -33,23 +27,13 @@ export function StickyMobileBar() {
           <MessageCircle className="h-5 w-5" />
           <span className="text-[10px] font-bold">WhatsApp</span>
         </a>
-        {isWebSolutions ? (
-          <EnquireLink
-            href="#web-enquiry"
-            className="flex flex-col items-center justify-center gap-0.5 rounded-xl bg-teal-500 py-1.5 text-navy-950"
-          >
-            <FileText className="h-5 w-5" />
-            <span className="text-[10px] font-bold">Get a quote</span>
-          </EnquireLink>
-        ) : (
-          <EnquireLink
-            href="/#enquire"
-            className="flex flex-col items-center justify-center gap-0.5 rounded-xl bg-gold-500 py-1.5 text-navy-950"
-          >
-            <Search className="h-5 w-5" />
-            <span className="text-[10px] font-bold">Find a tutor</span>
-          </EnquireLink>
-        )}
+        <EnquireLink
+          href="/#enquire"
+          className="flex flex-col items-center justify-center gap-0.5 rounded-xl bg-gold-500 py-1.5 text-navy-950"
+        >
+          <Search className="h-5 w-5" />
+          <span className="text-[10px] font-bold">Find a tutor</span>
+        </EnquireLink>
       </div>
     </nav>
   );

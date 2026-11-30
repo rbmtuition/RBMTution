@@ -3,14 +3,12 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { MouseEvent, ReactNode } from "react";
-import { trackEvent } from "@/lib/analytics";
 
 type EnquireLinkProps = {
   href?: string;
   className?: string;
   children: ReactNode;
   onNavigate?: () => void;
-  prefillPackage?: string;
 };
 
 export function EnquireLink({
@@ -18,7 +16,6 @@ export function EnquireLink({
   className,
   children,
   onNavigate,
-  prefillPackage,
 }: EnquireLinkProps) {
   const pathname = usePathname();
 
@@ -29,29 +26,6 @@ export function EnquireLink({
     if (!rawHash) return;
 
     const targetPath = rawPath || pathname;
-
-    if (prefillPackage) {
-      trackEvent("package_cta_click", {
-        package: prefillPackage,
-        page_path: pathname,
-        destination: targetPath,
-      });
-
-      window.dispatchEvent(
-        new CustomEvent("rbm:package-prefill", {
-          detail: prefillPackage,
-        }),
-      );
-
-      if (targetPath !== pathname) {
-        try {
-          window.sessionStorage.setItem(
-            "rbm-web-package-prefill",
-            prefillPackage,
-          );
-        } catch {}
-      }
-    }
 
     if (targetPath !== pathname) return;
 

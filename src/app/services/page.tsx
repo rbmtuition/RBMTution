@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ServiceCard } from "@/components/cards/ServiceCard";
+import { DigitalSolutionsCards } from "@/components/home/DigitalSolutionsCta";
 import { FinalCta } from "@/components/home/FinalCta";
 import { PageHero } from "@/components/page/PageHero";
 import { StepsGrid } from "@/components/page/StepsGrid";
@@ -72,11 +73,13 @@ export default function ServicesPage() {
             title="Pick a format, not a package"
             description="Mix services as your child's needs change. Every option starts with a free demo and a clear study plan."
           />
-          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-8 grid grid-cols-2 gap-3 sm:mt-10 sm:gap-5 lg:grid-cols-4">
             {services.map((service) => (
               <ServiceCard key={service.slug} service={service} />
             ))}
           </div>
+
+          <DigitalSolutionsCards />
 
           <div className="mt-16">
             <h2 className="text-2xl font-semibold sm:text-[1.7rem]">

@@ -247,17 +247,19 @@ export default function AboutPage() {
             title="How we vet and match tutors"
             description="A shortlist is not a match. Every tutor goes through these checks before a family sees the recommendation."
           />
-          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-8 grid grid-cols-2 gap-3 sm:mt-10 sm:gap-4 lg:grid-cols-4">
             {vetting.map(({ icon: Icon, title, description }) => (
               <div
                 key={title}
-                className="rounded-2xl border border-navy-100 bg-white p-5"
+                className="rounded-2xl border border-navy-100 bg-white p-4 sm:p-5"
               >
-                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-navy-900 text-gold-400">
-                  <Icon className="h-5 w-5" />
+                <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-navy-900 text-gold-400 sm:h-10 sm:w-10 sm:rounded-xl">
+                  <Icon className="h-4 w-4 sm:h-5 sm:w-5" />
                 </span>
-                <h3 className="mt-4 text-base font-bold">{title}</h3>
-                <p className="mt-2 text-[13px] leading-relaxed text-muted">
+                <h3 className="mt-3 text-sm font-bold sm:mt-4 sm:text-base">
+                  {title}
+                </h3>
+                <p className="mt-1.5 text-xs leading-relaxed text-muted sm:mt-2 sm:text-[13px]">
                   {description}
                 </p>
               </div>
@@ -273,14 +275,16 @@ export default function AboutPage() {
             title="What every family should expect"
             description="These are not extras. They are the baseline we hold ourselves to, whether the class happens at home or online."
           />
-          <div className="grid gap-3 sm:grid-cols-2">
+          <div className="grid grid-cols-2 gap-3">
             {standards.map((item) => (
               <div
                 key={item.title}
-                className="rounded-xl border border-navy-100 bg-white p-4"
+                className="rounded-xl border border-navy-100 bg-white p-3.5 sm:p-4"
               >
-                <p className="text-sm font-bold text-navy-900">{item.title}</p>
-                <p className="mt-1.5 text-[13px] leading-relaxed text-muted">
+                <p className="text-xs font-bold text-navy-900 sm:text-sm">
+                  {item.title}
+                </p>
+                <p className="mt-1.5 text-xs leading-relaxed text-muted sm:text-[13px]">
                   {item.description}
                 </p>
               </div>
@@ -406,23 +410,25 @@ export default function AboutPage() {
             <div className="relative grid gap-6 lg:grid-cols-[1fr_auto] lg:items-center">
               <div>
                 <p className="text-[10px] font-extrabold tracking-[0.22em] text-teal-300 uppercase">
-                  RBM Web Solutions
+                  RBM Digital Solution
                 </p>
                 <h2 className="mt-2 text-2xl leading-tight font-semibold text-white sm:text-3xl">
-                  Need a website for your school, coaching centre or business?
+                  Need a product, not a tutor?
                 </h2>
                 <p className="mt-3 max-w-2xl text-sm leading-relaxed text-navy-200">
-                  We also design and build fast, mobile-first websites, with
-                  fixed packages, clear timelines and support after launch.
+                  RBM Digital Solution builds SaaS MVPs, ERP portals and
+                  SEO-safe Next.js migrations for founders and teams.
                 </p>
               </div>
-              <Link
-                href="/web-solutions"
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-teal-500 px-6 py-3 text-sm font-bold text-navy-950 transition hover:bg-teal-400"
+              <a
+                href={siteConfig.webSolutionsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-teal-400 px-6 py-3 text-sm font-bold text-navy-950 transition hover:bg-teal-300"
               >
-                Explore web solutions
+                Visit RBM Digital Solution
                 <ArrowRight className="h-4 w-4" />
-              </Link>
+              </a>
             </div>
           </div>
         </div>

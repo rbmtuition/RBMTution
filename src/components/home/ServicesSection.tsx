@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { ServiceCard } from "@/components/cards/ServiceCard";
+import { DigitalSolutionsBanner } from "@/components/home/DigitalSolutionsCta";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { services } from "@/data/services";
 
@@ -20,11 +21,12 @@ export function ServicesSection() {
           </Link>
         </div>
 
-        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-8 grid grid-cols-2 gap-3 sm:mt-10 sm:gap-4 lg:grid-cols-4">
           {services.map((service) => (
             <ServiceCard key={service.slug} service={service} />
           ))}
         </div>
+        <DigitalSolutionsBanner />
       </div>
     </section>
   );

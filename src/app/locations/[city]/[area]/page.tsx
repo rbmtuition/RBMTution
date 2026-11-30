@@ -7,6 +7,7 @@ import { FinalCta } from "@/components/home/FinalCta";
 import { DetailShell } from "@/components/page/DetailShell";
 import { PageHero } from "@/components/page/PageHero";
 import { QuickFactsCard } from "@/components/page/QuickFactsCard";
+import { SidebarNavCard } from "@/components/page/SidebarNavCard";
 import { FaqList } from "@/components/ui/FaqList";
 import { courses } from "@/data/courses";
 import { cities, getArea, getCity, locationImage } from "@/data/locations";
@@ -162,6 +163,18 @@ export default async function AreaPage({ params }: Props) {
       <DetailShell
         sidebar={
           <>
+            <SidebarNavCard
+              title={`Explore ${city.name} areas`}
+              parent={{
+                label: `${city.name} areas`,
+                href: `/locations/${city.slug}`,
+              }}
+              items={city.areas.map((item) => ({
+                label: item.name,
+                href: `/locations/${city.slug}/${item.slug}`,
+              }))}
+              currentHref={path}
+            />
             <QuickFactsCard
               items={[
                 { label: "Locality", value: area.name },

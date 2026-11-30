@@ -14,7 +14,6 @@ import {
   MessageCircle,
   Phone,
   ShieldCheck,
-  Sparkles,
   X,
 } from "lucide-react";
 import { courses } from "@/data/courses";
@@ -22,7 +21,6 @@ import { cities, popularAreas } from "@/data/locations";
 import { services } from "@/data/services";
 import { siteConfig } from "@/data/site";
 import { subjects } from "@/data/subjects";
-import { webContact } from "@/data/webSolutions";
 import { cn } from "@/lib/utils";
 
 type MenuKey = "courses" | "services" | "locations" | "subjects";
@@ -86,22 +84,11 @@ const navOrder: Array<{ label: string; href: string; menu?: MenuKey }> = [
   { label: "About", href: "/about" },
   { label: "Blog", href: "/blog" },
   { label: "Contact", href: "/contact" },
-  { label: "Join as Tutor", href: "/tutor-registration" },
-];
-
-const webNav = [
-  { label: "Services", href: "/web-solutions#services" },
-  { label: "Process", href: "/web-solutions#process" },
-  { label: "Packages", href: "/web-solutions#pricing" },
-  { label: "FAQs", href: "/web-solutions#faqs" },
-  { label: "RBM Tuition", href: "/" },
+  { label: "Join as Tutor", href: "/tutor-registration#tutor-application-form" },
 ];
 
 export function Header() {
   const pathname = usePathname();
-  const isWebSolutions = pathname.startsWith("/web-solutions");
-  const webCtaClass =
-    "inline-flex items-center justify-center gap-2 rounded-full bg-teal-500 px-5 py-2.5 text-[13px] font-bold whitespace-nowrap text-navy-950 transition hover:bg-teal-400";
   const [openMenu, setOpenMenu] = useState<MenuKey | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -144,73 +131,41 @@ export function Header() {
     };
   }, [mobileOpen]);
 
+  const pathOf = (href: string) => href.split("#")[0];
   const isActive = (href: string) =>
-    href === "/" ? pathname === "/" : pathname.startsWith(href);
+    pathOf(href) === "/"
+      ? pathname === "/"
+      : pathname.startsWith(pathOf(href));
+  const isCurrent = (href: string) => pathname === pathOf(href);
 
   return (
     <>
       <div className="relative z-50 bg-navy-950 text-white">
         <div className="container-site flex h-9 items-center justify-between gap-3 text-[11px] font-semibold">
           <p className="flex items-center gap-1.5 text-navy-100">
-            {isWebSolutions ? (
-              <Sparkles className="h-3.5 w-3.5 text-teal-300" />
-            ) : (
-              <ShieldCheck className="h-3.5 w-3.5 text-gold-400" />
-            )}
-            {isWebSolutions ? (
-              <>
-                <span className="hidden sm:inline">
-                  Fixed-price websites from ₹9,999 · by RBM Tuition
-                </span>
-                <span className="sm:hidden">Websites from ₹9,999</span>
-              </>
-            ) : (
-              <>
-                <span className="hidden sm:inline">
-                  ISO 9001:2015 certified · 23,000+ verified tutors
-                </span>
-                <span className="sm:hidden">23,000+ verified tutors</span>
-              </>
-            )}
+            <ShieldCheck className="h-3.5 w-3.5 text-gold-400" />
+            <span className="hidden sm:inline">
+              ISO 9001:2015 certified · 23,000+ verified tutors
+            </span>
+            <span className="sm:hidden">23,000+ verified tutors</span>
           </p>
           <div className="flex items-center gap-4">
             <span className="hidden items-center gap-1.5 text-navy-200 md:flex">
-              <Clock
-                className={cn(
-                  "h-3.5 w-3.5",
-                  isWebSolutions ? "text-teal-300" : "text-gold-400",
-                )}
-              />
-              {isWebSolutions ? "Reply within 1 business day" : siteConfig.hours}
+              <Clock className="h-3.5 w-3.5 text-gold-400" />
+              {siteConfig.hours}
             </span>
             <a
               href={siteConfig.emailHref}
-              className={cn(
-                "hidden items-center gap-1.5 text-navy-200 transition sm:flex",
-                isWebSolutions ? "hover:text-teal-300" : "hover:text-gold-300",
-              )}
+              className="hidden items-center gap-1.5 text-navy-200 transition hover:text-gold-300 sm:flex"
             >
-              <Mail
-                className={cn(
-                  "h-3.5 w-3.5",
-                  isWebSolutions ? "text-teal-300" : "text-gold-400",
-                )}
-              />
+              <Mail className="h-3.5 w-3.5 text-gold-400" />
               {siteConfig.email}
             </a>
             <a
               href={siteConfig.phoneHref}
-              className={cn(
-                "flex items-center gap-1.5",
-                isWebSolutions ? "text-teal-200" : "text-gold-300",
-              )}
+              className="flex items-center gap-1.5 text-gold-300"
             >
-              <Phone
-                className={cn(
-                  "h-3.5 w-3.5",
-                  isWebSolutions ? "text-teal-300" : "text-gold-400",
-                )}
-              />
+              <Phone className="h-3.5 w-3.5 text-gold-400" />
               {siteConfig.phone}
             </a>
           </div>
@@ -224,16 +179,11 @@ export function Header() {
         )}
       >
         <div className="container-site flex h-[4.6rem] items-center justify-between gap-4">
-          <Link
-            href={isWebSolutions ? "/web-solutions" : "/"}
-            className="flex items-center gap-2.5"
-          >
+          <Link href="/" className="flex items-center gap-2.5">
             <span className="relative flex h-11 w-11 overflow-hidden rounded-xl ring-1 ring-navy-900/10">
               <Image
                 src="/rbm-mark.png"
-                alt={
-                  isWebSolutions ? "RBM Web Solutions logo" : "RBM Tuition logo"
-                }
+                alt="RBM Tuition logo"
                 fill
                 priority
                 sizes="44px"
@@ -241,58 +191,24 @@ export function Header() {
               />
             </span>
             <span className="leading-none">
-              {isWebSolutions ? (
-                <>
-                  <span className="block font-display text-[1.22rem] font-semibold tracking-tight text-navy-900">
-                      RBM <span className="text-teal-700">Web Solutions</span>
-                  </span>
-                  <span className="mt-1 block text-[9px] font-extrabold tracking-[0.16em] text-muted uppercase">
-                    by RBM Tuition · Delhi NCR
-                  </span>
-                </>
-              ) : (
-                <>
-                  <span className="block font-display text-[1.35rem] font-semibold tracking-tight text-navy-900">
-                    RBM{" "}
-                    <span className="text-gold-600">
-                      Tuition
-                      <sup className="ml-0.5 align-super text-[0.45em] font-semibold">
-                        ™
-                      </sup>
-                    </span>
-                  </span>
-                  <span className="mt-1 block text-[9px] font-extrabold tracking-[0.16em] text-muted uppercase">
-                    Delhi NCR · Home &amp; Online
-                  </span>
-                </>
-              )}
+              <span className="block font-display text-[1.35rem] font-semibold tracking-tight text-navy-900">
+                RBM{" "}
+                <span className="text-gold-600">
+                  Tuition
+                  <sup className="ml-0.5 align-super text-[0.45em] font-semibold">
+                    ™
+                  </sup>
+                </span>
+              </span>
+              <span className="mt-1 block text-[9px] font-extrabold tracking-[0.16em] text-muted uppercase">
+                Delhi NCR · Home &amp; Online
+              </span>
             </span>
           </Link>
 
           <div ref={navRef} className="hidden items-center gap-1 xl:flex">
             <nav aria-label="Primary" className="flex items-center gap-1">
-              {isWebSolutions ? (
-                webNav.map((item) =>
-                  item.href.includes("#") ? (
-                    <a
-                      key={item.href}
-                      href={item.href}
-                      className="inline-flex items-center rounded-full px-3 py-2 text-[13px] font-bold whitespace-nowrap text-navy-900 transition hover:bg-cream hover:text-teal-700"
-                    >
-                      {item.label}
-                    </a>
-                  ) : (
-                    <Link
-                      key={item.href}
-                      href={item.href}
-                      className="ml-1 inline-flex items-center rounded-full border border-navy-100 px-3 py-2 text-[13px] font-bold whitespace-nowrap text-navy-700 transition hover:border-teal-200 hover:bg-teal-50 hover:text-teal-800"
-                    >
-                      {item.label}
-                    </Link>
-                  ),
-                )
-              ) : (
-                navOrder.map((item) => {
+              {navOrder.map((item) => {
                 const active = isActive(item.href);
 
                 if (!item.menu) {
@@ -465,35 +381,23 @@ export function Header() {
                     </div>
                   </div>
                 );
-              })
-              )}
+              })}
             </nav>
           </div>
 
           <div className="hidden items-center gap-2.5 lg:flex">
             <a
               href={siteConfig.phoneHref}
-              className={cn(
-                "inline-flex h-10 w-10 items-center justify-center rounded-full border border-navy-100 text-navy-900 transition",
-                isWebSolutions
-                  ? "hover:border-teal-400 hover:text-teal-700"
-                  : "hover:border-gold-400 hover:text-gold-700",
-              )}
+              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-navy-100 text-navy-900 transition hover:border-gold-400 hover:text-gold-700"
               aria-label={`Call ${siteConfig.phone}`}
             >
               <Phone className="h-4 w-4" />
             </a>
             <EnquireLink
-              href={
-                isWebSolutions ? "/web-solutions#web-enquiry" : "/#enquire"
-              }
-              className={
-                isWebSolutions
-                  ? webCtaClass
-                  : "btn-gold px-5 py-2.5 text-[13px]"
-              }
+              href="/#enquire"
+              className="btn-gold px-5 py-2.5 text-[13px]"
             >
-                {isWebSolutions ? "Get a quote" : "Book Free Demo"}
+              Book Free Demo
             </EnquireLink>
           </div>
 
@@ -525,7 +429,7 @@ export function Header() {
           >
             <div className="flex items-center justify-between border-b border-slate-100 px-5 py-4">
               <Link
-                href={isWebSolutions ? "/web-solutions" : "/"}
+                href="/"
                 className="flex items-center gap-2.5"
                 onClick={() => setMobileOpen(false)}
               >
@@ -538,26 +442,15 @@ export function Header() {
                     className="object-cover"
                   />
                 </span>
-                {isWebSolutions ? (
-                  <span className="leading-tight">
-                    <span className="block font-display text-xl font-semibold text-navy-900">
-                    RBM <span className="text-teal-700">Web Solutions</span>
-                    </span>
-                    <span className="mt-0.5 block text-[8px] font-extrabold tracking-[0.16em] text-muted uppercase">
-                      by RBM Tuition
-                    </span>
+                <span className="font-display text-xl font-semibold text-navy-900">
+                  RBM{" "}
+                  <span className="text-gold-600">
+                    Tuition
+                    <sup className="ml-0.5 align-super text-[0.45em] font-semibold">
+                      ™
+                    </sup>
                   </span>
-                ) : (
-                  <span className="font-display text-xl font-semibold text-navy-900">
-                    RBM{" "}
-                    <span className="text-gold-600">
-                      Tuition
-                      <sup className="ml-0.5 align-super text-[0.45em] font-semibold">
-                        ™
-                      </sup>
-                    </span>
-                  </span>
-                )}
+                </span>
               </Link>
               <button
                 type="button"
@@ -570,44 +463,7 @@ export function Header() {
             </div>
 
             <div className="flex-1 overflow-y-auto px-5 py-3">
-              {isWebSolutions ? (
-                <nav aria-label="Web solutions">
-                  {webNav.map((item) =>
-                    item.href.includes("#") ? (
-                      <a
-                        key={item.href}
-                        href={item.href}
-                        onClick={() => setMobileOpen(false)}
-                        className="flex items-center justify-between border-b border-slate-100 py-3.5 text-sm font-bold text-navy-900"
-                      >
-                        {item.label}
-                        <ChevronDown className="h-4 w-4 -rotate-90 text-teal-600" />
-                      </a>
-                    ) : (
-                      <Link
-                        key={item.href}
-                        href={item.href}
-                        onClick={() => setMobileOpen(false)}
-                        className="flex items-center justify-between border-b border-slate-100 py-3.5 text-sm font-bold text-navy-600"
-                      >
-                        {item.label}
-                        <ArrowRight className="h-4 w-4 text-teal-600" />
-                      </Link>
-                    ),
-                  )}
-                  <a
-                    href={webContact.whatsapp}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={() => setMobileOpen(false)}
-                    className="mt-5 flex items-center justify-center gap-2 rounded-full bg-teal-50 px-4 py-3 text-sm font-bold text-teal-800 ring-1 ring-teal-100"
-                  >
-                    <MessageCircle className="h-4 w-4" />
-                    Ask on WhatsApp
-                  </a>
-                </nav>
-              ) : (
-                <nav aria-label="Mobile primary">
+              <nav aria-label="Mobile primary">
                 <Link
                   href="/"
                   onClick={() => setMobileOpen(false)}
@@ -626,61 +482,68 @@ export function Header() {
                   ["courses", "services", "locations", "subjects"] as MenuKey[]
                 ).map((key) => {
                   const menu = megaMenus[key];
+                  const parentActive = isActive(menu.allHref);
+                  const parentCurrent = isCurrent(menu.allHref);
                   return (
                     <details
                       key={key}
-                      open={isActive(menu.allHref)}
+                      open={parentActive}
                       className="group border-b border-slate-100"
                     >
                       <summary
+                        aria-current={
+                          parentCurrent
+                            ? "page"
+                            : parentActive
+                              ? "location"
+                              : undefined
+                        }
                         className={cn(
-                          "flex cursor-pointer list-none items-center justify-between py-3 text-sm font-bold [&::-webkit-details-marker]:hidden",
-                          isActive(menu.allHref)
-                            ? "bg-gold-100 text-navy-900"
-                            : "text-navy-900",
+                          "flex cursor-pointer list-none items-center justify-between border-l-4 py-3 pr-3 pl-2.5 text-sm font-bold [&::-webkit-details-marker]:hidden",
+                          parentActive
+                            ? "border-gold-500 bg-gold-100 text-navy-900"
+                            : "border-transparent text-navy-900",
                         )}
                       >
                         {menu.title}
                         <ChevronDown
                           className={cn(
                             "h-4 w-4 transition group-open:rotate-180",
-                            isActive(menu.allHref)
-                              ? "text-gold-700"
-                              : "text-muted",
+                            parentActive ? "text-gold-700" : "text-muted",
                           )}
                         />
                       </summary>
                       <div className="grid grid-cols-2 gap-1 pb-3">
-                        {menu.links.map((link) => (
-                          <Link
-                            key={link.href}
-                            href={link.href}
-                            onClick={() => setMobileOpen(false)}
-                            className={cn(
-                              "rounded-lg bg-cream/70 px-2.5 py-2 text-[12px] leading-snug font-semibold text-navy-900",
-                              pathname === link.href &&
-                                "bg-gold-100 font-bold ring-1 ring-gold-300",
-                            )}
-                            aria-current={
-                              pathname === link.href ? "page" : undefined
-                            }
-                          >
-                            {link.label}
-                          </Link>
-                        ))}
+                        {menu.links.map((link) => {
+                          const selected = isCurrent(link.href);
+                          return (
+                            <Link
+                              key={link.href}
+                              href={link.href}
+                              onClick={() => setMobileOpen(false)}
+                              className={cn(
+                                "rounded-lg px-2.5 py-2 text-[12px] leading-snug transition",
+                                selected
+                                  ? "bg-navy-900 font-bold text-white"
+                                  : "bg-cream/70 font-semibold text-navy-900 hover:bg-gold-100",
+                              )}
+                              aria-current={selected ? "page" : undefined}
+                            >
+                              {link.label}
+                            </Link>
+                          );
+                        })}
                       </div>
                       <Link
                         href={menu.allHref}
                         onClick={() => setMobileOpen(false)}
                         className={cn(
                           "mb-3 inline-flex items-center gap-1 text-[12px] font-bold",
-                          pathname === menu.allHref
+                          parentCurrent
                             ? "rounded-full bg-navy-900 px-2.5 py-1 text-white"
                             : "text-gold-700",
                         )}
-                        aria-current={
-                          pathname === menu.allHref ? "page" : undefined
-                        }
+                        aria-current={parentCurrent ? "page" : undefined}
                       >
                         {menu.allLabel}
                         <ArrowRight className="h-3 w-3" />
@@ -693,38 +556,41 @@ export function Header() {
                   { label: "About", href: "/about" },
                   { label: "Blog", href: "/blog" },
                   { label: "Contact", href: "/contact" },
-  { label: "Join as Tutor", href: "/tutor-registration" },
-                ].map((item) => (
-                  <Link
-                    key={item.href}
-                    href={item.href}
-                    onClick={() => setMobileOpen(false)}
-                    className={cn(
-                      "block border-b border-slate-100 py-3 text-sm font-bold",
-                      isActive(item.href)
-                        ? "bg-navy-900 text-white"
-                        : "text-navy-900",
-                    )}
-                    aria-current={
-                      pathname === item.href ? "page" : undefined
-                    }
-                  >
-                    {item.label}
-                  </Link>
-                ))}
-                </nav>
-              )}
+                  { label: "Join as Tutor", href: "/tutor-registration#tutor-application-form" },
+                ].map((item) => {
+                  const current = isCurrent(item.href);
+                  const active = isActive(item.href);
+                  return (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      onClick={() => setMobileOpen(false)}
+                      className={cn(
+                        "block border-b border-l-4 border-slate-100 py-3 pr-3 pl-2.5 text-sm font-bold",
+                        current
+                          ? "border-navy-900 bg-navy-900 text-white"
+                          : active
+                            ? "border-gold-500 bg-gold-50 text-gold-700"
+                            : "border-transparent text-navy-900",
+                      )}
+                      aria-current={
+                        current ? "page" : active ? "location" : undefined
+                      }
+                    >
+                      {item.label}
+                    </Link>
+                  );
+                })}
+              </nav>
             </div>
 
             <div className="space-y-2 border-t border-slate-100 px-5 py-4">
               <EnquireLink
-                href={
-                  isWebSolutions ? "/web-solutions#web-enquiry" : "/#enquire"
-                }
+                href="/#enquire"
                 onNavigate={() => setMobileOpen(false)}
-                className={cn("w-full", isWebSolutions ? webCtaClass : "btn-gold")}
+                className="btn-gold w-full"
               >
-              {isWebSolutions ? "Get a quote" : "Book Free Demo"}
+                Book Free Demo
               </EnquireLink>
               <div className="grid grid-cols-2 gap-2">
                 <a href={siteConfig.phoneHref} className="btn-navy">
@@ -732,7 +598,7 @@ export function Header() {
                   Call
                 </a>
                 <a
-                  href={isWebSolutions ? webContact.whatsapp : siteConfig.whatsapp}
+                  href={siteConfig.whatsapp}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="btn-outline"

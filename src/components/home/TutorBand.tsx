@@ -33,7 +33,10 @@ export function TutorBand() {
             </div>
 
             <div className="flex flex-col gap-2.5 sm:flex-row lg:flex-col">
-              <Link href="/tutor-registration" className="btn-gold">
+              <Link
+                href="/tutor-registration#tutor-application-form"
+                className="btn-gold"
+              >
                 Apply as a tutor
                 <ArrowRight className="h-4 w-4" />
               </Link>

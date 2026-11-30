@@ -9,6 +9,7 @@ import { FinalCta } from "@/components/home/FinalCta";
 import { DetailShell } from "@/components/page/DetailShell";
 import { PageHero } from "@/components/page/PageHero";
 import { QuickFactsCard } from "@/components/page/QuickFactsCard";
+import { SidebarNavCard } from "@/components/page/SidebarNavCard";
 import { StepsGrid } from "@/components/page/StepsGrid";
 import { FaqList } from "@/components/ui/FaqList";
 import { courses, featuredCourses } from "@/data/courses";
@@ -134,6 +135,15 @@ export default async function ServicePage({ params }: Props) {
       <DetailShell
         sidebar={
           <>
+            <SidebarNavCard
+              title="Related services"
+              parent={{ label: "services", href: "/services" }}
+              items={services.map((item) => ({
+                label: item.shortName,
+                href: `/services/${item.slug}`,
+              }))}
+              currentHref={path}
+            />
             <QuickFactsCard
               items={[
                 { label: "Format", value: service.shortName },

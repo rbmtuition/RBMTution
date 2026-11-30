@@ -1,7 +1,6 @@
 import { classOptions } from "@/data/courses";
 import { cities } from "@/data/locations";
 import { subjectOptions } from "@/data/subjects";
-import { webPackageOptions, webProjectTypes } from "@/data/webSolutions";
 import {
   enquiryBoardOptions,
   enquiryBoardRequiredFor,
@@ -20,16 +19,14 @@ import {
   normalizeHttpUrl,
   normalizeName,
   normalizePhone,
-  validateBusiness,
   validateEmail,
   validateMessage,
   validateName,
   validateOptionalResume,
   validatePhone,
-  validateWebsite,
 } from "@/lib/validation";
 
-export type FormType = "enquiry" | "tutor" | "web";
+export type FormType = "enquiry" | "tutor";
 
 type Body = Record<string, unknown>;
 
@@ -37,18 +34,6 @@ export type PayloadBuild = {
   errors: Record<string, string>;
   payload: Record<string, string> | null;
 };
-
-const attributionKeys = [
-  "UTM source",
-  "UTM medium",
-  "UTM campaign",
-  "UTM content",
-  "UTM term",
-  "Google click ID",
-  "Meta click ID",
-  "Referrer",
-  "Landing page",
-] as const;
 
 function text(value: unknown) {
   return typeof value === "string" ? value : "";
@@ -98,18 +83,6 @@ function sourceLabel(value: unknown, fallback: string) {
     .trim()
     .slice(0, FIELD_LIMITS.source);
   return source || fallback;
-}
-
-function addAttribution(payload: Record<string, string>, value: unknown) {
-  if (!value || typeof value !== "object" || Array.isArray(value)) return;
-  const attribution = value as Record<string, unknown>;
-
-  for (const key of attributionKeys) {
-    const entry = attribution[key];
-    if (typeof entry === "string" && entry.trim()) {
-      payload[key] = entry.trim().slice(0, FIELD_LIMITS.url);
-    }
-  }
 }
 
 export function buildEnquiryPayload(body: Body): PayloadBuild {
@@ -334,92 +307,10 @@ export function buildTutorPayload(body: Body): PayloadBuild {
   };
 }
 
-export function buildWebPayload(body: Body): PayloadBuild {
-  const errors: Record<string, string> = {};
-  const name = normalizeName(text(body.name));
-  const phone = text(body.phone).trim();
-  const email = text(body.email).trim();
-  const business = text(body.business).trim();
-  const website = text(body.website).trim();
-  const projectType = text(body.projectType).trim();
-  const packageInterest =
-    text(body.packageInterest).trim() || "Not sure yet";
-  const details = text(body.details).trim();
-
-  const nameError = validateName(name);
-  if (nameError) errors.name = nameError;
-
-  const phoneError = validatePhone(phone);
-  if (phoneError) errors.phone = phoneError;
-
-  const emailError = validateEmail(email, true);
-  if (emailError) errors.email = emailError;
-
-  const businessError = validateBusiness(business);
-  if (businessError) errors.business = businessError;
-
-  if (!isOption(webProjectTypes, projectType)) {
-    errors.projectType = "Select the type of project.";
-  }
-
-  if (!isOption(webPackageOptions, packageInterest)) {
-    errors.packageInterest = "Select a valid package interest.";
-  }
-
-  if (details.length < 20) {
-    errors.details = "Add at least 20 characters about your project.";
-  } else if (details.length > FIELD_LIMITS.message) {
-    errors.details = `Keep the details under ${FIELD_LIMITS.message} characters.`;
-  }
-
-  const websiteRequired =
-    projectType === "Website redesign" ||
-    projectType === "Maintenance / care plan";
-  const websiteError = validateWebsite(website, websiteRequired);
-  if (websiteError) errors.website = websiteError;
-
-  if (!boolean(body.consent)) {
-    errors.consent = "Please confirm before submitting your request.";
-  }
-
-  if (Object.keys(errors).length > 0) {
-    return { errors, payload: null };
-  }
-
-  const normalizedWebsite = website
-    ? normalizeHttpUrl(website) ?? ""
-    : "";
-  const payload: Record<string, string> = {
-    subject: `New web solutions enquiry — ${projectType} — ${name}`,
-    from_name: "RBM Web Solutions website",
-    name,
-    phone: normalizePhone(phone),
-    "Phone as entered": phone,
-    "Contact email": email,
-    replyto: email,
-    "Business name": business,
-    "Current website": normalizedWebsite || "Not provided",
-    "Project type": projectType,
-    "Package interest": packageInterest,
-    "Project details": details,
-    "Free website review": boolean(body.reviewRequested)
-      ? "Requested — 20-minute review"
-      : "Not requested",
-    Consent: "Yes",
-    Source: "Website — RBM Web Solutions form",
-    Page: pagePath(body.page, "/web-solutions"),
-  };
-
-  addAttribution(payload, body.attribution);
-
-  return { errors, payload };
-}
-
 export function buildFormPayload(
   type: FormType,
   body: Body,
 ): PayloadBuild {
   if (type === "enquiry") return buildEnquiryPayload(body);
-  if (type === "tutor") return buildTutorPayload(body);
-  return buildWebPayload(body);
+  return buildTutorPayload(body);
 }

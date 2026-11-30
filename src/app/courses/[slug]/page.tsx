@@ -8,6 +8,7 @@ import { FinalCta } from "@/components/home/FinalCta";
 import { DetailShell } from "@/components/page/DetailShell";
 import { PageHero } from "@/components/page/PageHero";
 import { QuickFactsCard } from "@/components/page/QuickFactsCard";
+import { SidebarNavCard } from "@/components/page/SidebarNavCard";
 import { StepsGrid } from "@/components/page/StepsGrid";
 import { FaqList } from "@/components/ui/FaqList";
 import { courses, getCourse, getCourseImage } from "@/data/courses";
@@ -109,6 +110,15 @@ export default async function CoursePage({ params }: Props) {
       <DetailShell
         sidebar={
           <>
+            <SidebarNavCard
+              title="Related courses"
+              parent={{ label: "courses", href: "/courses" }}
+              items={courses.map((item) => ({
+                label: item.shortName,
+                href: `/courses/${item.slug}`,
+              }))}
+              currentHref={path}
+            />
             <QuickFactsCard
               items={[
                 { label: "Classes", value: course.label },

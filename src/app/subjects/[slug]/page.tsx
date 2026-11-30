@@ -8,6 +8,7 @@ import { FinalCta } from "@/components/home/FinalCta";
 import { DetailShell } from "@/components/page/DetailShell";
 import { PageHero } from "@/components/page/PageHero";
 import { QuickFactsCard } from "@/components/page/QuickFactsCard";
+import { SidebarNavCard } from "@/components/page/SidebarNavCard";
 import { FaqList } from "@/components/ui/FaqList";
 import { getCourse } from "@/data/courses";
 import { subjectDetails } from "@/data/detailContent";
@@ -139,6 +140,15 @@ export default async function SubjectPage({ params }: Props) {
       <DetailShell
         sidebar={
           <>
+            <SidebarNavCard
+              title="Related subjects"
+              parent={{ label: "subjects", href: "/subjects" }}
+              items={subjects.map((item) => ({
+                label: item.name,
+                href: `/subjects/${item.slug}`,
+              }))}
+              currentHref={path}
+            />
             <QuickFactsCard
               items={[
                 { label: "Subject", value: subject.name },

@@ -23,7 +23,7 @@ export function LocationsSection() {
           </Link>
         </div>
 
-        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-8 grid grid-cols-2 gap-3 sm:mt-10 sm:gap-5 lg:grid-cols-3">
           {cities.map((city) => (
             <LocationCard key={city.slug} city={city} />
           ))}

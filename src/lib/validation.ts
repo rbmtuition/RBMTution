@@ -1,11 +1,7 @@
-import {
-  currentWebsiteRequiredFor,
-  enquiryBoardRequiredFor,
-} from "@/lib/formOptions";
+import { enquiryBoardRequiredFor } from "@/lib/formOptions";
 
 export const FIELD_LIMITS = {
   name: 80,
-  business: 120,
   message: 500,
   url: 300,
   email: 254,
@@ -88,20 +84,6 @@ export function normalizeHttpUrl(value: string, addProtocol = true) {
   }
 }
 
-export function validateWebsite(value: string, required = false) {
-  const website = value.trim();
-
-  if (!website) {
-    return required
-      ? "Enter your current website for redesign or maintenance."
-      : undefined;
-  }
-  if (website.length > FIELD_LIMITS.url || !normalizeHttpUrl(website)) {
-    return "Enter a valid website such as example.com.";
-  }
-  return undefined;
-}
-
 export function validateOptionalResume(value: string) {
   const url = value.trim();
 
@@ -117,22 +99,6 @@ export function validateMessage(value: string) {
     return `Keep the message under ${FIELD_LIMITS.message} characters.`;
   }
   return undefined;
-}
-
-export function validateBusiness(value: string) {
-  const business = value.trim();
-
-  if (!business) {
-    return "Enter your business or institute name.";
-  }
-  if (business.length > FIELD_LIMITS.business) {
-    return `Keep the name under ${FIELD_LIMITS.business} characters.`;
-  }
-  return undefined;
-}
-
-export function websiteIsRequired(projectType: string) {
-  return currentWebsiteRequiredFor(projectType);
 }
 
 export function boardIsRequired(classLevel: string) {

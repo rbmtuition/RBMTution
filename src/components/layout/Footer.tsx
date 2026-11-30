@@ -236,15 +236,20 @@ export function Footer() {
             <Link href="/terms" className="hover:text-gold-300">
               Terms &amp; Conditions
             </Link>
-            <Link href="/tutor-registration" className="hover:text-gold-300">
+            <Link
+              href="/tutor-registration#tutor-application-form"
+              className="hover:text-gold-300"
+            >
               Apply as a tutor
             </Link>
-            <Link
-              href="/web-solutions"
+            <a
+              href={siteConfig.webSolutionsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
               className="font-bold text-teal-300 hover:text-teal-200"
             >
-              Web Solutions
-            </Link>
+              RBM Digital Solution
+            </a>
             <Link href="/payment" className="hover:text-gold-300">
               Pay Fees
             </Link>

@@ -2,6 +2,7 @@ export const siteConfig = {
   name: "RBM Tuition",
   legalName: "RBM Home Tuition",
   url: "https://rbmtuition.com",
+  webSolutionsUrl: "https://www.rbmdigitalsolution.com",
   tagline: "Right teacher. Right guidance. Bright future.",
   description:
     "Find verified home and online tutors in Delhi, Noida, Greater Noida, Gurgaon, Ghaziabad and Faridabad. Personalised tuition for Nursery to Class 12, all boards, plus JEE, NEET and CUET preparation.",

@@ -20,7 +20,7 @@ export function SubjectsSection() {
           </Link>
         </div>
 
-        <div className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-8 grid grid-cols-2 gap-2 sm:mt-10 sm:gap-3 lg:grid-cols-4">
           {subjects.map((subject) => (
             <SubjectCard key={subject.slug} subject={subject} />
           ))}

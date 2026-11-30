@@ -90,10 +90,3 @@ const boardRequiredClasses = [
 export function enquiryBoardRequiredFor(classLevel: string) {
   return boardRequiredClasses.includes(classLevel);
 }
-
-export function currentWebsiteRequiredFor(projectType: string) {
-  return (
-    projectType === "Website redesign" ||
-    projectType === "Maintenance / care plan"
-  );
-}

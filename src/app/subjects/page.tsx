@@ -75,7 +75,7 @@ export default function SubjectsPage() {
             title="Find support for the paper that needs it"
             description="Subject specialists for senior classes, all-subject tutors for younger students."
           />
-          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-8 grid grid-cols-2 gap-3 sm:mt-10 sm:gap-5 lg:grid-cols-3">
             {subjects.map((subject) => (
               <SubjectCard key={subject.slug} subject={subject} />
             ))}

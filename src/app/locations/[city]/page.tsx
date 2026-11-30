@@ -7,6 +7,7 @@ import { FinalCta } from "@/components/home/FinalCta";
 import { DetailShell } from "@/components/page/DetailShell";
 import { PageHero } from "@/components/page/PageHero";
 import { QuickFactsCard } from "@/components/page/QuickFactsCard";
+import { SidebarNavCard } from "@/components/page/SidebarNavCard";
 import { FaqList } from "@/components/ui/FaqList";
 import { EnquireLink } from "@/components/ui/EnquireLink";
 import { courses } from "@/data/courses";
@@ -133,6 +134,15 @@ export default async function CityPage({ params }: Props) {
       <DetailShell
         sidebar={
           <>
+            <SidebarNavCard
+              title="Explore cities"
+              parent={{ label: "locations", href: "/locations" }}
+              items={cities.map((item) => ({
+                label: item.name,
+                href: `/locations/${item.slug}`,
+              }))}
+              currentHref={path}
+            />
             <QuickFactsCard
               items={[
                 { label: "City", value: city.name },

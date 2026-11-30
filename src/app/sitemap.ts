@@ -4,7 +4,6 @@ import { courses } from "@/data/courses";
 import { cities } from "@/data/locations";
 import { services } from "@/data/services";
 import { subjects } from "@/data/subjects";
-import { webNiches } from "@/data/webNiches";
 import { absoluteUrl } from "@/lib/seo";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -52,12 +51,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: buildDate,
       changeFrequency: "monthly",
       priority: 0.8,
-    },
-    {
-      url: absoluteUrl("/web-solutions"),
-      lastModified: buildDate,
-      changeFrequency: "monthly",
-      priority: 0.7,
     },
     {
       url: absoluteUrl("/blog"),
@@ -135,13 +128,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.7,
   }));
 
-  const webNicheRoutes: MetadataRoute.Sitemap = webNiches.map((niche) => ({
-    url: absoluteUrl(`/web-solutions/${niche.slug}`),
-    lastModified: buildDate,
-    changeFrequency: "monthly",
-    priority: 0.7,
-  }));
-
   return [
     ...staticRoutes,
     ...courseRoutes,
@@ -150,6 +136,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...cityRoutes,
     ...areaRoutes,
     ...blogRoutes,
-    ...webNicheRoutes,
   ];
 }

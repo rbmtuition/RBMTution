@@ -200,7 +200,9 @@ export default function TutorRegistrationPage() {
             </div>
           </aside>
 
-          <TutorRegistrationForm />
+          <div id="tutor-application-form" className="scroll-mt-24">
+            <TutorRegistrationForm />
+          </div>
         </div>
       </section>
     </>

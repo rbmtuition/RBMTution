@@ -125,8 +125,8 @@ export default function ContactPage() {
 
       <section className="section-pad">
         <div className="container-site grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:items-start lg:gap-12">
-          <div className="space-y-4">
-            <div>
+          <div className="grid grid-cols-2 gap-3 sm:gap-4">
+            <div className="col-span-2">
               <h2 className="text-2xl font-semibold sm:text-[1.7rem]">
                 Talk to a real person
               </h2>
@@ -138,19 +138,19 @@ export default function ContactPage() {
 
             <a
               href={siteConfig.phoneHref}
-              className="flex items-start gap-3 rounded-xl border border-navy-100 bg-white p-4 transition hover:border-gold-300 hover:bg-cream/50"
+              className="flex h-full flex-col gap-2.5 rounded-xl border border-navy-100 bg-white p-3 transition hover:border-gold-300 hover:bg-cream/50 sm:flex-row sm:items-start sm:gap-3 sm:p-4"
             >
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-navy-900 text-gold-400">
-                <Phone className="h-5 w-5" />
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg sm:h-10 sm:w-10 bg-navy-900 text-gold-400">
+                <Phone className="h-4 w-4 sm:h-5 sm:w-5" />
               </span>
-              <span>
-                <span className="block text-[10px] font-extrabold tracking-[0.16em] text-muted uppercase">
+              <span className="min-w-0">
+                <span className="block text-[9px] font-extrabold tracking-[0.12em] text-muted uppercase sm:text-[10px] sm:tracking-[0.16em]">
                   Student enquiries
                 </span>
-                <span className="mt-0.5 block text-base font-bold text-navy-900">
+                <span className="mt-0.5 block text-[13px] leading-snug font-bold break-words text-navy-900 sm:text-base">
                   {siteConfig.phone}
                 </span>
-                <span className="mt-0.5 block text-xs text-muted">
+                <span className="mt-0.5 block text-[11px] text-muted sm:text-xs">
                   Call or WhatsApp
                 </span>
               </span>
@@ -158,19 +158,19 @@ export default function ContactPage() {
 
             <a
               href={siteConfig.tutorPhoneHref}
-              className="flex items-start gap-3 rounded-xl border border-navy-100 bg-white p-4 transition hover:border-gold-300 hover:bg-cream/50"
+              className="flex h-full flex-col gap-2.5 rounded-xl border border-navy-100 bg-white p-3 transition hover:border-gold-300 hover:bg-cream/50 sm:flex-row sm:items-start sm:gap-3 sm:p-4"
             >
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-gold-100 text-navy-900">
-                <GraduationCap className="h-5 w-5" />
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg sm:h-10 sm:w-10 bg-gold-100 text-navy-900">
+                <GraduationCap className="h-4 w-4 sm:h-5 sm:w-5" />
               </span>
-              <span>
-                <span className="block text-[10px] font-extrabold tracking-[0.16em] text-muted uppercase">
+              <span className="min-w-0">
+                <span className="block text-[9px] font-extrabold tracking-[0.12em] text-muted uppercase sm:text-[10px] sm:tracking-[0.16em]">
                   Tutor applications
                 </span>
-                <span className="mt-0.5 block text-base font-bold text-navy-900">
+                <span className="mt-0.5 block text-[13px] leading-snug font-bold break-words text-navy-900 sm:text-base">
                   {siteConfig.tutorPhone}
                 </span>
-                <span className="mt-0.5 block text-xs text-muted">
+                <span className="mt-0.5 block text-[11px] text-muted sm:text-xs">
                   Teachers joining the network
                 </span>
               </span>
@@ -178,16 +178,16 @@ export default function ContactPage() {
 
             <a
               href={siteConfig.emailHref}
-              className="flex items-start gap-3 rounded-xl border border-navy-100 bg-white p-4 transition hover:border-gold-300 hover:bg-cream/50"
+              className="flex h-full flex-col gap-2.5 rounded-xl border border-navy-100 bg-white p-3 transition hover:border-gold-300 hover:bg-cream/50 sm:flex-row sm:items-start sm:gap-3 sm:p-4"
             >
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-navy-50 text-navy-800">
-                <Mail className="h-5 w-5" />
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg sm:h-10 sm:w-10 bg-navy-50 text-navy-800">
+                <Mail className="h-4 w-4 sm:h-5 sm:w-5" />
               </span>
-              <span>
-                <span className="block text-[10px] font-extrabold tracking-[0.16em] text-muted uppercase">
+              <span className="min-w-0">
+                <span className="block text-[9px] font-extrabold tracking-[0.12em] text-muted uppercase sm:text-[10px] sm:tracking-[0.16em]">
                   Email
                 </span>
-                <span className="mt-0.5 block text-base font-bold text-navy-900">
+                <span className="mt-0.5 block text-[13px] leading-snug font-bold break-all text-navy-900 sm:text-base">
                   {siteConfig.email}
                 </span>
               </span>
@@ -195,30 +195,30 @@ export default function ContactPage() {
 
             <Link
               href="/payment"
-              className="flex items-start gap-3 rounded-xl border border-gold-200 bg-gold-50 p-4 transition hover:border-gold-400 hover:bg-gold-100"
+              className="flex h-full flex-col gap-2.5 rounded-xl border border-gold-200 bg-gold-50 p-3 transition hover:border-gold-400 hover:bg-gold-100 sm:flex-row sm:items-start sm:gap-3 sm:p-4"
             >
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-gold-400 text-navy-950">
-                <CreditCard className="h-5 w-5" />
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg sm:h-10 sm:w-10 bg-gold-400 text-navy-950">
+                <CreditCard className="h-4 w-4 sm:h-5 sm:w-5" />
               </span>
               <span>
-                <span className="block text-[10px] font-extrabold tracking-[0.16em] text-gold-800 uppercase">
+                <span className="block text-[9px] font-extrabold tracking-[0.12em] text-gold-800 uppercase sm:text-[10px] sm:tracking-[0.16em]">
                   Fees
                 </span>
-                <span className="mt-0.5 block text-base font-bold text-navy-900">
+                <span className="mt-0.5 block text-[13px] leading-snug font-bold break-words text-navy-900 sm:text-base">
                   Pay Fees
                 </span>
-                <span className="mt-0.5 block text-xs text-muted">
+                <span className="mt-0.5 block text-[11px] text-muted sm:text-xs">
                   Bank transfer details and payment confirmation
                 </span>
               </span>
             </Link>
 
-            <div className="flex items-start gap-3 rounded-xl border border-navy-100 bg-white p-4">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-navy-50 text-navy-800">
-                <MapPin className="h-5 w-5" />
+            <div className="col-span-2 flex items-start gap-2.5 rounded-xl border border-navy-100 bg-white p-3 sm:col-span-1 sm:gap-3 sm:p-4">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg sm:h-10 sm:w-10 bg-navy-50 text-navy-800">
+                <MapPin className="h-4 w-4 sm:h-5 sm:w-5" />
               </span>
-              <span>
-                <span className="block text-[10px] font-extrabold tracking-[0.16em] text-muted uppercase">
+              <span className="min-w-0">
+                <span className="block text-[9px] font-extrabold tracking-[0.12em] text-muted uppercase sm:text-[10px] sm:tracking-[0.16em]">
                   Office
                 </span>
                 <span className="mt-0.5 block text-sm font-semibold text-navy-900">
@@ -230,12 +230,12 @@ export default function ContactPage() {
               </span>
             </div>
 
-            <div className="flex items-start gap-3 rounded-xl border border-navy-100 bg-white p-4">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-navy-50 text-navy-800">
-                <Clock className="h-5 w-5" />
+            <div className="col-span-2 flex items-start gap-2.5 rounded-xl border border-navy-100 bg-white p-3 sm:col-span-1 sm:gap-3 sm:p-4">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg sm:h-10 sm:w-10 bg-navy-50 text-navy-800">
+                <Clock className="h-4 w-4 sm:h-5 sm:w-5" />
               </span>
-              <span>
-                <span className="block text-[10px] font-extrabold tracking-[0.16em] text-muted uppercase">
+              <span className="min-w-0">
+                <span className="block text-[9px] font-extrabold tracking-[0.12em] text-muted uppercase sm:text-[10px] sm:tracking-[0.16em]">
                   Hours
                 </span>
                 <span className="mt-0.5 block text-sm font-semibold text-navy-900">
@@ -244,7 +244,7 @@ export default function ContactPage() {
               </span>
             </div>
 
-            <div className="flex items-center gap-2 pt-1">
+            <div className="col-span-2 flex items-center gap-2 pt-1">
               {socialLinks.map(({ label, href, Icon }) => (
                 <a
                   key={label}

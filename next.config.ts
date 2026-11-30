@@ -26,6 +26,16 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
+        source: "/aboutus",
+        destination: "/about",
+        permanent: true,
+      },
+      {
+        source: "/aboutus/",
+        destination: "/about",
+        permanent: true,
+      },
+      {
         source: "/terms-conditions",
         destination: "/terms",
         permanent: true,
@@ -63,6 +73,21 @@ const nextConfig: NextConfig = {
       {
         source: "/library/",
         destination: "/services",
+        permanent: true,
+      },
+      {
+        source: "/web-solutions",
+        destination: "https://www.rbmdigitalsolution.com",
+        permanent: true,
+      },
+      {
+        source: "/web-solutions/",
+        destination: "https://www.rbmdigitalsolution.com",
+        permanent: true,
+      },
+      {
+        source: "/web-solutions/:path*",
+        destination: "https://www.rbmdigitalsolution.com",
         permanent: true,
       },
     ];

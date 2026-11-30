@@ -86,26 +86,3 @@ export function captureAttribution(): Attribution | null {
     return null;
   }
 }
-
-export function getAttribution() {
-  return readStoredAttribution();
-}
-
-export function getAttributionFields() {
-  const attribution = readStoredAttribution();
-  if (!attribution) return {};
-
-  const fields: Record<string, string> = {};
-
-  if (attribution.utmSource) fields["UTM source"] = attribution.utmSource;
-  if (attribution.utmMedium) fields["UTM medium"] = attribution.utmMedium;
-  if (attribution.utmCampaign) fields["UTM campaign"] = attribution.utmCampaign;
-  if (attribution.utmContent) fields["UTM content"] = attribution.utmContent;
-  if (attribution.utmTerm) fields["UTM term"] = attribution.utmTerm;
-  if (attribution.gclid) fields["Google click ID"] = attribution.gclid;
-  if (attribution.fbclid) fields["Meta click ID"] = attribution.fbclid;
-  if (attribution.referrer) fields["Referrer"] = attribution.referrer;
-  if (attribution.landingPath) fields["Landing page"] = attribution.landingPath;
-
-  return fields;
-}

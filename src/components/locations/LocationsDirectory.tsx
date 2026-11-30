@@ -278,17 +278,22 @@ export function LocationsDirectory({
         </div>
       ) : (
         <>
-          <div className="mt-6 grid items-start gap-5 md:grid-cols-2 xl:grid-cols-3">
-            {visibleCities.map((city) => {
+          <div className="mt-6 grid grid-cols-2 items-start gap-3 sm:gap-5 xl:grid-cols-3">
+            {visibleCities.map((city, index) => {
               const expanded = expandedCities.has(city.slug);
 
               return (
                 <section
                   key={city.slug}
-                  className="rounded-2xl border border-navy-100 bg-cream/60 p-5"
+                  className={cn(
+                    "rounded-2xl border border-navy-100 bg-cream/60 p-4 sm:p-5",
+                    index === visibleCities.length - 1 &&
+                      visibleCities.length % 2 === 1 &&
+                      "col-span-2 xl:col-span-1",
+                  )}
                 >
                   <div className="flex items-start justify-between gap-3">
-                    <h3 className="font-display text-lg font-semibold leading-tight text-navy-900">
+                    <h3 className="font-display text-base font-semibold leading-tight text-navy-900 sm:text-lg">
                       <Link
                         href={`/locations/${city.slug}`}
                         className="transition hover:text-gold-700"
@@ -297,7 +302,7 @@ export function LocationsDirectory({
                       </Link>
                     </h3>
                     <span
-                      className="shrink-0 rounded-full bg-white px-2.5 py-1 text-[10px] font-extrabold text-navy-700 ring-1 ring-navy-100"
+                      className="shrink-0 rounded-full bg-white px-2 py-0.5 text-[10px] font-extrabold text-navy-700 ring-1 ring-navy-100 sm:px-2.5 sm:py-1"
                       aria-label={`${city.areas.length} localities`}
                     >
                       {city.areas.length}
@@ -307,7 +312,7 @@ export function LocationsDirectory({
                   {city.areas.length > 0 ? (
                     <ul
                       id={`areas-${city.slug}`}
-                      className="mt-4 grid gap-x-4 gap-y-1 sm:grid-cols-2"
+                      className="mt-3 grid gap-x-3 gap-y-1 sm:mt-4 sm:gap-x-4 md:grid-cols-2"
                     >
                       {city.areas.map((area, index) => {
                         const hidden =
@@ -323,7 +328,7 @@ export function LocationsDirectory({
                             <Link
                               href={`/locations/${city.slug}/${area.slug}`}
                               title={`Home tuition in ${area.name}`}
-                              className="block rounded-md px-1.5 py-1 text-[13px] font-semibold leading-snug break-words text-navy-700 transition hover:bg-white hover:text-gold-700"
+                              className="block rounded-md px-1 py-0.5 text-xs font-semibold leading-snug break-words text-navy-700 transition hover:bg-white hover:text-gold-700 sm:px-1.5 sm:py-1 sm:text-[13px]"
                             >
                               {area.name}
                             </Link>
@@ -344,7 +349,7 @@ export function LocationsDirectory({
                       onClick={() => toggleCity(city.slug)}
                       aria-expanded={expanded}
                       aria-controls={`areas-${city.slug}`}
-                      className="mt-4 inline-flex items-center gap-1.5 text-xs font-extrabold text-navy-900 transition hover:text-gold-700"
+                      className="mt-3 inline-flex items-center gap-1.5 text-xs font-extrabold text-navy-900 transition hover:text-gold-700 sm:mt-4"
                     >
                       {expanded
                         ? "Show fewer"

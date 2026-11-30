@@ -9,7 +9,7 @@ export const runtime = "nodejs";
 
 const WINDOW_MS = 10 * 60 * 1000;
 const MAX_SUBMISSIONS = 5;
-const formTypes = ["enquiry", "tutor", "web"] as const;
+const formTypes = ["enquiry", "tutor"] as const;
 const submissions = new Map<string, number[]>();
 
 function clientIp(request: Request) {
