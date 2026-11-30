@@ -14,12 +14,14 @@ const highlights = [
 export function Hero() {
   return (
     <section className="hero-surface relative overflow-hidden text-white">
-      <div className="absolute inset-0">
+      <div className="absolute inset-x-0 top-0 h-[34rem] sm:inset-0 sm:h-auto">
         <Image
           src="/photos/hero-home-tuition.avif"
           alt="A tutor guiding a student through notes at a home study table"
           fill
-          priority
+          preload
+          loading="eager"
+          fetchPriority="high"
           quality={55}
           sizes="100vw"
           className="object-cover object-[68%_45%]"
@@ -38,7 +40,7 @@ export function Hero() {
         className="pointer-events-none absolute right-10 bottom-0 h-64 w-64 translate-y-1/3 rounded-full border border-white/10"
       />
 
-      <div className="container-site relative grid gap-10 py-12 sm:py-16 lg:grid-cols-[1.06fr_0.94fr] lg:items-center lg:gap-12 lg:py-20">
+      <div className="container-site relative grid gap-7 py-9 sm:gap-10 sm:py-16 lg:grid-cols-[1.06fr_0.94fr] lg:items-center lg:gap-12 lg:py-20">
         <div className="animate-fade-up">
           <p className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-[11px] font-bold tracking-wide text-gold-200">
             <span className="h-1.5 w-1.5 rounded-full bg-gold-400" />

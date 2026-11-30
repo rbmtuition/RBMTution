@@ -111,6 +111,9 @@ export function PageHero({
                 src={image.src}
                 alt={image.alt}
                 fill
+                preload
+                loading="eager"
+                fetchPriority="high"
                 quality={55}
                 sizes="(min-width: 1024px) 384px, 100vw"
                 className="object-cover"

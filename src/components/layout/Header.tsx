@@ -185,7 +185,6 @@ export function Header() {
                 src="/rbm-mark.png"
                 alt="RBM Tuition logo"
                 fill
-                priority
                 sizes="44px"
                 className="object-cover"
               />
