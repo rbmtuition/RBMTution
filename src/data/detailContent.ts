@@ -516,4 +516,70 @@ export const subjectDetails: Record<string, SubjectDetail> = {
       "Case studies and answer writing",
     ],
   },
+  "applied-mathematics": {
+    intro:
+      "Applied Mathematics is for students who want practical maths rather than pure theory. Tutors focus on financial maths, statistics, probability and data interpretation, then practise board-style numericals.",
+    topics: [
+      "Numbers, quantification and numerical applications",
+      "Financial mathematics: interest, EMI and taxes",
+      "Probability and descriptive statistics",
+      "Data interpretation and time-based data",
+      "Board paper and project work",
+    ],
+  },
+  zoology: {
+    intro:
+      "Zoology tuition focuses on animal diversity, structure and function, genetics and evolution, with diagram and NEET-pattern practice. It supports Class 11-12 students who want deeper zoology coverage than general biology.",
+    topics: [
+      "Animal kingdom and classification",
+      "Structural organisation and physiology",
+      "Genetics, evolution and reproduction",
+      "Human biology and health",
+      "NEET diagrams and question practice",
+    ],
+  },
+  civics: {
+    intro:
+      "Civics tuition explains how the Constitution, government and local bodies actually work, using current examples. Tutors focus on concepts, definitions and structured answers for Classes 6-10.",
+    topics: [
+      "Indian Constitution and fundamental rights",
+      "Parliament, executive and judiciary",
+      "Local government and panchayats",
+      "Democracy, equality and justice",
+      "Source-based and short-answer practice",
+    ],
+  },
+  "environmental-studies": {
+    intro:
+      "Environmental Studies connects ecology, natural resources and human impact for middle and senior students. Tutors use case studies, maps and project work so ideas are easier to recall and write.",
+    topics: [
+      "Ecosystems and biodiversity",
+      "Natural resources and conservation",
+      "Pollution and climate change",
+      "Sustainable development",
+      "Case studies and project work",
+    ],
+  },
+  spanish: {
+    intro:
+      "Spanish tuition builds grammar, vocabulary and speaking confidence from the school syllabus up. Tutors match the pace to CBSE, ICSE, IB or IGCSE and include listening and oral practice.",
+    topics: [
+      "Grammar, verbs and tenses",
+      "Vocabulary and pronunciation",
+      "Reading and comprehension",
+      "Writing and guided composition",
+      "Listening and speaking practice",
+    ],
+  },
+  "home-science": {
+    intro:
+      "Home Science combines human development, nutrition, textiles and resource management. Tutors connect theory to everyday examples and prepare students for practicals and board answers.",
+    topics: [
+      "Human development and family studies",
+      "Food, nutrition and health",
+      "Textiles, clothing and design",
+      "Resource management and home science basics",
+      "Practical work and board answers",
+    ],
+  },
 };

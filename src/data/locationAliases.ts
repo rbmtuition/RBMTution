@@ -7,12 +7,35 @@ export const cityAliases: Record<string, string[]> = {
 };
 
 export const locationAliases: Record<string, string[]> = {
-  "delhi/central-delhi": [
+  "delhi/central-delhi": ["chandni chowk", "central delhi"],
+  "delhi/karol-bagh": ["karol bagh", "karolbagh"],
+  "delhi/connaught-place": [
     "cp",
     "connaught place",
-    "karol bagh",
+    "rajiv chowk",
+    "barakhamba",
+  ],
+  "delhi/old-rajender-nagar": [
+    "old rajender nagar",
+    "old rajendra nagar",
+    "old rajinder nagar",
+    "rajender nagar",
     "rajendra nagar",
   ],
+  "delhi/rashtrapati-bhavan": ["president estate", "rashtrapati bhawan"],
+  "delhi/pahar-ganj": ["paharganj"],
+  "delhi/darya-ganj": ["daryaganj"],
+  "delhi/sadar-bazar": ["sadar bazaar"],
+  "delhi/delhi-cantt": ["delhi cantonment", "cantt"],
+  "delhi/ashok-vihar": [
+    "ashok vihar phase 1",
+    "ashok vihar phase 2",
+    "ashok vihar phase 3",
+    "ashok vihar phase 4",
+  ],
+  "delhi/shastri-nagar": ["shastri nagar delhi"],
+  "delhi/gulabi-bagh": ["gulabi bagh"],
+  "delhi/west-patel-nagar": ["west patel nagar", "patel nagar west"],
   "delhi/dwarka": ["dwarka mor", "dwarka sector", "dwarka sec"],
   "delhi/rohini": ["rohini sector", "rohini sec"],
   "delhi/pitampura": ["pitam pura"],

@@ -12,8 +12,8 @@ import { buildPageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "Home Tuition Subjects in Delhi NCR",
-  description:
-    "Subject-wise home tuition in Delhi NCR for maths, science, English, Hindi, languages, commerce, humanities, computer science and AI. Classes 1-12.",
+    description:
+      "Subject home tuition in Delhi NCR for maths, applied maths, science, zoology, English, languages, commerce, humanities, civics, home science, computer science and AI. Classes 1-12.",
   path: "/subjects",
   keywords: [
     "maths home tutor Delhi NCR",

@@ -64,6 +64,68 @@ export const cities: City[] = [
         ],
       },
       { name: "Central Delhi", slug: "central-delhi" },
+      {
+        name: "Karol Bagh",
+        slug: "karol-bagh",
+        zone: "central-delhi",
+        nearby: [
+          "old-rajender-nagar",
+          "patel-nagar",
+          "connaught-place",
+          "sadar-bazar",
+        ],
+      },
+      {
+        name: "Old Rajender Nagar",
+        slug: "old-rajender-nagar",
+        zone: "central-delhi",
+        nearby: ["karol-bagh", "patel-nagar", "central-delhi"],
+      },
+      {
+        name: "Sadar Bazar",
+        slug: "sadar-bazar",
+        zone: "central-delhi",
+        nearby: ["pahar-ganj", "gulabi-bagh", "civil-lines", "central-delhi"],
+      },
+      {
+        name: "Connaught Place",
+        slug: "connaught-place",
+        zone: "central-delhi",
+        nearby: [
+          "karol-bagh",
+          "old-rajender-nagar",
+          "pahar-ganj",
+          "darya-ganj",
+        ],
+      },
+      {
+        name: "Rashtrapati Bhavan",
+        slug: "rashtrapati-bhavan",
+        zone: "central-delhi",
+        nearby: ["connaught-place", "darya-ganj", "karol-bagh"],
+      },
+      {
+        name: "Darya Ganj",
+        slug: "darya-ganj",
+        zone: "central-delhi",
+        nearby: [
+          "pahar-ganj",
+          "sadar-bazar",
+          "connaught-place",
+          "central-delhi",
+        ],
+      },
+      {
+        name: "Pahar Ganj",
+        slug: "pahar-ganj",
+        zone: "central-delhi",
+        nearby: [
+          "connaught-place",
+          "karol-bagh",
+          "sadar-bazar",
+          "darya-ganj",
+        ],
+      },
       { name: "Dwarka", slug: "dwarka" },
       { name: "Rohini", slug: "rohini" },
       {
@@ -80,6 +142,12 @@ export const cities: City[] = [
       },
       { name: "Janakpuri", slug: "janakpuri", zone: "west-delhi" },
       { name: "Pitampura", slug: "pitampura" },
+      {
+        name: "Ashok Vihar",
+        slug: "ashok-vihar",
+        zone: "north-delhi",
+        nearby: ["pitampura", "shakti-nagar", "model-town", "rohini"],
+      },
       {
         name: "Vasant Kunj",
         slug: "vasant-kunj",
@@ -163,6 +231,18 @@ export const cities: City[] = [
           "gtb-nagar",
           "north-delhi",
         ],
+      },
+      {
+        name: "Shastri Nagar",
+        slug: "shastri-nagar",
+        zone: "north-delhi",
+        nearby: ["shakti-nagar", "ashok-vihar", "gulabi-bagh", "kamla-nagar"],
+      },
+      {
+        name: "Gulabi Bagh",
+        slug: "gulabi-bagh",
+        zone: "north-delhi",
+        nearby: ["shakti-nagar", "shastri-nagar", "sadar-bazar", "kamla-nagar"],
       },
       {
         name: "Roop Nagar",
@@ -423,6 +503,12 @@ export const cities: City[] = [
         ],
       },
       {
+        name: "West Patel Nagar",
+        slug: "west-patel-nagar",
+        zone: "west-delhi",
+        nearby: ["patel-nagar", "ranjit-nagar", "shadipur", "kirti-nagar"],
+      },
+      {
         name: "Raja Garden",
         slug: "raja-garden",
         zone: "west-delhi",
@@ -451,6 +537,12 @@ export const cities: City[] = [
         slug: "inderpuri",
         zone: "west-delhi",
         nearby: ["naraina", "mayapuri", "west-delhi"],
+      },
+      {
+        name: "Delhi Cantt",
+        slug: "delhi-cantt",
+        zone: "south-delhi",
+        nearby: ["inderpuri", "naraina", "rk-puram", "vasant-vihar"],
       },
       {
         name: "Madipur",
@@ -2166,6 +2258,10 @@ export const popularAreas = [
   { label: "Dwarka", href: "/locations/delhi/dwarka" },
   { label: "Rohini", href: "/locations/delhi/rohini" },
   { label: "Laxmi Nagar", href: "/locations/delhi/laxmi-nagar" },
+  { label: "Karol Bagh", href: "/locations/delhi/karol-bagh" },
+  { label: "Connaught Place", href: "/locations/delhi/connaught-place" },
+  { label: "Ashok Vihar", href: "/locations/delhi/ashok-vihar" },
+  { label: "Delhi Cantt", href: "/locations/delhi/delhi-cantt" },
   { label: "Noida Sector 62", href: "/locations/noida/sector-62" },
   { label: "Noida Extension", href: "/locations/greater-noida/noida-extension" },
   { label: "Golf Course Road", href: "/locations/gurgaon/golf-course-road" },

@@ -78,6 +78,12 @@ const examMap: Record<string, string[]> = {
   "informatics-practices": ["board-exam-preparation", "cuet"],
   "artificial-intelligence": ["board-exam-preparation", "foundation"],
   "legal-studies": ["cuet", "board-exam-preparation"],
+  "applied-mathematics": ["cuet", "board-exam-preparation"],
+  zoology: ["neet", "foundation"],
+  civics: ["board-exam-preparation", "crash-course"],
+  "environmental-studies": ["board-exam-preparation", "cuet"],
+  spanish: ["cuet", "board-exam-preparation"],
+  "home-science": ["cuet", "board-exam-preparation"],
 };
 
 export default async function SubjectPage({ params }: Props) {

@@ -15,6 +15,14 @@ export const subjects: Subject[] = [
     icon: "calculator",
   },
   {
+    slug: "applied-mathematics",
+    name: "Applied Mathematics",
+    blurb:
+      "CBSE Applied Maths with financial, statistical and data-based problem solving.",
+    classes: "Classes 11-12",
+    icon: "calculator",
+  },
+  {
     slug: "science",
     name: "Science",
     blurb: "Physics, chemistry and biology fundamentals for classes 6 to 10.",
@@ -57,6 +65,14 @@ export const subjects: Subject[] = [
     icon: "dna",
   },
   {
+    slug: "zoology",
+    name: "Zoology",
+    blurb:
+      "Animal diversity, physiology and genetics for NEET and senior biology students.",
+    classes: "Classes 11-12",
+    icon: "dna",
+  },
+  {
     slug: "accountancy",
     name: "Accountancy",
     blurb: "Journal entries, balance sheets and numericals made systematic.",
@@ -92,11 +108,27 @@ export const subjects: Subject[] = [
     icon: "globe",
   },
   {
+    slug: "civics",
+    name: "Civics",
+    blurb:
+      "Constitution, local government and civic rights for Classes 6-10 with answer practice.",
+    classes: "Classes 6-10",
+    icon: "landmark",
+  },
+  {
     slug: "evs",
     name: "EVS",
     blurb: "Science and social awareness for young learners through everyday examples.",
     classes: "Classes 1-5",
     icon: "blocks",
+  },
+  {
+    slug: "environmental-studies",
+    name: "Environmental Studies",
+    blurb:
+      "Ecology, climate and sustainability for middle and senior students with project work.",
+    classes: "Classes 6-12",
+    icon: "globe",
   },
   {
     slug: "history",
@@ -148,11 +180,27 @@ export const subjects: Subject[] = [
     icon: "languages",
   },
   {
+    slug: "spanish",
+    name: "Spanish",
+    blurb:
+      "Grammar, vocabulary and speaking confidence for school and language exam students.",
+    classes: "Classes 5-12",
+    icon: "languages",
+  },
+  {
     slug: "entrepreneurship",
     name: "Entrepreneurship",
     blurb: "Business ideas, planning and finance with case-based answers.",
     classes: "Classes 11-12",
     icon: "briefcase",
+  },
+  {
+    slug: "home-science",
+    name: "Home Science",
+    blurb:
+      "Human development, nutrition, textiles and resource management with practical work.",
+    classes: "Classes 9-12",
+    icon: "home",
   },
   {
     slug: "informatics-practices",

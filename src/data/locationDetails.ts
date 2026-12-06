@@ -588,6 +588,30 @@ export const areaNotes: Record<string, string> = {
     "Mujesar is near Sector 46 and Sector 49, with Violet Line access and a growing residential belt.",
   "faridabad/sarai":
     "Sarai is on the Violet Line near NIT Faridabad and Old Faridabad, with local markets and residential colonies.",
+  "delhi/karol-bagh":
+    "Karol Bagh is a busy Central Delhi market and residential belt around Ajmal Khan Road, Gaffar Market and Pusa Road, with the Blue Line at Karol Bagh and Rajendra Place. The exact block and market lane matter because parking and evening traffic change street by street.",
+  "delhi/old-rajender-nagar":
+    "Old Rajender Nagar is a compact Central Delhi colony beside Karol Bagh and Pusa Road, known for its coaching centres and the Shankar Road market. Karol Bagh and Rajendra Place on the Blue Line are the closest metro stops, so tutor travel is straightforward.",
+  "delhi/sadar-bazar":
+    "Sadar Bazar is a dense wholesale market and residential area in Central Delhi, close to Paharganj, Chandni Chowk and Civil Lines. There is no station inside the bazaar, so Pul Bangash and Tis Hazari on the Red Line are the usual access points.",
+  "delhi/connaught-place":
+    "Connaught Place is the business heart of New Delhi, ringed by Rajiv Chowk, Barakhamba Road and Patel Chowk metro stations. Most tuition enquiries come from nearby residential pockets such as Gole Market and Bengali Market rather than the commercial blocks themselves.",
+  "delhi/rashtrapati-bhavan":
+    "Rashtrapati Bhavan sits inside the high-security President's Estate on Raisina Hill, served by Central Secretariat and Lok Kalyan Marg metro stations. Residential access is restricted, so most families in this pincode prefer live online tuition or a tutor who covers the nearby Gole Market and Connaught Place belt.",
+  "delhi/darya-ganj":
+    "Darya Ganj is an old Central Delhi neighbourhood along Netaji Subhash Marg, close to Delhi Gate, ITO and Chandni Chowk. Delhi Gate and ITO on the Violet Line serve different ends of the area, and the busy main road affects drop-off and parking.",
+  "delhi/pahar-ganj":
+    "Pahar Ganj is a lively Central Delhi area around the New Delhi railway station, Main Bazar and Aram Bagh. New Delhi and RK Ashram Marg metro stations connect it to the rest of the city, while the station crowd makes the exact lane important.",
+  "delhi/ashok-vihar":
+    "Ashok Vihar is a planned North West Delhi neighbourhood of phases and blocks near Pitampura, Wazirpur and Shalimar Bagh. Keshav Puram and Kanhaiya Nagar on the Red Line are the usual metro access points, while the Ring Road shapes travel times.",
+  "delhi/shastri-nagar":
+    "Shastri Nagar is a residential colony in North Delhi near Shakti Nagar, Pratap Nagar and the GT Karnal Road. Shastri Nagar and Pratap Nagar on the Red Line are the closest stations, and the colony's blocks are compact enough for regular home visits.",
+  "delhi/gulabi-bagh":
+    "Gulabi Bagh is a North Delhi neighbourhood near Shakti Nagar, Sabzi Mandi and Roshanara Bagh, with a mix of homes, schools and small markets. Pul Bangash and Pratap Nagar on the Red Line are the usual metro access points.",
+  "delhi/west-patel-nagar":
+    "West Patel Nagar is the western side of the Patel Nagar belt, close to Shadipur, Ranjit Nagar and Kirti Nagar. Patel Nagar and Shadipur on the Blue Line keep it well connected, though the exact street decides the shortest walk from the station.",
+  "delhi/delhi-cantt":
+    "Delhi Cantt is a large, green cantonment area in South West Delhi near Dhaula Kuan, Naraina and Vasant Vihar. The Airport Express stops at Delhi Cantt and the area has its own railway station, but security checks at some gates can affect tutor entry.",
 };
 
 export type AreaGuide = {
@@ -6292,6 +6316,246 @@ export const areaGuides: Record<string, AreaGuide> = {
         question: "Do you cover NIT and Old Faridabad?",
         answer:
           "Yes, subject to tutor availability. Share your block and nearest landmark so we can plan the route.",
+      },
+    ],
+  },
+  "delhi/karol-bagh": {
+    local:
+      "Karol Bagh stretches from Ajmal Khan Road and Gaffar Market to Pusa Road and Dev Nagar. The Blue Line runs through Karol Bagh and Rajendra Place, with buses along Pusa Road. The area is dense and commercial, so the exact block, market lane and parking matter more than the locality name.",
+    education:
+      "Schools in and around Karol Bagh include Springdales School on Pusa Road, Bal Bharati Public School and several CBSE schools in Dev Nagar. Sir Ganga Ram Hospital and the Pusa Road coaching belt are familiar landmarks, and Delhi University colleges are a short metro ride away.",
+    classes:
+      "Families here usually ask for primary all-subject tuition, middle-school maths and science, and Classes 9-12 science, commerce or humanities. Board revision and CUET, JEE or NEET preparation can run alongside the school syllabus.",
+    faqs: [
+      {
+        question: "Do you cover homes near Karol Bagh metro?",
+        answer:
+          "Yes. We cover Karol Bagh, Dev Nagar, Ajmal Khan Road and Pusa Road pockets. Share the block or market lane so we can confirm parking and the nearest available tutor.",
+      },
+      {
+        question: "Is home tuition available for senior classes in Karol Bagh?",
+        answer:
+          "Yes. Classes 9-12 tuition is arranged for CBSE, ICSE and IB students, including science, commerce and humanities. Online classes are available when a home slot is not practical.",
+      },
+    ],
+  },
+  "delhi/old-rajender-nagar": {
+    local:
+      "Old Rajender Nagar is a small, settled colony between Karol Bagh and Pusa Road, built around the Shankar Road market and a dense coaching belt. Karol Bagh and Rajendra Place on the Blue Line are the closest stations, and most internal streets are quiet enough for home visits.",
+    education:
+      "The area is best known for UPSC and civil-services coaching, but school families also live here. Schools in Karol Bagh, Dev Nagar and Pusa Road are a short ride away, and Delhi University colleges are reachable by metro.",
+    classes:
+      "We focus on school tuition rather than coaching batches: primary maths and English, middle-school science, and Classes 9-12 physics, chemistry, biology, maths and commerce. Board revision and entrance preparation can be planned around coaching timetables.",
+    faqs: [
+      {
+        question: "Do you offer school tuition in Old Rajender Nagar?",
+        answer:
+          "Yes. We arrange one-to-one home tuition for school students, separate from UPSC or civil-services coaching. Tell us the class, board and subjects so we can match a suitable tutor.",
+      },
+      {
+        question: "Which metro station is closest to Old Rajender Nagar?",
+        answer:
+          "Karol Bagh and Rajendra Place on the Blue Line are the closest stations. The better choice depends on which side of Shankar Road you live.",
+      },
+    ],
+  },
+  "delhi/sadar-bazar": {
+    local:
+      "Sadar Bazar is one of Delhi's largest wholesale markets, surrounded by dense residential lanes near Paharganj, Chandni Chowk and Civil Lines. There is no metro station inside the bazaar, so Pul Bangash and Tis Hazari on the Red Line are the usual access points, and daytime congestion is heavy.",
+    education:
+      "School families in the area generally use schools in Civil Lines, Chandni Chowk and Paharganj rather than inside the market itself. Delhi University North Campus and the older central Delhi colleges are a short bus or metro ride away.",
+    classes:
+      "We arrange primary and middle-school tuition in maths, English and science, plus Classes 9-12 science and commerce. Because the area is crowded, many families prefer a tutor who can reach early or opt for online classes.",
+    faqs: [
+      {
+        question: "Do you provide home tuition in Sadar Bazar?",
+        answer:
+          "Yes, subject to tutor availability. We cover the residential lanes around Sadar Bazar, Paharganj and Chandni Chowk. Share the exact street so we can confirm safe entry and timings.",
+      },
+      {
+        question: "Which metro station is closest to Sadar Bazar?",
+        answer:
+          "Pul Bangash and Tis Hazari on the Red Line are the closest stations. Chandni Chowk on the Yellow Line serves the older-market side.",
+      },
+    ],
+  },
+  "delhi/connaught-place": {
+    local:
+      "Connaught Place is laid out in inner and outer circles around Rajiv Chowk, with Barakhamba Road, Patel Chowk and Janpath metro stations nearby. The commercial blocks have little residential housing, so most tuition enquiries come from the surrounding Gole Market, Bengali Market and New Delhi pockets.",
+    education:
+      "St. Columba's School, Convent of Jesus and Mary and Modern School are in or near the Connaught Place belt. For senior students, Delhi University colleges and central Delhi institutions are reachable by the Blue and Yellow lines at Rajiv Chowk.",
+    classes:
+      "Families around Connaught Place usually ask for primary all-subject tuition, middle-school maths and science, and Classes 9-12 science, commerce or humanities. Online tuition is popular here because parking and security slow home visits.",
+    faqs: [
+      {
+        question: "Do you arrange home tuition in Connaught Place?",
+        answer:
+          "Yes, subject to availability. We cover nearby residential pockets such as Gole Market, Bengali Market and New Delhi rather than the commercial blocks. Online tuition is a practical alternative for this pincode.",
+      },
+      {
+        question: "Which metro station serves Connaught Place?",
+        answer:
+          "Rajiv Chowk on the Blue and Yellow lines is the main station, with Barakhamba Road, Patel Chowk and Janpath within walking distance.",
+      },
+    ],
+  },
+  "delhi/rashtrapati-bhavan": {
+    local:
+      "Rashtrapati Bhavan sits within the President's Estate on Raisina Hill, surrounded by government buildings and high-security zones. Central Secretariat and Lok Kalyan Marg metro stations are the closest stops, and entry to the estate is restricted, so most tuition happens online or in the surrounding Gole Market and Connaught Place belt.",
+    education:
+      "There are few residential schools inside the estate. Families in the pincode usually use schools in Gole Market, Connaught Place, Chanakyapuri and the Central Delhi belt, and senior students can reach Delhi University colleges by metro.",
+    classes:
+      "Because home access is restricted, live one-to-one online tuition is the most practical option here for primary, middle and senior classes. We cover maths, science, English, commerce and entrance preparation through the same tutor matching process.",
+    faqs: [
+      {
+        question: "Is home tuition available in Rashtrapati Bhavan?",
+        answer:
+          "Home visits inside the President's Estate are limited by security. We usually arrange online tuition for this pincode or a home tutor in nearby Gole Market and Connaught Place pockets.",
+      },
+      {
+        question: "Can you still help students in this pincode?",
+        answer:
+          "Yes. Share the class, board and subjects and we will match a tutor for live online classes, with the same free demo and replacement policy.",
+      },
+    ],
+  },
+  "delhi/darya-ganj": {
+    local:
+      "Darya Ganj runs along Netaji Subhash Marg, between Delhi Gate and the old city, with ITO and Chandni Chowk close by. Delhi Gate and ITO on the Violet Line serve different ends, while the main road carries heavy traffic through the day.",
+    education:
+      "Schools in Darya Ganj, ITO and Chandni Chowk serve the area, and Zakir Husain Delhi College near ITO is a known local institution. Senior students can reach Delhi University and central Delhi colleges by bus or metro.",
+    classes:
+      "We arrange primary and middle-school maths, English and science, plus Classes 9-12 science, commerce and humanities. Home and online classes can be mixed when the main-road traffic makes evening timing difficult.",
+    faqs: [
+      {
+        question: "Do you cover Darya Ganj and Delhi Gate?",
+        answer:
+          "Yes. We cover Darya Ganj, Delhi Gate, ITO and nearby Chandni Chowk pockets. Share the exact street or nearest metro station so we can plan tutor access.",
+      },
+      {
+        question: "Which metro station is closest to Darya Ganj?",
+        answer:
+          "Delhi Gate and ITO on the Violet Line are the closest stations. Chandni Chowk on the Yellow Line serves the old-city side.",
+      },
+    ],
+  },
+  "delhi/pahar-ganj": {
+    local:
+      "Pahar Ganj sits beside New Delhi railway station, centred on Main Bazar and Aram Bagh. New Delhi on the Yellow and Airport Express lines and RK Ashram Marg on the Blue Line are the main access points, while station crowds make lane-level directions important.",
+    education:
+      "Families here use schools in Paharganj, Connaught Place and Karol Bagh, and Delhi University colleges are a short metro ride from New Delhi station. The area has a mix of long-time residents and families living near the station belt.",
+    classes:
+      "We cover primary all-subject tuition, middle-school maths and science, and Classes 9-12 science, commerce and humanities. Online tuition is useful for families whose home lanes are hard to reach during peak station hours.",
+    faqs: [
+      {
+        question: "Do you provide home tuition near New Delhi station?",
+        answer:
+          "Yes, subject to availability. We cover Pahar Ganj, Main Bazar, Aram Bagh and nearby Connaught Place pockets. Share the lane and nearest gate so we can confirm access.",
+      },
+      {
+        question: "Which metro station is closest to Pahar Ganj?",
+        answer:
+          "New Delhi on the Yellow and Airport Express lines and RK Ashram Marg on the Blue Line serve the area. The better option depends on which side of Main Bazar you live.",
+      },
+    ],
+  },
+  "delhi/ashok-vihar": {
+    local:
+      "Ashok Vihar is built in phases and blocks, with Phase 1 closest to the Ring Road and the deeper phases near Wazirpur and Shalimar Bagh. Keshav Puram and Kanhaiya Nagar on the Red Line serve different pockets, and internal roads are quieter than the main Ring Road.",
+    education:
+      "Families here use CBSE schools in Ashok Vihar, Shalimar Bagh and Pitampura, with Keshav Mahavidyalaya in Pitampura and Delhi University North Campus a metro ride away. The area suits both school tuition and senior-secondary science or commerce support.",
+    classes:
+      "Requests usually start with primary and middle-school maths, English and science, then Classes 9-12 physics, chemistry, biology, maths and commerce. JEE, NEET and CUET preparation can be added for senior students.",
+    faqs: [
+      {
+        question: "Do you cover all Ashok Vihar phases?",
+        answer:
+          "Yes. We cover Ashok Vihar Phase 1, 2, 3 and 4 and nearby Wazirpur and Shalimar Bagh pockets. Share your phase, block and nearest landmark so we can plan the tutor's route.",
+      },
+      {
+        question: "Which metro station serves Ashok Vihar?",
+        answer:
+          "Keshav Puram and Kanhaiya Nagar on the Red Line are the usual stations. Some blocks are also convenient from Netaji Subhash Place on the Pink Line.",
+      },
+    ],
+  },
+  "delhi/shastri-nagar": {
+    local:
+      "Shastri Nagar is a compact North Delhi colony near Shakti Nagar, Pratap Nagar and the GT Karnal Road. Shastri Nagar and Pratap Nagar on the Red Line are the closest stations, and the internal blocks are easy to cover on foot or by two-wheeler.",
+    education:
+      "Families here use schools in Shastri Nagar, Shakti Nagar and Kamla Nagar, with Delhi University North Campus a short ride away. The area suits regular school tuition as well as senior-secondary science and commerce support.",
+    classes:
+      "Requests usually start with primary and middle-school maths, English and science, then Classes 9-12 physics, chemistry, biology, maths and commerce. Board revision and CUET preparation can be added for senior students.",
+    faqs: [
+      {
+        question: "Do you cover all Shastri Nagar blocks?",
+        answer:
+          "Yes. We cover Shastri Nagar blocks and nearby Shakti Nagar and Pratap Nagar pockets. Share your block and nearest landmark so we can confirm the closest tutor.",
+      },
+      {
+        question: "Which metro station is closest to Shastri Nagar?",
+        answer:
+          "Shastri Nagar and Pratap Nagar on the Red Line are the closest stations. Some homes are also convenient from GTB Nagar on the Yellow Line.",
+      },
+    ],
+  },
+  "delhi/gulabi-bagh": {
+    local:
+      "Gulabi Bagh is a North Delhi neighbourhood near Shakti Nagar, Sabzi Mandi and Roshanara Bagh, with a mix of homes, schools and small markets. Pul Bangash and Pratap Nagar on the Red Line are the usual metro access points.",
+    education:
+      "Schools in Gulabi Bagh, Shakti Nagar and Malka Ganj are close, and Delhi University North Campus is a short ride away. Families often want a steady weekday tutor who can follow the school's chapters and test schedule.",
+    classes:
+      "We cover primary all-subject tuition, middle-school maths and science, and Classes 9-12 science, commerce and humanities. Home sessions can be combined with online revision before school tests.",
+    faqs: [
+      {
+        question: "Do you cover Gulabi Bagh and Shakti Nagar?",
+        answer:
+          "Yes. We cover Gulabi Bagh, Shakti Nagar and nearby Sabzi Mandi and Roshanara Bagh pockets. Share the exact street so we can plan parking and timings.",
+      },
+      {
+        question: "Which metro station is closest to Gulabi Bagh?",
+        answer:
+          "Pul Bangash and Pratap Nagar on the Red Line are the closest stations. The better choice depends on which side of the colony you live.",
+      },
+    ],
+  },
+  "delhi/west-patel-nagar": {
+    local:
+      "West Patel Nagar is the western part of the Patel Nagar belt, close to Shadipur, Ranjit Nagar and Kirti Nagar. Patel Nagar and Shadipur on the Blue Line keep it well connected, though the exact street decides the shortest walk from the station.",
+    education:
+      "Families here use the CBSE schools around Patel Nagar, Karol Bagh and Rajendra Place, and senior students can reach Delhi University and central Delhi colleges by metro. The area is compact enough for a regular weekday tutor.",
+    classes:
+      "We arrange primary all-subject tuition, middle-school maths and science, and Classes 9-12 science, commerce and humanities. Board revision and CUET preparation can be added alongside school work.",
+    faqs: [
+      {
+        question: "How is West Patel Nagar different from Patel Nagar?",
+        answer:
+          "West Patel Nagar is the western side of the Patel Nagar belt, closer to Shadipur and Kirti Nagar. We cover both, so share your exact street and nearest metro station for the right tutor.",
+      },
+      {
+        question: "Which metro station serves West Patel Nagar?",
+        answer:
+          "Patel Nagar and Shadipur on the Blue Line are the closest stations. Kirti Nagar on the Blue Line is convenient for the western blocks.",
+      },
+    ],
+  },
+  "delhi/delhi-cantt": {
+    local:
+      "Delhi Cantt is a spacious, green cantonment area near Dhaula Kuan, Naraina and Vasant Vihar. The Airport Express stops at Delhi Cantt and the area has its own railway station, but several roads pass through controlled gates, so entry timings matter.",
+    education:
+      "Army Public School and schools in Dhaula Kuan, Naraina and Vasant Vihar serve the area, and Delhi University South Campus and Sri Venkateswara College are close. Families here range from service households to long-term residents.",
+    classes:
+      "We arrange primary and middle-school tuition in maths, English and science, plus Classes 9-12 science, commerce and humanities. JEE, NEET and CUET preparation can be planned for senior students, with online classes when gate access is slow.",
+    faqs: [
+      {
+        question: "Do you cover Delhi Cantt and Dhaula Kuan?",
+        answer:
+          "Yes. We cover Delhi Cantt, Dhaula Kuan, Naraina and nearby pockets. Share the colony, gate number and entry rules so we can plan the tutor's visit.",
+      },
+      {
+        question: "Which metro station serves Delhi Cantt?",
+        answer:
+          "Delhi Cantt on the Airport Express is the closest station. Dhaula Kuan and Naraina Vihar on the Pink Line are convenient for some pockets.",
       },
     ],
   },
