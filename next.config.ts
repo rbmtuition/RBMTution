@@ -3,7 +3,7 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   images: {
     formats: ["image/avif"],
-    qualities: [55, 75],
+    qualities: [55, 60, 75],
   },
   turbopack: {
     rules: {

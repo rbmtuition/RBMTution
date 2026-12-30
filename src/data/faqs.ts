@@ -29,14 +29,4 @@ export const homeFaqs: Faq[] = [
     answer:
       "Every tutor goes through a qualification and experience screening, an ID check and a subject demo evaluation before we recommend them. We also take feedback after the first classes and replace a tutor if you are not satisfied.",
   },
-  {
-    question: "Do you also offer online tuition?",
-    answer:
-      "Yes. We offer live one-to-one online tuition for students across India, using the same curriculum plan, test series and doubt-solving support as our home tuition programme.",
-  },
-  {
-    question: "How quickly can I get a tutor?",
-    answer:
-      "In most Delhi NCR localities we arrange a demo within 24 to 48 hours. Our team is available 24/7, and most enquiries get a callback within 30 minutes.",
-  },
 ];

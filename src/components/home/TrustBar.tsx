@@ -1,44 +1,106 @@
-import { Award, BadgeCheck, GraduationCap, ShieldCheck } from "lucide-react";
+import type { CSSProperties } from "react";
+import {
+  BadgeCheck,
+  Copyright,
+  GraduationCap,
+  Landmark,
+  MapPin,
+  ShieldCheck,
+  Users,
+  Wallet,
+} from "lucide-react";
+import { CountUp } from "@/components/motion/CountUp";
 import { siteConfig } from "@/data/site";
 
-const icons = [ShieldCheck, BadgeCheck, Award];
+const proof = [
+  {
+    value: "23,000+",
+    count: { value: 23000, suffix: "+" },
+    label: "Registered tutors across Delhi NCR",
+    icon: Users,
+    tone: "sage",
+  },
+  {
+    value: "6 cities",
+    count: { value: 6, suffix: " cities", singularSuffix: " city" },
+    label: "Delhi, Noida, Gurgaon, Ghaziabad, Faridabad & Greater Noida",
+    icon: MapPin,
+    tone: "lilac",
+  },
+  {
+    value: "Nursery–XII",
+    label: "All classes, boards and entrance exams covered",
+    icon: GraduationCap,
+    tone: "amber",
+  },
+  {
+    value: "₹0",
+    label: "Free demo class with a matched tutor",
+    icon: Wallet,
+    tone: "blue",
+  },
+];
+
+const credIcons = [BadgeCheck, Landmark, Copyright];
 
 export function TrustBar() {
   return (
-    <section className="border-b border-navy-100 bg-cream">
-      <div className="container-site grid gap-x-6 gap-y-4 py-6 sm:grid-cols-2 lg:grid-cols-4">
-        {siteConfig.certifications.map((certification, index) => {
-          const Icon = icons[index] ?? ShieldCheck;
-          return (
-            <div key={certification.label} className="flex items-start gap-3">
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white text-gold-600 ring-1 ring-navy-100">
-                <Icon className="h-4.5 w-4.5" />
-              </span>
-              <div>
-                <p className="text-[13px] font-bold text-navy-900">
-                  {certification.label}
-                </p>
-                <p className="text-[11px] font-medium text-muted">
-                  {certification.detail}
-                </p>
+    <>
+      <section
+        aria-label="RBM Tuition at a glance"
+        className="proof relative bg-navy-950 text-white"
+      >
+        <div className="container-site">
+          <div className="proof-grid">
+            {proof.map(
+              ({ value, count, label, icon: Icon, tone }, index) => (
+                <div
+                  key={label}
+                  data-reveal="scale"
+                  style={{ "--reveal-delay": `${index * 70}ms` } as CSSProperties}
+                  className="h-full"
+                >
+                  <div className={`stat-card ${tone}`}>
+                    <span className="stat-ico">
+                      <Icon className="ico" />
+                    </span>
+                    <div className="stat-num">
+                      {count ? (
+                        <CountUp
+                          value={count.value}
+                          suffix={count.suffix}
+                          singularSuffix={count.singularSuffix}
+                        />
+                      ) : (
+                        value
+                      )}
+                    </div>
+                    <div className="stat-lbl">{label}</div>
+                  </div>
+                </div>
+              ),
+            )}
+          </div>
+        </div>
+      </section>
+
+      <div className="cred">
+        <div className="container-site cred-in" data-reveal="fade">
+          {siteConfig.certifications.map((certification, index) => {
+            const Icon = credIcons[index] ?? ShieldCheck;
+            return (
+              <div key={certification.label} className="cred-item">
+                <Icon className="ico" />
+                {certification.label} <span>{certification.detail}</span>
               </div>
-            </div>
-          );
-        })}
-        <div className="flex items-start gap-3">
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white text-gold-600 ring-1 ring-navy-100">
-            <GraduationCap className="h-4.5 w-4.5" />
-          </span>
-          <div>
-            <p className="text-[13px] font-bold text-navy-900">
-              23,000+ registered tutors
-            </p>
-            <p className="text-[11px] font-medium text-muted">
-              Screened for experience and subject knowledge
-            </p>
+            );
+          })}
+          <div className="cred-item">
+            <ShieldCheck className="ico" />
+            ID-Verified <span>Every tutor</span>
           </div>
         </div>
       </div>
-    </section>
+    </>
   );
 }

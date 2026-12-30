@@ -1,14 +1,30 @@
 import type { Metadata } from "next";
-import { ServiceCard } from "@/components/cards/ServiceCard";
-import { DigitalSolutionsCards } from "@/components/home/DigitalSolutionsCta";
-import { FinalCta } from "@/components/home/FinalCta";
-import { PageHero } from "@/components/page/PageHero";
+import {
+  ArrowRight,
+  BadgeCheck,
+  ClipboardList,
+  Home,
+  Layers,
+  MessagesSquare,
+  Phone,
+  Sparkles,
+  Users,
+  Wallet,
+} from "lucide-react";
+import { DigitalSolutionsBanner } from "@/components/home/DigitalSolutionsCta";
+import { CatalogHelp } from "@/components/page/CatalogHelp";
+import { DirectoryHero } from "@/components/page/DirectoryHero";
+import { ListingDemoForm } from "@/components/page/ListingDemoForm";
 import { StepsGrid } from "@/components/page/StepsGrid";
+import { FormatComparison } from "@/components/services/FormatComparison";
+import { ServiceCatalog } from "@/components/services/ServiceCatalog";
+import { EnquireLink } from "@/components/ui/EnquireLink";
 import { FaqSection } from "@/components/ui/FaqSection";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import type { Faq } from "@/data/faqs";
 import { services } from "@/data/services";
-import { buildPageMetadata } from "@/lib/seo";
+import { siteConfig } from "@/data/site";
+import { absoluteUrl, buildPageMetadata } from "@/lib/seo";
 import { tuitionSteps } from "@/lib/steps";
 
 export const metadata: Metadata = buildPageMetadata({
@@ -48,52 +64,164 @@ const faqs: Faq[] = [
 ];
 
 export default function ServicesPage() {
+  const itemList = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    itemListElement: services.map((service, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: service.name,
+      url: absoluteUrl(`/services/${service.slug}`),
+    })),
+  };
+
   return (
     <>
-      <PageHero
-        eyebrow="Services"
-        title="Tuition services built around how your child learns"
-        description="From one-to-one home tuition to exam-focused test series, choose the format that fits your family's routine."
-        breadcrumbs={[
-          { label: "Home", href: "/" },
-          { label: "Services" },
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(itemList) }}
+      />
+
+      <DirectoryHero
+        breadcrumbs={[{ label: "Home", href: "/" }, { label: "Services" }]}
+        chips={[
+          { icon: Sparkles, label: `${services.length} services` },
+          { icon: Home, label: "Home & online" },
+          { icon: Users, label: "1:1 or small groups" },
+          { icon: BadgeCheck, label: "Free demo" },
         ]}
-        highlights={[
-          "Home & online",
-          "One-to-one or small groups",
-          "Exam preparation",
-          "Free demo class",
+        title={
+          <>
+            Tuition services built around{" "}
+            <span className="text-gold-500">how your child learns</span>
+          </>
+        }
+        description="From one-to-one home tuition to exam-focused test series, choose the format that fits your family's routine."
+        image={{
+          src: "/photos/group-classes-session.avif",
+          alt: "A tutor guiding a small group of students around a laptop and notebook",
+        }}
+        topTag={{ icon: Sparkles, label: `${services.length} services` }}
+        bottomTag={{ icon: Wallet, label: "₹0 demo class" }}
+        primaryCta={{ href: "#service-finder", label: "Browse services" }}
+        stats={[
+          {
+            value: (
+              <>
+                <em>{services.length}</em> services
+              </>
+            ),
+            label: "Formats & academic support",
+          },
+          {
+            value: (
+              <>
+                <em>1:1</em> or group
+              </>
+            ),
+            label: "Tuition that fits your routine",
+          },
+          {
+            value: (
+              <>
+                <em>6</em> cities
+              </>
+            ),
+            label: "Delhi NCR + live online",
+          },
+          {
+            value: (
+              <>
+                <em>₹0</em> demo
+              </>
+            ),
+            label: "On every service",
+          },
         ]}
       />
 
       <section className="section-pad">
         <div className="container-site">
-          <SectionHeading
-            eyebrow="What we offer"
-            title="Pick a format, not a package"
-            description="Mix services as your child's needs change. Every option starts with a free demo and a clear study plan."
-          />
-          <div className="mt-8 grid grid-cols-2 gap-3 sm:mt-10 sm:gap-5 lg:grid-cols-4">
-            {services.map((service) => (
-              <ServiceCard key={service.slug} service={service} />
-            ))}
-          </div>
-
-          <DigitalSolutionsCards />
-
-          <div className="mt-16">
-            <h2 className="text-2xl font-semibold sm:text-[1.7rem]">
-              How starting tuition works
-            </h2>
-            <div className="mt-6">
-              <StepsGrid steps={tuitionSteps} />
+          <div className="sec-head" data-reveal>
+            <div className="sec-head-copy">
+              <p className="eyebrow">
+                <Layers className="ico" />
+                What we offer
+              </p>
+              <SectionHeading
+                reveal={false}
+                className="mt-0"
+                title="Pick a format, not a package"
+                description="Mix services as your child's needs change. Every option starts with a free demo and a clear study plan."
+              />
             </div>
+            <a href={siteConfig.phoneHref} className="view-link">
+              <Phone className="ico" />
+              Talk to a counsellor
+            </a>
           </div>
+
+          <ServiceCatalog services={services} />
+
+          <CatalogHelp
+            icon={MessagesSquare}
+            title="Not sure which format fits?"
+            description="Share your child's class, board and routine. We'll recommend the right format and arrange a free demo with a matched tutor."
+            prep={[
+              "Class & board",
+              "Subjects",
+              "Preferred routine",
+              "Home or online",
+            ]}
+          >
+            <EnquireLink href="/#enquire" className="btn-gold">
+              Get a format recommendation
+              <ArrowRight className="h-4 w-4" />
+            </EnquireLink>
+            <a href={siteConfig.phoneHref} className="btn-ghost-light">
+              <Phone className="h-4 w-4" />
+              {siteConfig.phone}
+            </a>
+          </CatalogHelp>
+
+          <div className="listing-block">
+            <FormatComparison />
+          </div>
+
+          <div className="listing-block">
+            <div className="sec-head" data-reveal>
+              <div className="sec-head-copy">
+                <p className="eyebrow">
+                  <ClipboardList className="ico" />
+                  How it works
+                </p>
+                <SectionHeading
+                  reveal={false}
+                  className="mt-0"
+                  title="How starting tuition works"
+                  description="From your first message to regular, tracked lessons — here is what happens next."
+                />
+              </div>
+            </div>
+            <StepsGrid steps={tuitionSteps} />
+          </div>
+
+          <DigitalSolutionsBanner />
         </div>
       </section>
 
-      <FaqSection items={faqs} />
-      <FinalCta />
+      <FaqSection
+        items={faqs}
+        eyebrow="Service FAQs"
+        title="Questions before choosing a service"
+        description="Quick answers on formats, tutor fit and switching support."
+        helpTitle="Talk to a tuition counsellor"
+      />
+      <ListingDemoForm
+        source="Services listing"
+        description="Tell us your child's class, subjects and routine. We'll recommend the right format and arrange a free demo with a matched tutor at home or online."
+        prep={["Class or exam", "Subjects", "City & locality", "Preferred routine"]}
+      />
     </>
   );
 }

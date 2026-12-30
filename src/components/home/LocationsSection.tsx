@@ -1,31 +1,43 @@
+import type { CSSProperties } from "react";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowUpRight, MapPin } from "lucide-react";
 import { LocationCard } from "@/components/cards/LocationCard";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { cities, totalAreas } from "@/data/locations";
 
 export function LocationsSection() {
   return (
-    <section className="section-pad">
+    <section id="locations" className="section-pad tone-cream">
       <div className="container-site">
-        <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-          <SectionHeading
-            eyebrow="Locations"
-            title="Local tutors, close to home"
-            description={`Home tuition across ${totalAreas}+ neighbourhoods in Delhi NCR. Pick your city to see the areas we cover and the subjects in demand nearby.`}
-          />
-          <Link
-            href="/locations"
-            className="btn-outline self-start lg:self-auto"
-          >
+        <div className="sec-head" data-reveal>
+          <div className="sec-head-copy">
+            <p className="eyebrow">
+              <MapPin className="ico" />
+              Locations
+            </p>
+            <SectionHeading
+              reveal={false}
+              className="mt-0"
+              title="Local tutors, close to home"
+              description={`Home tuition across ${totalAreas}+ neighbourhoods in Delhi NCR. Pick your city to see the areas we cover and the subjects in demand nearby.`}
+            />
+          </div>
+          <Link href="/locations" className="view-link">
             All locations
-            <ArrowRight className="h-4 w-4" />
+            <ArrowUpRight className="ico" />
           </Link>
         </div>
 
-        <div className="mt-8 grid grid-cols-2 gap-3 sm:mt-10 sm:gap-5 lg:grid-cols-3">
-          {cities.map((city) => (
-            <LocationCard key={city.slug} city={city} />
+        <div className="loc-grid">
+          {cities.map((city, index) => (
+            <div
+              key={city.slug}
+              data-reveal="scale"
+              style={{ "--reveal-delay": `${index * 70}ms` } as CSSProperties}
+              className="h-full"
+            >
+              <LocationCard city={city} />
+            </div>
           ))}
         </div>
       </div>

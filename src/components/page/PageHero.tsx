@@ -42,51 +42,41 @@ export function PageHero({
         className,
       )}
     >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-24 right-0 h-72 w-72 rounded-full border border-gold-400/15"
-      />
-      <div className="container-site relative py-10 sm:py-12 lg:py-14">
+      <div className="container-site relative z-10 py-9 sm:py-12 lg:py-16">
         <Breadcrumbs items={breadcrumbs} />
 
         <div
           className={cn(
             "mt-6",
             image &&
-              "grid gap-6 lg:grid-cols-[minmax(0,1fr)_24rem] lg:items-center lg:gap-10",
+              "grid gap-8 lg:grid-cols-[minmax(0,1fr)_24rem] lg:items-center lg:gap-12",
           )}
         >
-          <div className="max-w-4xl">
-            <p className="text-[10px] font-extrabold tracking-[0.24em] text-gold-400 uppercase">
+          <div className="max-w-4xl animate-fade-up">
+            <p className="eyebrow">
               {eyebrow}
             </p>
-            <h1 className="mt-2 text-3xl leading-[1.1] font-semibold text-white sm:text-4xl lg:text-[3.2rem]">
+            <h1 className="mt-3 text-[2.25rem] leading-[1.02] font-extrabold tracking-[-0.045em] text-white sm:text-5xl lg:text-[3.5rem]">
               {title}
             </h1>
             {description ? (
-              <p className="mt-4 max-w-3xl text-sm leading-relaxed text-navy-100 sm:text-base">
+              <p className="mt-5 max-w-[620px] text-[16.5px] leading-[1.65] text-[#b8c1cf]">
                 {description}
               </p>
             ) : null}
             {meta ? (
-              <p className="mt-3 text-[11px] font-bold tracking-[0.08em] text-gold-300 uppercase">
+              <p className="mt-3 text-[11px] font-extrabold tracking-[0.1em] text-gold-300 uppercase">
                 {meta}
               </p>
             ) : null}
 
             {showCta ? (
-              <div className="mt-6 flex flex-wrap gap-2.5">
-                <EnquireLink
-                  href={enquireHref}
-                  className="btn-gold px-5 py-2.5 text-[13px]"
-                >
+              <div className="mt-7 flex flex-wrap gap-3">
+                <EnquireLink href={enquireHref} className="btn-gold">
                   Book a free demo
                   <ArrowRight className="h-4 w-4" />
                 </EnquireLink>
-                <a
-                  href={siteConfig.phoneHref}
-                  className="btn-ghost-light px-5 py-2.5 text-[13px]"
-                >
+                <a href={siteConfig.phoneHref} className="btn-ghost-light">
                   <Phone className="h-4 w-4" />
                   {siteConfig.phone}
                 </a>
@@ -94,10 +84,10 @@ export function PageHero({
             ) : null}
 
             {highlights?.length ? (
-              <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-xs font-semibold text-navy-200">
+              <ul className="mt-7 flex flex-wrap gap-x-5 gap-y-2.5 text-sm font-semibold text-[#d3dae4]">
                 {highlights.map((item) => (
-                  <li key={item} className="flex items-center gap-1.5">
-                    <CheckCircle2 className="h-3.5 w-3.5 text-gold-400" />
+                  <li key={item} className="flex items-center gap-2">
+                    <CheckCircle2 className="h-4 w-4 shrink-0 text-gold-500" />
                     {item}
                   </li>
                 ))}
@@ -106,7 +96,7 @@ export function PageHero({
           </div>
 
           {image ? (
-            <div className="relative aspect-[3/2] overflow-hidden rounded-2xl ring-1 ring-white/15">
+            <div className="relative aspect-[4/3] animate-fade-up overflow-hidden rounded-[26px] bg-[#1a2330] shadow-[0_40px_90px_-40px_rgba(0,0,0,0.7)] ring-1 ring-white/15 [animation-delay:120ms]">
               <Image
                 src={image.src}
                 alt={image.alt}

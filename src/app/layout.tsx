@@ -1,10 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import { Fraunces, Manrope } from "next/font/google";
+import { Manrope } from "next/font/google";
 import Script from "next/script";
 import { AnalyticsTracker } from "@/components/analytics/AnalyticsTracker";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { StickyMobileBar } from "@/components/layout/StickyMobileBar";
+import { RevealController } from "@/components/motion/RevealController";
 import { siteConfig } from "@/data/site";
 import { organizationSchema, websiteSchema } from "@/lib/seo";
 import "./globals.css";
@@ -12,12 +13,6 @@ import "./globals.css";
 const manrope = Manrope({
   subsets: ["latin"],
   variable: "--font-manrope",
-  display: "swap",
-});
-
-const fraunces = Fraunces({
-  subsets: ["latin"],
-  variable: "--font-fraunces",
   display: "swap",
 });
 
@@ -78,7 +73,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#061530",
+  themeColor: "#090c11",
   colorScheme: "light",
 };
 
@@ -88,9 +83,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en-IN"
-      className={`${manrope.variable} ${fraunces.variable} h-full antialiased`}
+      className={`${manrope.variable} reveal-ready h-full antialiased`}
     >
       <body className="flex min-h-full flex-col bg-white">
+        <noscript>
+          <style>{`.reveal-ready [data-reveal]{opacity:1!important;transform:none!important;transition:none!important}`}</style>
+        </noscript>
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:rounded-lg focus:bg-navy-900 focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-white"
@@ -107,6 +105,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Footer />
         <div aria-hidden="true" className="h-[4.5rem] md:hidden" />
         <StickyMobileBar />
+        <RevealController />
         <AnalyticsTracker />
 
         <script

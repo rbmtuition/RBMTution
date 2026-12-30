@@ -15,7 +15,7 @@ export function Breadcrumbs({
 }) {
   return (
     <nav aria-label="Breadcrumb" className={className}>
-      <ol className="flex flex-wrap items-center gap-1.5 text-[11px] font-semibold text-navy-200">
+      <ol className="inline-flex max-w-full flex-wrap items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.05] px-3.5 py-1.5 text-[11.5px] font-bold text-[#b3bccb]">
         {items.map((item, index) => (
           <li
             key={`${item.label}-${index}`}
@@ -24,7 +24,7 @@ export function Breadcrumbs({
             {index > 0 ? (
               <ChevronRight
                 aria-hidden="true"
-                className="h-3 w-3 text-navy-400"
+                className="h-3 w-3 text-[#667384]"
               />
             ) : null}
             {item.href ? (
@@ -35,7 +35,7 @@ export function Breadcrumbs({
                 {item.label}
               </Link>
             ) : (
-              <span aria-current="page" className="text-gold-200">
+              <span aria-current="page" className="text-gold-400">
                 {item.label}
               </span>
             )}

@@ -7,8 +7,8 @@ import { EnquiryForm } from "@/components/forms/EnquiryForm";
 import { FinalCta } from "@/components/home/FinalCta";
 import { DetailShell } from "@/components/page/DetailShell";
 import { PageHero } from "@/components/page/PageHero";
-import { QuickFactsCard } from "@/components/page/QuickFactsCard";
-import { SidebarNavCard } from "@/components/page/SidebarNavCard";
+/* import { QuickFactsCard } from "@/components/page/QuickFactsCard"; */
+/* import { SidebarNavCard } from "@/components/page/SidebarNavCard"; */
 import { FaqList } from "@/components/ui/FaqList";
 import { getCourse } from "@/data/courses";
 import { subjectDetails } from "@/data/detailContent";
@@ -146,7 +146,7 @@ export default async function SubjectPage({ params }: Props) {
       <DetailShell
         sidebar={
           <>
-            <SidebarNavCard
+            {/* <SidebarNavCard
               title="Related subjects"
               parent={{ label: "subjects", href: "/subjects" }}
               items={subjects.map((item) => ({
@@ -163,7 +163,7 @@ export default async function SubjectPage({ params }: Props) {
                 { label: "Mode", value: "Home & online" },
                 { label: "Demo class", value: "Free" },
               ]}
-            />
+            /> */}
             <EnquiryForm
               variant="compact"
               source={`Subject — ${subject.name}`}

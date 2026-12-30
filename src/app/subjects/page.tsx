@@ -1,19 +1,31 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
-import { SubjectCard } from "@/components/cards/SubjectCard";
-import { FinalCta } from "@/components/home/FinalCta";
-import { PageHero } from "@/components/page/PageHero";
+import {
+  ArrowRight,
+  BadgeCheck,
+  BookOpen,
+  BookOpenCheck,
+  GraduationCap,
+  Phone,
+  Sparkles,
+  Target,
+  Wallet,
+} from "lucide-react";
+import { CatalogHelp } from "@/components/page/CatalogHelp";
+import { DirectoryHero } from "@/components/page/DirectoryHero";
+import { ListingDemoForm } from "@/components/page/ListingDemoForm";
+import { SubjectCatalog } from "@/components/subjects/SubjectCatalog";
 import { FaqSection } from "@/components/ui/FaqSection";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import type { Faq } from "@/data/faqs";
+import { siteConfig } from "@/data/site";
 import { subjects } from "@/data/subjects";
-import { buildPageMetadata } from "@/lib/seo";
+import { absoluteUrl, buildPageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "Home Tuition Subjects in Delhi NCR",
-    description:
-      "Subject home tuition in Delhi NCR for maths, applied maths, science, zoology, English, languages, commerce, humanities, civics, home science, computer science and AI. Classes 1-12.",
+  description:
+    "Subject home tuition in Delhi NCR for maths, applied maths, science, zoology, English, languages, commerce, humanities, civics, home science, computer science and AI. Classes 1-12.",
   path: "/subjects",
   keywords: [
     "maths home tutor Delhi NCR",
@@ -53,60 +65,146 @@ const faqs: Faq[] = [
 ];
 
 export default function SubjectsPage() {
+  const itemList = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    itemListElement: subjects.map((subject, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: subject.name,
+      url: absoluteUrl(`/subjects/${subject.slug}`),
+    })),
+  };
+
   return (
     <>
-      <PageHero
-        eyebrow="Subjects"
-        title="Subject tutors who know the syllabus, not just the textbook"
-        description="Choose a subject to see how tutors teach it, which classes are covered and how exam preparation is planned."
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(itemList) }}
+      />
+
+      <DirectoryHero
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Subjects" }]}
-        highlights={[
-          `${subjects.length} subjects`,
-          "Classes 1-12",
-          "CBSE, ICSE & IB",
-          "Home and online",
+        chips={[
+          { icon: Sparkles, label: `${subjects.length} subjects` },
+          { icon: GraduationCap, label: "Nursery to Class 12" },
+          { icon: BookOpen, label: "CBSE, ICSE & IB" },
+          { icon: BadgeCheck, label: "Free demo" },
+        ]}
+        title={
+          <>
+            Subject tutors who know the syllabus,{" "}
+            <span className="text-gold-500">not just the textbook</span>
+          </>
+        }
+        description="Choose a subject to see how tutors teach it, which classes are covered and how exam preparation is planned."
+        image={{
+          src: "/photos/exam-preparation-session.avif",
+          alt: "A student revising from a textbook with notes and a calculator",
+        }}
+        topTag={{ icon: BookOpen, label: `${subjects.length} subjects` }}
+        bottomTag={{ icon: Wallet, label: "₹0 demo class" }}
+        primaryCta={{ href: "#subject-finder", label: "Find a subject" }}
+        stats={[
+          {
+            value: (
+              <>
+                <em>{subjects.length}</em> subjects
+              </>
+            ),
+            label: "School, boards & skills",
+          },
+          {
+            value: (
+              <>
+                Nursery–<em>12</em>
+              </>
+            ),
+            label: "Classes covered",
+          },
+          {
+            value: (
+              <>
+                <em>4</em> boards
+              </>
+            ),
+            label: "CBSE · ICSE · IB · NIOS",
+          },
+          {
+            value: (
+              <>
+                <em>₹0</em> demo
+              </>
+            ),
+            label: "Home or online",
+          },
         ]}
       />
 
       <section className="section-pad">
         <div className="container-site">
-          <SectionHeading
-            eyebrow="Subject-wise tuition"
-            title="Find support for the paper that needs it"
-            description="Subject specialists for senior classes, all-subject tutors for younger students."
-          />
-          <div className="mt-8 grid grid-cols-2 gap-3 sm:mt-10 sm:gap-5 lg:grid-cols-3">
-            {subjects.map((subject) => (
-              <SubjectCard key={subject.slug} subject={subject} />
-            ))}
+          <div className="sec-head" data-reveal>
+            <div className="sec-head-copy">
+              <p className="eyebrow">
+                <BookOpenCheck className="ico" />
+                Subject-wise tuition
+              </p>
+              <SectionHeading
+                reveal={false}
+                className="mt-0"
+                title="Find support for the paper that needs it"
+                description="Subject specialists for senior classes, all-subject tutors for younger students."
+              />
+            </div>
+            <a href={siteConfig.phoneHref} className="view-link">
+              <Phone className="ico" />
+              Talk to a counsellor
+            </a>
           </div>
 
-          <div className="mt-14 rounded-2xl border border-navy-100 bg-cream/70 p-6 sm:p-8">
-            <h2 className="text-xl font-semibold sm:text-2xl">
-              Preparing for an entrance exam?
-            </h2>
-            <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted">
-              Subject tuition can run alongside focused entrance preparation.
-              Explore our exam programmes:
-            </p>
-            <div className="mt-4 flex flex-wrap gap-2.5">
-              {examLinks.map((link) => (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-navy-200 bg-white px-4 py-2 text-xs font-bold text-navy-900 transition hover:border-gold-300 hover:bg-cream"
-                >
-                  {link.label}
-                  <ArrowRight className="h-3.5 w-3.5" />
-                </Link>
-              ))}
-            </div>
-          </div>
+          <SubjectCatalog subjects={subjects} />
+
+          <CatalogHelp
+            icon={Target}
+            title="Can't find your subject or board?"
+            description="Tell us the subject, class and board you need. Subject tuition can also run alongside focused entrance preparation — explore our exam programmes:"
+            prep={[
+              "Subject",
+              "Class",
+              "Board",
+              "Topics to focus on",
+            ]}
+          >
+            <Link href="/contact#contact-form" className="btn-gold">
+              Ask about a subject
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+            {examLinks.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                className="btn-ghost-light"
+              >
+                {link.label}
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+            ))}
+          </CatalogHelp>
         </div>
       </section>
 
-      <FaqSection items={faqs} />
-      <FinalCta />
+      <FaqSection
+        items={faqs}
+        eyebrow="Subject FAQs"
+        title="Questions before choosing a subject"
+        description="Quick answers on subject coverage, boards and online classes."
+        helpTitle="Talk to a subject counsellor"
+      />
+      <ListingDemoForm
+        source="Subjects listing"
+        description="Tell us the subject, class and board. We'll match a tutor who knows the syllabus and arrange a free demo at home or online."
+        prep={["Subject", "Class", "Board", "City & locality"]}
+      />
     </>
   );
 }

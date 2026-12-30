@@ -1,0 +1,810 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RBM Tuition — Home Tuition in Delhi NCR | Design Preview</title>
+  <meta name="description" content="Verified home tutors in Delhi NCR for CBSE, ICSE and State boards — Class 1 to 12, JEE, NEET and more. Book a free demo class.">
+  <link rel="icon" href="../../public/rbm-mark.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="preview.css">
+  <link rel="stylesheet" href="home.css">
+</head>
+<body>
+
+  <!-- Announcement bar -->
+  <div class="topbar" data-topbar>
+    <div class="container topbar-in">
+      <i data-lucide="sparkles" class="ico"></i>
+      <span class="top-desktop">New session slots open — book a <strong>free demo class</strong> at home</span>
+      <span class="top-mobile">Book a <strong>free demo class</strong> at home</span>
+      <a href="#enquire">Book now <i data-lucide="arrow-right" class="ico"></i></a>
+      <button class="topbar-x" type="button" aria-label="Dismiss announcement" data-topbar-close>
+        <i data-lucide="x" class="ico"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-in">
+      <a class="brand" href="home.html" aria-label="RBM Tuition home">
+        <span class="brand-tile"><img src="../../public/rbm-mark.png" alt=""></span>
+        <span>
+          <span class="brand-name">RBM <em>Tuition</em></span>
+          <span class="brand-tag">Home Tuition · Delhi NCR</span>
+        </span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a class="active" href="home.html">Home</a>
+        <a href="#courses">Courses</a>
+        <a href="#how">How it works</a>
+        <a href="#subjects">Subjects</a>
+        <a href="#locations">Locations</a>
+        <a href="#faq">FAQs</a>
+      </nav>
+      <div class="header-actions">
+        <a class="header-phone" href="tel:+919220388165">
+          <i data-lucide="phone-call" class="ico"></i>+91 92203 88165
+        </a>
+        <a class="btn btn-primary btn-sm" href="#enquire">Book free demo</a>
+        <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav" data-menu-btn>
+          <i data-lucide="menu" class="ico menu-open-icon"></i>
+          <i data-lucide="x" class="ico menu-close-icon" style="display:none"></i>
+        </button>
+      </div>
+    </div>
+    <nav class="mobile-nav" id="mobile-nav" data-mobile-nav aria-label="Mobile">
+      <a class="m-link" href="home.html">Home <i data-lucide="chevron-right" class="ico"></i></a>
+      <a class="m-link" href="#courses">Courses <i data-lucide="chevron-right" class="ico"></i></a>
+      <a class="m-link" href="class-9-10.html">Class 9–10 Board Preparation <i data-lucide="chevron-right" class="ico"></i></a>
+      <a class="m-link" href="#how">How it works <i data-lucide="chevron-right" class="ico"></i></a>
+      <a class="m-link" href="#subjects">Subjects <i data-lucide="chevron-right" class="ico"></i></a>
+      <a class="m-link" href="#locations">Locations <i data-lucide="chevron-right" class="ico"></i></a>
+      <a class="m-link" href="#faq">FAQs <i data-lucide="chevron-right" class="ico"></i></a>
+      <div class="m-actions">
+        <a class="btn btn-ghost btn-sm" href="tel:+919220388165"><i data-lucide="phone-call" class="ico"></i>Call</a>
+        <a class="btn btn-primary btn-sm" href="#enquire">Book free demo</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- Hero -->
+    <section class="hero" id="home">
+      <div class="container hero-in">
+        <div class="hero-copy rise">
+          <span class="hero-badge">
+            <i data-lucide="graduation-cap" class="ico"></i>
+            Trusted home tuition in Delhi NCR
+          </span>
+          <h1>Home tuition in <span class="hl">Delhi NCR.</span><br>Built around <span class="hl-u">your child.<svg viewBox="0 0 220 12" preserveAspectRatio="none" aria-hidden="true"><path d="M3 8 C 40 2, 80 10, 120 5 S 190 2, 217 7" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/></svg></span></h1>
+          <p class="hero-sub">Verified home tutors for CBSE, ICSE and State boards — Class 1 to 12, JEE, NEET and more. Tell us what your child needs; we find the right teacher within 24 hours.</p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="#enquire">Book a free demo <i data-lucide="arrow-right" class="ico"></i></a>
+            <a class="btn btn-ghost" href="tel:+919220388165"><i data-lucide="phone-call" class="ico"></i>+91 92203 88165</a>
+          </div>
+          <ul class="hero-checks">
+            <li><i data-lucide="check" class="ico"></i>Free demo class</li>
+            <li><i data-lucide="check" class="ico"></i>Verified, background-checked tutors</li>
+            <li><i data-lucide="check" class="ico"></i>Free replacement guarantee</li>
+          </ul>
+        </div>
+
+        <div class="demo-card rise-2" id="enquire">
+          <span class="sticker">₹0 demo class</span>
+          <div class="demo-photo">
+            <img src="../../public/photos/hero-home-tuition.avif" alt="A home tutor guiding a student at their study table">
+            <span class="photo-pill"><i data-lucide="home" class="ico"></i>At your home or online</span>
+          </div>
+          <div class="demo-body">
+            <h2 class="demo-title">Book a free demo class</h2>
+            <p class="demo-sub">Takes 30 seconds. We call back within 30 minutes.</p>
+            <form class="demo-form" data-lead-form>
+              <div class="field">
+                <label for="home-name">Your name</label>
+                <input class="input" id="home-name" name="name" type="text" placeholder="Parent's or student's name" autocomplete="name" required>
+              </div>
+              <div class="field">
+                <label for="home-phone">Mobile number</label>
+                <input class="input" id="home-phone" name="phone" type="tel" placeholder="10-digit mobile number" autocomplete="tel" inputmode="tel" pattern="[0-9+\s-]{10,15}" required>
+              </div>
+              <div class="field">
+                <label for="home-class">Class</label>
+                <select class="input" id="home-class" name="class" required>
+                  <option value="" selected disabled>Select class</option>
+                  <option>Class 1–5</option>
+                  <option>Class 6–8</option>
+                  <option>Class 9–10</option>
+                  <option>Class 11–12</option>
+                  <option>JEE / NEET</option>
+                  <option>Other</option>
+                </select>
+              </div>
+              <button class="btn btn-primary" type="submit">Get my free demo <i data-lucide="arrow-right" class="ico"></i></button>
+              <div class="form-success" role="status" data-success="Thanks, {name}! We'll call you within 30 minutes to confirm your free demo slot."></div>
+            </form>
+            <p class="demo-note"><i data-lucide="shield-check" class="ico"></i>No payment. No obligation. Just a real demo class.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Proof strip -->
+    <section class="proof" aria-label="RBM Tuition at a glance">
+      <div class="container">
+        <div class="proof-grid">
+          <div class="stat-card sage">
+            <span class="stat-ico"><i data-lucide="users" class="ico"></i></span>
+            <div class="stat-num">23,000+</div>
+            <div class="stat-lbl">Registered tutors across Delhi NCR</div>
+          </div>
+          <div class="stat-card lilac">
+            <span class="stat-ico"><i data-lucide="map-pin" class="ico"></i></span>
+            <div class="stat-num">6 cities</div>
+            <div class="stat-lbl">Delhi, Noida, Gurgaon, Ghaziabad, Faridabad &amp; Greater Noida</div>
+          </div>
+          <div class="stat-card amber">
+            <span class="stat-ico"><i data-lucide="timer" class="ico"></i></span>
+            <div class="stat-num">30 min</div>
+            <div class="stat-lbl">Average callback time after you enquire</div>
+          </div>
+          <div class="stat-card blue">
+            <span class="stat-ico"><i data-lucide="wallet" class="ico"></i></span>
+            <div class="stat-num">₹0</div>
+            <div class="stat-lbl">Free demo class with a matched tutor</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Credentials strip -->
+    <div class="cred">
+      <div class="container cred-in">
+        <div class="cred-item"><i data-lucide="badge-check" class="ico"></i>ISO 9001:2015 <span>Certified</span></div>
+        <div class="cred-item"><i data-lucide="landmark" class="ico"></i>Udyam <span>Registered MSME</span></div>
+        <div class="cred-item"><i data-lucide="copyright" class="ico"></i>Trademark <span>Registered brand</span></div>
+        <div class="cred-item"><i data-lucide="shield-check" class="ico"></i>ID-Verified <span>Every tutor</span></div>
+      </div>
+    </div>
+
+    <!-- Courses -->
+    <section class="band tone-paper" id="courses">
+      <div class="container">
+        <div class="sec-head">
+          <div class="sec-head-copy">
+            <span class="eyebrow"><i data-lucide="book-open" class="ico"></i>Courses</span>
+            <h2 class="h2">One place for every class, board <span class="accent">and entrance exam.</span></h2>
+            <p class="sec-sub">From primary school habits to board preparation and JEE/NEET — pick a programme and we'll match a tutor who teaches it every day.</p>
+          </div>
+          <a class="view-link" href="class-9-10.html">See a sample course <i data-lucide="arrow-up-right" class="ico"></i></a>
+        </div>
+
+        <div class="filter-row" role="group" aria-label="Filter courses">
+          <button class="chip is-active" type="button" data-filter="all" aria-pressed="true">All courses</button>
+          <button class="chip" type="button" data-filter="school" aria-pressed="false">School</button>
+          <button class="chip" type="button" data-filter="boards" aria-pressed="false">Boards</button>
+          <button class="chip" type="button" data-filter="entrance" aria-pressed="false">Entrance exams</button>
+        </div>
+
+        <div class="course-grid">
+          <article class="course-card" data-cat="school">
+            <div class="course-top">
+              <span class="course-ico"><i data-lucide="blocks" class="ico"></i></span>
+              <span class="course-tag">Class 1–5</span>
+            </div>
+            <h3>Primary School</h3>
+            <p>Strong reading, writing and numeracy habits — built patiently, one small win at a time.</p>
+            <ul class="course-list">
+              <li><i data-lucide="check" class="ico"></i>All subjects</li>
+              <li><i data-lucide="check" class="ico"></i>Homework support</li>
+              <li><i data-lucide="check" class="ico"></i>Activity-based learning</li>
+            </ul>
+            <a class="course-link" href="#enquire">Book a demo <i data-lucide="arrow-right" class="ico"></i></a>
+          </article>
+
+          <article class="course-card" data-cat="school">
+            <div class="course-top">
+              <span class="course-ico"><i data-lucide="notebook-pen" class="ico"></i></span>
+              <span class="course-tag">Class 6–8</span>
+            </div>
+            <h3>Middle School</h3>
+            <p>Subject-wise tutors who make the basics click before board pressure begins.</p>
+            <ul class="course-list">
+              <li><i data-lucide="check" class="ico"></i>Maths &amp; Science</li>
+              <li><i data-lucide="check" class="ico"></i>English &amp; Hindi</li>
+              <li><i data-lucide="check" class="ico"></i>Social Science</li>
+            </ul>
+            <a class="course-link" href="#enquire">Book a demo <i data-lucide="arrow-right" class="ico"></i></a>
+          </article>
+
+          <article class="course-card feature" data-cat="boards">
+            <div class="course-top">
+              <span class="course-ico"><i data-lucide="clipboard-check" class="ico"></i></span>
+              <span class="course-tag">Class 9–10</span>
+            </div>
+            <h3>Board Preparation</h3>
+            <p>CBSE and ICSE specialists for Maths, Science, Social Science and languages — with weekly tests and answer-writing practice.</p>
+            <ul class="course-list">
+              <li><i data-lucide="check" class="ico"></i>CBSE · ICSE · State boards</li>
+              <li><i data-lucide="check" class="ico"></i>Weekly chapter tests</li>
+              <li><i data-lucide="check" class="ico"></i>Doubt-clearing sessions</li>
+            </ul>
+            <a class="course-link" href="class-9-10.html">Explore Class 9–10 course <i data-lucide="arrow-right" class="ico"></i></a>
+          </article>
+
+          <article class="course-card" data-cat="school boards">
+            <div class="course-top">
+              <span class="course-ico"><i data-lucide="atom" class="ico"></i></span>
+              <span class="course-tag">Class 11–12</span>
+            </div>
+            <h3>Science Stream</h3>
+            <p>Physics, Chemistry, Maths and Biology with tutors who teach for marks as well as real understanding.</p>
+            <ul class="course-list">
+              <li><i data-lucide="check" class="ico"></i>PCM / PCB</li>
+              <li><i data-lucide="check" class="ico"></i>Practical assistance</li>
+              <li><i data-lucide="check" class="ico"></i>Board answer drills</li>
+            </ul>
+            <a class="course-link" href="#enquire">Book a demo <i data-lucide="arrow-right" class="ico"></i></a>
+          </article>
+
+          <article class="course-card" data-cat="entrance">
+            <div class="course-top">
+              <span class="course-ico"><i data-lucide="target" class="ico"></i></span>
+              <span class="course-tag">Entrance</span>
+            </div>
+            <h3>JEE Preparation</h3>
+            <p>Concept-first Physics, Chemistry and Maths coaching at home, with mock tests and error logs.</p>
+            <ul class="course-list">
+              <li><i data-lucide="check" class="ico"></i>Mains + Advanced</li>
+              <li><i data-lucide="check" class="ico"></i>Mock test analysis</li>
+              <li><i data-lucide="check" class="ico"></i>1:1 at home</li>
+            </ul>
+            <a class="course-link" href="#enquire">Book a demo <i data-lucide="arrow-right" class="ico"></i></a>
+          </article>
+
+          <article class="course-card" data-cat="entrance">
+            <div class="course-top">
+              <span class="course-ico"><i data-lucide="stethoscope" class="ico"></i></span>
+              <span class="course-tag">Entrance</span>
+            </div>
+            <h3>NEET Preparation</h3>
+            <p>NCERT-anchored Biology, Chemistry and Physics preparation for medical aspirants.</p>
+            <ul class="course-list">
+              <li><i data-lucide="check" class="ico"></i>NCERT mastery</li>
+              <li><i data-lucide="check" class="ico"></i>Weekly Biology tests</li>
+              <li><i data-lucide="check" class="ico"></i>Doubt-clearing</li>
+            </ul>
+            <a class="course-link" href="#enquire">Book a demo <i data-lucide="arrow-right" class="ico"></i></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- How matching works -->
+    <section class="band match" id="how">
+      <div class="container">
+        <div class="sec-head">
+          <div class="sec-head-copy">
+            <span class="eyebrow"><i data-lucide="sparkles" class="ico"></i>How it works</span>
+            <h2 class="h2">From “I need a tutor” to <span class="accent">a great demo class.</span></h2>
+            <p class="sec-sub">Four simple steps. No endless calls, no random listings — just a shortlist built around your child.</p>
+          </div>
+        </div>
+
+        <div class="match-grid">
+          <div>
+            <div class="steps" role="tablist" aria-label="How matching works">
+              <button class="step-tab" type="button" role="tab" aria-selected="true" aria-controls="pane-1" id="tab-1" data-step-tab="1">
+                <span class="num">1</span>
+                <span>
+                  <strong>Share what you need</strong>
+                  <span class="desc">Class, board, subject and area — takes under a minute.</span>
+                </span>
+              </button>
+              <button class="step-tab" type="button" role="tab" aria-selected="false" aria-controls="pane-2" id="tab-2" data-step-tab="2" tabindex="-1">
+                <span class="num">2</span>
+                <span>
+                  <strong>We shortlist the right tutors</strong>
+                  <span class="desc">Matched by board, subject, locality and your child's learning style.</span>
+                </span>
+              </button>
+              <button class="step-tab" type="button" role="tab" aria-selected="false" aria-controls="pane-3" id="tab-3" data-step-tab="3" tabindex="-1">
+                <span class="num">3</span>
+                <span>
+                  <strong>Book a free demo class</strong>
+                  <span class="desc">The tutor comes home — or meets online — for a full trial lesson.</span>
+                </span>
+              </button>
+              <button class="step-tab" type="button" role="tab" aria-selected="false" aria-controls="pane-4" id="tab-4" data-step-tab="4" tabindex="-1">
+                <span class="num">4</span>
+                <span>
+                  <strong>Start classes with weekly tracking</strong>
+                  <span class="desc">Continue with the tutor, or switch free of charge.</span>
+                </span>
+              </button>
+            </div>
+            <div class="match-cta">
+              <a class="btn btn-primary" href="#enquire">Book your free demo <i data-lucide="arrow-right" class="ico"></i></a>
+            </div>
+          </div>
+
+          <div class="preview-panel">
+            <div class="preview-bar">
+              <span class="dots"><i></i><i></i><i></i></span>
+              Parent dashboard preview
+              <span class="live"><i></i>Sample</span>
+            </div>
+
+            <div class="preview-pane is-active" id="pane-1" role="tabpanel" aria-labelledby="tab-1" data-step-pane="1">
+              <h3 class="pane-title">Your requirement</h3>
+              <p class="pane-sub">Class 9 · CBSE · Maths &amp; Science · Dwarka, Delhi</p>
+              <div class="pane-chips">
+                <span class="pane-chip"><i data-lucide="graduation-cap" class="ico"></i>Class 9–10</span>
+                <span class="pane-chip"><i data-lucide="clipboard-check" class="ico"></i>CBSE</span>
+                <span class="pane-chip"><i data-lucide="calculator" class="ico"></i>Mathematics</span>
+                <span class="pane-chip"><i data-lucide="flask-conical" class="ico"></i>Science</span>
+                <span class="pane-chip"><i data-lucide="map-pin" class="ico"></i>Dwarka, Delhi</span>
+                <span class="pane-chip"><i data-lucide="clock" class="ico"></i>Evenings, 3 days a week</span>
+              </div>
+              <div class="pane-foot">
+                We shortlist tutors who teach your board and live nearby.
+                <strong>Shortlist in under 24 hrs</strong>
+              </div>
+            </div>
+
+            <div class="preview-pane" id="pane-2" role="tabpanel" aria-labelledby="tab-2" data-step-pane="2" hidden>
+              <h3 class="pane-title">3 tutors shortlisted</h3>
+              <p class="pane-sub">Verified, board-specific and available at your preferred time.</p>
+              <div class="tutor-row">
+                <span class="tutor-av">SV</span>
+                <span class="tutor-info"><strong>Shalini Verma</strong><span>M.Sc Mathematics · 8 yrs · Dwarka</span></span>
+                <span class="tutor-badge"><i data-lucide="star" class="ico"></i>Top match</span>
+              </div>
+              <div class="tutor-row">
+                <span class="tutor-av">RK</span>
+                <span class="tutor-info"><strong>Rakesh Kumar</strong><span>B.Ed, Science · 11 yrs · Janakpuri</span></span>
+                <span class="tutor-badge"><i data-lucide="check" class="ico"></i>Verified</span>
+              </div>
+              <div class="tutor-row">
+                <span class="tutor-av">AM</span>
+                <span class="tutor-info"><strong>Ananya Mehta</strong><span>M.Sc Physics · 6 yrs · 4.8★ rating</span></span>
+                <span class="tutor-badge"><i data-lucide="check" class="ico"></i>Verified</span>
+              </div>
+              <div class="pane-foot">
+                Every tutor is ID-verified, qualification-checked and interviewed.
+                <strong>2% acceptance</strong>
+              </div>
+            </div>
+
+            <div class="preview-pane" id="pane-3" role="tabpanel" aria-labelledby="tab-3" data-step-pane="3" hidden>
+              <h3 class="pane-title">Pick a demo slot</h3>
+              <p class="pane-sub">Free 45-minute demo — at home or online.</p>
+              <div class="slot-grid">
+                <div class="slot"><b>Fri 20</b>5:00 PM</div>
+                <div class="slot picked"><b>Sat 21</b>10:00 AM</div>
+                <div class="slot"><b>Sat 21</b>12:00 PM</div>
+                <div class="slot"><b>Sat 21</b>4:00 PM</div>
+                <div class="slot off"><b>Sun 22</b>10:00 AM</div>
+                <div class="slot off"><b>Sun 22</b>12:00 PM</div>
+              </div>
+              <div class="pane-foot">
+                Choose home or online — the demo is free either way.
+                <strong>₹0</strong>
+              </div>
+            </div>
+
+            <div class="preview-pane" id="pane-4" role="tabpanel" aria-labelledby="tab-4" data-step-pane="4" hidden>
+              <h3 class="pane-title">Weekly progress, tracked</h3>
+              <p class="pane-sub">Chapter test scores for the last five weeks — Class 9 Science.</p>
+              <div class="bars">
+                <div class="bar"><i style="height:34px"></i><span>W1</span></div>
+                <div class="bar"><i style="height:46px"></i><span>W2</span></div>
+                <div class="bar"><i style="height:58px"></i><span>W3</span></div>
+                <div class="bar good"><i style="height:70px"></i><span>W4</span></div>
+                <div class="bar good"><i style="height:86px"></i><span>W5</span></div>
+              </div>
+              <div class="pane-foot">
+                If it's not working, we replace the tutor — no questions asked.
+                <strong>Free replacement</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why RBM -->
+    <section class="band tone-cream" id="why">
+      <div class="container">
+        <div class="why-grid">
+          <div class="why-photo">
+            <img src="../../public/photos/home-tuition-session.avif" alt="A tutor explaining a concept to a student during a home tuition session">
+            <div class="why-float">
+              <span class="stat-ico"><i data-lucide="shield-check" class="ico"></i></span>
+              <span>
+                <strong>ID-verified tutors</strong>
+                <span>Background &amp; qualification checked</span>
+              </span>
+            </div>
+          </div>
+          <div>
+            <span class="eyebrow"><i data-lucide="heart-handshake" class="ico"></i>Why parents choose RBM</span>
+            <h2 class="h2">Tutors you can trust. <span class="accent">Progress you can see.</span></h2>
+            <p class="sec-sub">A great tutor is more than a degree. We look for people who can explain patiently, show up on time and make your child feel capable.</p>
+            <div class="reasons">
+              <div class="reason">
+                <span class="r-ico"><i data-lucide="user-check" class="ico"></i></span>
+                <h3>Screened &amp; verified</h3>
+                <p>Every tutor is interviewed, ID-verified and checked for subject knowledge and teaching style before they meet your child.</p>
+              </div>
+              <div class="reason">
+                <span class="r-ico"><i data-lucide="calendar" class="ico"></i></span>
+                <h3>Flexible scheduling</h3>
+                <p>Mornings, evenings or weekends — at home or online. Life happens; rescheduling is easy.</p>
+              </div>
+              <div class="reason">
+                <span class="r-ico"><i data-lucide="trending-up" class="ico"></i></span>
+                <h3>Progress you can see</h3>
+                <p>Regular chapter tests, answer-writing practice and a simple weekly update so you always know where your child stands.</p>
+              </div>
+              <div class="reason">
+                <span class="r-ico"><i data-lucide="refresh-cw" class="ico"></i></span>
+                <h3>Free tutor replacement</h3>
+                <p>If the teaching style isn't the right fit, we arrange a replacement tutor at no extra cost.</p>
+              </div>
+            </div>
+            <div class="why-cta">
+              <a class="btn btn-primary" href="#enquire">Book a free demo <i data-lucide="arrow-right" class="ico"></i></a>
+              <span class="note"><i data-lucide="check-circle" class="ico"></i>No fees until you're happy with the demo</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Subjects -->
+    <section class="band tone-paper" id="subjects">
+      <div class="container">
+        <div class="sec-head">
+          <div class="sec-head-copy">
+            <span class="eyebrow"><i data-lucide="layers" class="ico"></i>Subjects we cover</span>
+            <h2 class="h2">Every subject your child needs — <span class="accent">one place.</span></h2>
+            <p class="sec-sub">Class 1 to 12, CBSE, ICSE and State boards. If it's on the syllabus, we have a tutor who teaches it well.</p>
+          </div>
+          <a class="view-link" href="#enquire">Find a tutor <i data-lucide="arrow-up-right" class="ico"></i></a>
+        </div>
+        <div class="subject-grid">
+          <a class="subject-tile" href="#enquire"><span class="s-ico"><i data-lucide="calculator" class="ico"></i></span>Mathematics</a>
+          <a class="subject-tile" href="#enquire"><span class="s-ico"><i data-lucide="flask-conical" class="ico"></i></span>Science</a>
+          <a class="subject-tile" href="#enquire"><span class="s-ico"><i data-lucide="book-open" class="ico"></i></span>English</a>
+          <a class="subject-tile" href="#enquire"><span class="s-ico"><i data-lucide="globe" class="ico"></i></span>Social Science</a>
+          <a class="subject-tile" href="#enquire"><span class="s-ico"><i data-lucide="languages" class="ico"></i></span>Hindi</a>
+          <a class="subject-tile" href="#enquire"><span class="s-ico"><i data-lucide="atom" class="ico"></i></span>Physics</a>
+          <a class="subject-tile" href="#enquire"><span class="s-ico"><i data-lucide="test-tube" class="ico"></i></span>Chemistry</a>
+          <a class="subject-tile" href="#enquire"><span class="s-ico"><i data-lucide="dna" class="ico"></i></span>Biology</a>
+          <a class="subject-tile" href="#enquire"><span class="s-ico"><i data-lucide="receipt" class="ico"></i></span>Accountancy</a>
+          <a class="subject-tile" href="#enquire"><span class="s-ico"><i data-lucide="trending-up" class="ico"></i></span>Economics</a>
+          <a class="subject-tile" href="#enquire"><span class="s-ico"><i data-lucide="briefcase" class="ico"></i></span>Business Studies</a>
+          <a class="subject-tile" href="#enquire"><span class="s-ico"><i data-lucide="cpu" class="ico"></i></span>Computer Science</a>
+        </div>
+        <p class="subjects-note">Need something specific — like Sanskrit, Engineering Drawing or a board-specific language? <a href="#enquire">Tell us</a> and we'll find the right tutor.</p>
+      </div>
+    </section>
+
+    <!-- Locations -->
+    <section class="band tone-cream" id="locations">
+      <div class="container">
+        <div class="sec-head">
+          <div class="sec-head-copy">
+            <span class="eyebrow"><i data-lucide="map-pin" class="ico"></i>Where we teach</span>
+            <h2 class="h2">Across <span class="accent">Delhi NCR</span> — at your home.</h2>
+            <p class="sec-sub">Home tuition and online classes in six cities, with tutors who live close by so they actually show up.</p>
+          </div>
+          <a class="view-link" href="#enquire">Check your locality <i data-lucide="arrow-up-right" class="ico"></i></a>
+        </div>
+        <div class="loc-grid">
+          <article class="loc-card">
+            <div class="loc-top"><span>Home &amp; online tuition</span><i data-lucide="map-pin" class="ico"></i></div>
+            <h3>Delhi</h3>
+            <ul class="loc-areas"><li>Dwarka</li><li>Rohini</li><li>Janakpuri</li><li>Saket</li><li>Pitampura</li></ul>
+            <a class="loc-link" href="#enquire">Find a tutor in Delhi <i data-lucide="arrow-right" class="ico"></i></a>
+          </article>
+          <article class="loc-card">
+            <div class="loc-top"><span>Home &amp; online tuition</span><i data-lucide="map-pin" class="ico"></i></div>
+            <h3>Noida</h3>
+            <ul class="loc-areas"><li>Sector 18</li><li>Sector 62</li><li>Sector 76</li><li>Sector 137</li><li>Sector 150</li></ul>
+            <a class="loc-link" href="#enquire">Find a tutor in Noida <i data-lucide="arrow-right" class="ico"></i></a>
+          </article>
+          <article class="loc-card">
+            <div class="loc-top"><span>Home &amp; online tuition</span><i data-lucide="map-pin" class="ico"></i></div>
+            <h3>Greater Noida</h3>
+            <ul class="loc-areas"><li>Alpha 1</li><li>Beta 2</li><li>Pari Chowk</li><li>Greater Noida West</li></ul>
+            <a class="loc-link" href="#enquire">Find a tutor in Greater Noida <i data-lucide="arrow-right" class="ico"></i></a>
+          </article>
+          <article class="loc-card">
+            <div class="loc-top"><span>Home &amp; online tuition</span><i data-lucide="map-pin" class="ico"></i></div>
+            <h3>Gurgaon</h3>
+            <ul class="loc-areas"><li>Sector 56</li><li>DLF Phase 3</li><li>Golf Course Road</li><li>Sohna Road</li><li>Sector 49</li></ul>
+            <a class="loc-link" href="#enquire">Find a tutor in Gurgaon <i data-lucide="arrow-right" class="ico"></i></a>
+          </article>
+          <article class="loc-card">
+            <div class="loc-top"><span>Home &amp; online tuition</span><i data-lucide="map-pin" class="ico"></i></div>
+            <h3>Ghaziabad</h3>
+            <ul class="loc-areas"><li>Indirapuram</li><li>Vaishali</li><li>Raj Nagar Extension</li><li>Kavi Nagar</li><li>Crossings Republik</li></ul>
+            <a class="loc-link" href="#enquire">Find a tutor in Ghaziabad <i data-lucide="arrow-right" class="ico"></i></a>
+          </article>
+          <article class="loc-card">
+            <div class="loc-top"><span>Home &amp; online tuition</span><i data-lucide="map-pin" class="ico"></i></div>
+            <h3>Faridabad</h3>
+            <ul class="loc-areas"><li>Sector 21</li><li>NIT 5</li><li>Sector 86</li><li>Greenfield</li><li>Ballabhgarh</li></ul>
+            <a class="loc-link" href="#enquire">Find a tutor in Faridabad <i data-lucide="arrow-right" class="ico"></i></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="band tone-paper" id="testimonials">
+      <div class="container">
+        <div class="sec-head">
+          <div class="sec-head-copy">
+            <span class="eyebrow"><i data-lucide="message-square-heart" class="ico"></i>Parent stories</span>
+            <h2 class="h2">Parents trust us with <span class="accent">their children's future.</span></h2>
+            <p class="sec-sub">Real feedback from families across Delhi NCR after their first few months with an RBM tutor.</p>
+          </div>
+        </div>
+        <div class="testi-grid">
+          <article class="testi-card">
+            <div class="testi-stars" aria-label="Rated 4.5 out of 5">
+              <i data-lucide="star" class="ico"></i><i data-lucide="star" class="ico"></i><i data-lucide="star" class="ico"></i><i data-lucide="star" class="ico"></i><i data-lucide="star" class="ico" style="opacity:.3"></i>
+              <span>4.5 / 5</span>
+            </div>
+            <p class="testi-quote">“The tutor understood exactly where my son was losing marks in Maths. Within two months his score moved from 62 to 84, and he stopped fearing the subject.”</p>
+            <div class="testi-person">
+              <span class="testi-av">RS</span>
+              <span><strong>Rajesh Sharma</strong><span>Class 10 · Mathematics</span></span>
+            </div>
+          </article>
+          <article class="testi-card">
+            <div class="testi-stars" aria-label="Rated 4.5 out of 5">
+              <i data-lucide="star" class="ico"></i><i data-lucide="star" class="ico"></i><i data-lucide="star" class="ico"></i><i data-lucide="star" class="ico"></i><i data-lucide="star" class="ico" style="opacity:.3"></i>
+              <span>4.5 / 5</span>
+            </div>
+            <p class="testi-quote">“Concept clarity improved a lot. The weekly tests and doubt sessions made a real difference before the board exams — she finally believes she can do Physics.”</p>
+            <div class="testi-person">
+              <span class="testi-av">PV</span>
+              <span><strong>Priya Verma</strong><span>Class 12 · Physics</span></span>
+            </div>
+          </article>
+          <article class="testi-card">
+            <div class="testi-stars" aria-label="Rated 5 out of 5">
+              <i data-lucide="star" class="ico"></i><i data-lucide="star" class="ico"></i><i data-lucide="star" class="ico"></i><i data-lucide="star" class="ico"></i><i data-lucide="star" class="ico"></i>
+              <span>5.0 / 5</span>
+            </div>
+            <p class="testi-quote">“My tutor was patient and always prepared. Organic Chemistry finally made sense, and I walked into the exam feeling confident for the first time.”</p>
+            <div class="testi-person">
+              <span class="testi-av">AY</span>
+              <span><strong>Ankit Yadav</strong><span>Class 12 · Chemistry</span></span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tutor band -->
+    <section class="band tone-cream">
+      <div class="container">
+        <div class="tutor-band">
+          <div>
+            <span class="eyebrow"><i data-lucide="graduation-cap" class="ico"></i>For teachers</span>
+            <h2>Teach with RBM. <span class="accent">Grow with every student.</span></h2>
+            <p>Join 23,000+ tutors earning on their own schedule — taking classes at students' homes or online across Delhi NCR.</p>
+            <div class="btn-row">
+              <a class="btn btn-primary" href="#enquire">Apply to teach <i data-lucide="arrow-right" class="ico"></i></a>
+              <a class="btn btn-ghost" href="https://wa.me/919220388165" target="_blank" rel="noopener"><i data-lucide="message-circle" class="ico"></i>WhatsApp us</a>
+            </div>
+          </div>
+          <ul class="tutor-perks">
+            <li><i data-lucide="check" class="ico"></i>Flexible schedule — you choose your slots</li>
+            <li><i data-lucide="check" class="ico"></i>Regular student leads in your locality</li>
+            <li><i data-lucide="check" class="ico"></i>Fair pay, paid on time</li>
+            <li><i data-lucide="check" class="ico"></i>A support team that actually picks up</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Blog -->
+    <section class="band tone-paper" id="blog">
+      <div class="container">
+        <div class="sec-head">
+          <div class="sec-head-copy">
+            <span class="eyebrow"><i data-lucide="newspaper" class="ico"></i>Guides for parents</span>
+            <h2 class="h2">Honest answers, <span class="accent">before you decide.</span></h2>
+            <p class="sec-sub">Practical, no-jargon reads on choosing tutors, boards and study habits — written for Delhi NCR families.</p>
+          </div>
+          <a class="view-link" href="#blog">All articles <i data-lucide="arrow-up-right" class="ico"></i></a>
+        </div>
+        <div class="blog-grid">
+          <article class="blog-card">
+            <div class="blog-thumb"><img src="../../public/photos/home-tuition-session.avif" alt="A tutor teaching a student at home"></div>
+            <div class="blog-body">
+              <div class="blog-meta">
+                <span><i data-lucide="calendar" class="ico"></i>10 Nov 2026</span>
+                <span><i data-lucide="clock" class="ico"></i>8 min read</span>
+              </div>
+              <h3>Home Tuition in Delhi NCR: A Complete Parent's Guide</h3>
+              <span class="read">Read the guide <i data-lucide="arrow-right" class="ico"></i></span>
+            </div>
+          </article>
+          <article class="blog-card">
+            <div class="blog-thumb"><img src="../../public/photos/blog-tutor-fees.avif" alt="A parent and tutor discussing fees at a table"></div>
+            <div class="blog-body">
+              <div class="blog-meta">
+                <span><i data-lucide="calendar" class="ico"></i>4 Nov 2026</span>
+                <span><i data-lucide="clock" class="ico"></i>6 min read</span>
+              </div>
+              <h3>How Much Does a Home Tutor Cost in Delhi, Noida &amp; Gurgaon?</h3>
+              <span class="read">Read the guide <i data-lucide="arrow-right" class="ico"></i></span>
+            </div>
+          </article>
+          <article class="blog-card">
+            <div class="blog-thumb"><img src="../../public/photos/blog-board-choice.avif" alt="Books and notes for comparing school boards"></div>
+            <div class="blog-body">
+              <div class="blog-meta">
+                <span><i data-lucide="calendar" class="ico"></i>27 Oct 2026</span>
+                <span><i data-lucide="clock" class="ico"></i>7 min read</span>
+              </div>
+              <h3>CBSE vs ICSE vs IB: Which Board Suits Your Child?</h3>
+              <span class="read">Read the guide <i data-lucide="arrow-right" class="ico"></i></span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="band tone-cream" id="faq">
+      <div class="container">
+        <div class="faq-grid">
+          <div class="faq-aside">
+            <span class="eyebrow"><i data-lucide="message-circle-question" class="ico"></i>FAQs</span>
+            <h2 class="h2">Questions parents ask us <span class="accent">every day.</span></h2>
+            <p class="sec-sub">Can't find your answer here? Call or WhatsApp us — a real person will help you figure it out, even if you don't book yet.</p>
+            <div class="faq-help">
+              <span class="ph-ico"><i data-lucide="phone-call" class="ico"></i></span>
+              <span>
+                <strong>Talk to a real person</strong>
+                <a href="tel:+919220388165">+91 92203 88165</a>
+              </span>
+            </div>
+          </div>
+          <div class="faq-list">
+            <details class="faq-item" open>
+              <summary>Which areas in Delhi NCR do you cover? <span class="faq-ico"><i data-lucide="plus" class="ico"></i></span></summary>
+              <div class="faq-a">We provide home tuition across Delhi, Noida, Greater Noida, Gurgaon, Ghaziabad and Faridabad. Share your locality and we'll match you with tutors nearby — or arrange online classes if none are available.</div>
+            </details>
+            <details class="faq-item">
+              <summary>Which classes and boards do you teach? <span class="faq-ico"><i data-lucide="plus" class="ico"></i></span></summary>
+              <div class="faq-a">Class 1 to 12 across CBSE, ICSE, IB, NIOS and State boards, plus entrance preparation for JEE, NEET, CUET and more. We cover all major subjects, including Maths, Science, English, Hindi and Commerce.</div>
+            </details>
+            <details class="faq-item">
+              <summary>How much does home tuition cost? <span class="faq-ico"><i data-lucide="plus" class="ico"></i></span></summary>
+              <div class="faq-a">Fees depend on the class, subject, number of sessions per week and the tutor's experience. After the free demo, you receive a clear monthly fee with no hidden charges. Share your requirement for an exact quote.</div>
+            </details>
+            <details class="faq-item">
+              <summary>Is the demo class really free? <span class="faq-ico"><i data-lucide="plus" class="ico"></i></span></summary>
+              <div class="faq-a">Yes. The first demo class is completely free — at your home or online. You pay only if you're happy with the tutor and want to continue regular classes.</div>
+            </details>
+            <details class="faq-item">
+              <summary>How are your tutors verified? <span class="faq-ico"><i data-lucide="plus" class="ico"></i></span></summary>
+              <div class="faq-a">Every tutor is interviewed, ID-verified and checked for qualifications and subject knowledge. We also take feedback after classes and replace a tutor free of cost if the fit isn't right.</div>
+            </details>
+            <details class="faq-item">
+              <summary>Do you offer online tuition as well? <span class="faq-ico"><i data-lucide="plus" class="ico"></i></span></summary>
+              <div class="faq-a">Yes. If a home tutor isn't available in your area or you prefer the flexibility, we arrange one-to-one online classes with the same verified tutors and the same progress tracking.</div>
+            </details>
+            <details class="faq-item">
+              <summary>How quickly can I get a tutor? <span class="faq-ico"><i data-lucide="plus" class="ico"></i></span></summary>
+              <div class="faq-a">We usually call back within 30 minutes and arrange a demo within 2–3 days once we understand your requirement.</div>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="final">
+      <div class="container">
+        <span class="hero-badge"><i data-lucide="sparkles" class="ico"></i>Free demo · No advance payment</span>
+        <h2 style="margin-top:20px">Right teacher. Right guidance. <span class="accent">Bright future.</span></h2>
+        <p>Tell us your child's class and subject. We'll call you back within 30 minutes and arrange a free demo class with a verified tutor near you.</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="#enquire">Book a free demo <i data-lucide="arrow-right" class="ico"></i></a>
+          <a class="btn btn-ghost" href="tel:+919220388165"><i data-lucide="phone-call" class="ico"></i>+91 92203 88165</a>
+        </div>
+        <div class="final-note">
+          <span><i data-lucide="check" class="ico"></i>Free demo class</span>
+          <span><i data-lucide="check" class="ico"></i>Verified tutors</span>
+          <span><i data-lucide="check" class="ico"></i>Replacement guarantee</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="home.html" aria-label="RBM Tuition home">
+            <span class="brand-tile"><img src="../../public/rbm-mark.png" alt=""></span>
+            <span>
+              <span class="brand-name">RBM <em>Tuition</em></span>
+              <span class="brand-tag">Home Tuition · Delhi NCR</span>
+            </span>
+          </a>
+          <p>Verified home tutors for Class 1–12, CBSE, ICSE and State boards, JEE and NEET — across Delhi NCR, at your home or online.</p>
+          <div class="socials">
+            <a href="#home" aria-label="Facebook"><i data-lucide="facebook" class="ico"></i></a>
+            <a href="#home" aria-label="Instagram"><i data-lucide="instagram" class="ico"></i></a>
+            <a href="#home" aria-label="YouTube"><i data-lucide="youtube" class="ico"></i></a>
+            <a href="#home" aria-label="LinkedIn"><i data-lucide="linkedin" class="ico"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Courses</h4>
+          <a href="#enquire">Class 1–5 Primary School</a>
+          <a href="#enquire">Class 6–8 Middle School</a>
+          <a href="class-9-10.html">Class 9–10 Board Preparation</a>
+          <a href="#enquire">Class 11–12 Science Stream</a>
+          <a href="#enquire">JEE Preparation</a>
+          <a href="#enquire">NEET Preparation</a>
+        </div>
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <a href="#how">How it works</a>
+          <a href="#subjects">Subjects</a>
+          <a href="#locations">Locations</a>
+          <a href="#testimonials">Parent stories</a>
+          <a href="#blog">Parent guides</a>
+          <a href="#faq">FAQs</a>
+        </div>
+        <div class="footer-col">
+          <h4>Get in touch</h4>
+          <ul class="footer-contact">
+            <li><i data-lucide="phone" class="ico"></i><a href="tel:+919220388165">+91 92203 88165</a></li>
+            <li><i data-lucide="message-circle" class="ico"></i><a href="https://wa.me/919220388165" target="_blank" rel="noopener">WhatsApp us</a></li>
+            <li><i data-lucide="mail" class="ico"></i><a href="mailto:info@rbmtuition.com">info@rbmtuition.com</a></li>
+            <li><i data-lucide="map-pin" class="ico"></i><span>Serving Delhi, Noida, Greater Noida, Gurgaon, Ghaziabad &amp; Faridabad</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 RBM Tuition. All rights reserved.</span>
+        <div class="footer-legal">
+          <a href="#home">Privacy Policy</a>
+          <a href="#home">Terms of Use</a>
+          <a href="#home">Refund Policy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile sticky bar -->
+  <nav class="mobile-cta" aria-label="Quick actions">
+    <div class="mobile-cta-in">
+      <a href="tel:+919220388165"><i data-lucide="phone" class="ico"></i>Call</a>
+      <a href="https://wa.me/919220388165" target="_blank" rel="noopener"><i data-lucide="message-circle" class="ico"></i>WhatsApp</a>
+      <a class="primary" href="#enquire"><i data-lucide="calendar" class="ico"></i>Book demo</a>
+    </div>
+  </nav>
+
+  <script src="lucide.min.js"></script>
+  <script src="preview.js"></script>
+</body>
+</html>

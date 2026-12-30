@@ -6,8 +6,8 @@ import { EnquiryForm } from "@/components/forms/EnquiryForm";
 import { FinalCta } from "@/components/home/FinalCta";
 import { DetailShell } from "@/components/page/DetailShell";
 import { PageHero } from "@/components/page/PageHero";
-import { QuickFactsCard } from "@/components/page/QuickFactsCard";
-import { SidebarNavCard } from "@/components/page/SidebarNavCard";
+/* import { QuickFactsCard } from "@/components/page/QuickFactsCard"; */
+/* import { SidebarNavCard } from "@/components/page/SidebarNavCard"; */
 import { FaqList } from "@/components/ui/FaqList";
 import { courses } from "@/data/courses";
 import { cities, getArea, getCity, locationImage } from "@/data/locations";
@@ -163,7 +163,7 @@ export default async function AreaPage({ params }: Props) {
       <DetailShell
         sidebar={
           <>
-            <SidebarNavCard
+            {/* <SidebarNavCard
               title={`Explore ${city.name} areas`}
               parent={{
                 label: `${city.name} areas`,
@@ -183,7 +183,7 @@ export default async function AreaPage({ params }: Props) {
                 { label: "Mode", value: "Home & online" },
                 { label: "Demo class", value: "Free" },
               ]}
-            />
+            /> */}
             <EnquiryForm
               variant="compact"
               source={`Area — ${area.name}, ${city.name}`}

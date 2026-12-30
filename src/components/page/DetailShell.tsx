@@ -14,6 +14,7 @@ export function DetailShell({
         <aside
           id="enquire"
           className="scroll-mt-24 space-y-4 lg:sticky lg:top-24"
+          data-reveal="right"
         >
           {sidebar}
         </aside>

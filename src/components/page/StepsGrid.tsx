@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import type { LucideIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -13,6 +14,8 @@ export function StepsGrid({ steps }: { steps: Step[] }) {
       {steps.map(({ icon: Icon, title, description }, index) => (
         <div
           key={title}
+          data-reveal="scale"
+          style={{ "--reveal-delay": `${index * 70}ms` } as CSSProperties}
           className={cn(
             "rounded-2xl border border-navy-100 bg-cream/60 p-4 sm:p-5",
             index === steps.length - 1 &&

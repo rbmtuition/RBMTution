@@ -6,6 +6,7 @@ export type BlogPost = {
   date: string;
   displayDate: string;
   readingTime: string;
+  tags: string[];
 };
 
 export const blogPosts: BlogPost[] = [
@@ -18,6 +19,7 @@ export const blogPosts: BlogPost[] = [
     date: "2026-11-10",
     displayDate: "10 Nov 2026",
     readingTime: "8 min read",
+    tags: ["home tuition", "choosing a tutor", "parents", "demo class"],
   },
   {
     slug: "home-tutor-cost-delhi-noida-gurgaon",
@@ -28,6 +30,7 @@ export const blogPosts: BlogPost[] = [
     date: "2026-11-04",
     displayDate: "4 Nov 2026",
     readingTime: "6 min read",
+    tags: ["fees", "budget", "home tuition", "choosing a tutor"],
   },
   {
     slug: "cbse-vs-icse-vs-ib",
@@ -38,6 +41,7 @@ export const blogPosts: BlogPost[] = [
     date: "2026-10-27",
     displayDate: "27 Oct 2026",
     readingTime: "7 min read",
+    tags: ["boards", "cbse", "icse", "ib", "school"],
   },
   {
     slug: "jee-vs-neet-after-class-10",
@@ -48,6 +52,7 @@ export const blogPosts: BlogPost[] = [
     date: "2026-10-18",
     displayDate: "18 Oct 2026",
     readingTime: "7 min read",
+    tags: ["entrance exams", "jee", "neet", "science", "career"],
   },
   {
     slug: "signs-your-child-needs-a-tutor",
@@ -58,6 +63,7 @@ export const blogPosts: BlogPost[] = [
     date: "2026-10-09",
     displayDate: "9 Oct 2026",
     readingTime: "5 min read",
+    tags: ["learning support", "parents", "study habits", "home tuition"],
   },
 ];
 
@@ -90,4 +96,21 @@ export function getPost(slug: string) {
 
 export function getBlogImage(slug: string) {
   return blogImages[slug];
+}
+
+export function getRelatedPosts(post: BlogPost, limit = 3) {
+  return blogPosts
+    .filter((item) => item.slug !== post.slug)
+    .map((item) => ({
+      post: item,
+      score:
+        (item.category === post.category ? 3 : 0) +
+        item.tags.filter((tag) => post.tags.includes(tag)).length,
+    }))
+    .sort(
+      (a, b) =>
+        b.score - a.score || b.post.date.localeCompare(a.post.date),
+    )
+    .slice(0, limit)
+    .map(({ post: relatedPost }) => relatedPost);
 }

@@ -1,10 +1,12 @@
 "use client";
 
 import { useId, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
   CheckCircle2,
+  Home,
   Loader2,
   MessageCircle,
   Phone,
@@ -135,10 +137,18 @@ export function EnquiryForm({
   variant = "compact",
   source = "Home",
   className,
+  headerPhoto,
+  eyebrow = "Free demo class",
+  title = "Find the right tutor for your child",
+  description = "Tell us what you need. We are available 24 hours a day, 7 days a week and usually call back within 30 minutes.",
 }: {
   variant?: "compact" | "full";
   source?: string;
   className?: string;
+  headerPhoto?: { src: string; alt: string };
+  eyebrow?: string;
+  title?: string;
+  description?: string;
 }) {
   const uid = useId();
   const [values, setValues] = useState<FormState>(initialState);
@@ -258,14 +268,14 @@ export function EnquiryForm({
     return (
       <div
         className={cn(
-          "rounded-3xl bg-white p-7 text-left shadow-[0_30px_80px_-40px_rgba(6,21,48,0.65)] ring-1 ring-white/50 sm:p-8",
+          "rounded-[28px] bg-white p-7 text-left text-ink shadow-[0_40px_90px_-42px_rgba(0,0,0,0.75)] ring-1 ring-white/50 sm:p-8",
           className,
         )}
       >
         <span className="flex h-12 w-12 items-center justify-center rounded-full bg-green-100 text-green-700">
           <CheckCircle2 className="h-6 w-6" />
         </span>
-        <h3 className="mt-5 text-2xl font-semibold">
+        <h3 className="mt-5 text-2xl font-extrabold tracking-[-0.03em]">
           {submittedName ? `Thank you, ${submittedName}.` : "Thank you."}
         </h3>
         <p className="mt-2 text-sm leading-relaxed text-muted">
@@ -329,22 +339,49 @@ export function EnquiryForm({
   return (
     <div
       className={cn(
-        "rounded-3xl bg-white p-6 text-left shadow-[0_30px_80px_-40px_rgba(6,21,48,0.65)] ring-1 ring-white/50 sm:p-7",
+        "relative rounded-[28px] bg-white text-left text-ink shadow-[0_40px_90px_-42px_rgba(0,0,0,0.75)] ring-1 ring-white/40",
+        headerPhoto ? "p-3 sm:p-4" : "p-6 sm:p-7",
         className,
       )}
     >
-      <p className="text-[10px] font-extrabold tracking-[0.22em] text-gold-600 uppercase">
-        Free demo class
+      {headerPhoto ? (
+        <>
+          <span className="hero-float-tag absolute -top-4 right-2 z-10 rotate-3 rounded-[14px] border-2 border-white bg-gold-600 px-3.5 py-2 text-xs font-extrabold text-white shadow-[0_14px_30px_-12px_rgba(31,99,214,0.7)]">
+            ₹0 demo class
+          </span>
+          <div className="hero-photo-in relative aspect-[16/8.2] overflow-hidden rounded-[20px] bg-[#e9e2d5] max-sm:aspect-[16/9]">
+            <Image
+              src={headerPhoto.src}
+              alt={headerPhoto.alt}
+              fill
+              quality={55}
+              sizes="(min-width: 1024px) 560px, 100vw"
+              className="object-cover object-[center_42%]"
+            />
+            <span className="hero-float-tag hero-float-tag-alt absolute top-3.5 left-3.5 inline-flex -rotate-2 items-center gap-1.5 rounded-full bg-gold-600 px-3 py-1.5 text-xs font-extrabold text-white shadow-[0_8px_20px_rgba(0,0,0,0.25)]">
+              <Home className="h-3.5 w-3.5" />
+              At your home or online
+            </span>
+          </div>
+        </>
+      ) : null}
+
+      <div className={headerPhoto ? "px-2.5 pb-2 pt-5 sm:px-4 sm:pb-3" : undefined}>
+      <p className="text-[11px] font-extrabold tracking-[0.18em] text-gold-600 uppercase">
+        {eyebrow}
       </p>
-      <h3 className="mt-2 text-2xl leading-tight font-semibold sm:text-[1.7rem]">
-        Find the right tutor for your child
+      <h3 className="mt-2 text-2xl leading-tight font-extrabold tracking-[-0.03em] sm:text-[1.55rem]">
+        {title}
       </h3>
       <p className="mt-1.5 text-[13px] leading-relaxed text-muted">
-        Tell us what you need. We are available 24 hours a day, 7 days a week
-        and usually call back within 30 minutes.
+        {description}
       </p>
 
-      <form onSubmit={handleSubmit} noValidate className="mt-5 space-y-3.5">
+      <form
+        onSubmit={handleSubmit}
+        noValidate
+        className="mt-5 space-y-3.5 @container"
+      >
         <p className="text-[11px] font-semibold text-muted">
           <span aria-hidden="true" className="text-red-600">
             *
@@ -361,7 +398,7 @@ export function EnquiryForm({
           className="hidden"
         />
 
-        <div className="grid gap-3.5 sm:grid-cols-2">
+        <div className="grid gap-3.5 @[400px]:grid-cols-2">
           <div>
             <label htmlFor={`${uid}-name`} className="field-label">
               Your name
@@ -419,7 +456,7 @@ export function EnquiryForm({
           </div>
         </div>
 
-        <div className="grid gap-3.5 sm:grid-cols-2">
+        <div className="grid gap-3.5 @[400px]:grid-cols-2">
           <div>
             <label htmlFor={`${uid}-classLevel`} className="field-label">
               Class / exam
@@ -646,7 +683,7 @@ export function EnquiryForm({
           100% free, no obligation.
         </p>
 
-        <div className="flex items-center justify-center gap-4 border-t border-slate-100 pt-3.5 text-xs font-bold">
+        <div className="flex items-center justify-center gap-4 border-t border-navy-100 pt-3.5 text-xs font-bold">
           <a
             href={siteConfig.phoneHref}
             className="inline-flex items-center gap-1.5 text-navy-900 hover:text-gold-600"
@@ -665,6 +702,7 @@ export function EnquiryForm({
           </a>
         </div>
       </form>
+      </div>
     </div>
   );
 }

@@ -2,7 +2,13 @@
 
 import Link from "next/link";
 import { useId, useMemo, useState } from "react";
-import { ChevronDown, Search, X } from "lucide-react";
+import {
+  ArrowRight,
+  ChevronDown,
+  MapPin,
+  Search,
+  X,
+} from "lucide-react";
 import type { City } from "@/data/locations";
 import { cityAliases, locationAliases } from "@/data/locationAliases";
 import { siteConfig } from "@/data/site";
@@ -128,75 +134,28 @@ export function LocationsDirectory({
   }
 
   return (
-    <div className="mt-16">
-      <div>
-        <h2 className="text-2xl font-semibold sm:text-[1.7rem]">
-          Browse all localities
-        </h2>
-        <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted">
-          Search by locality, sector or abbreviation, or filter by city.
-        </p>
-      </div>
-
-      <div className="mt-6 rounded-2xl border border-navy-100 bg-white p-4 shadow-card sm:p-5">
-        <label htmlFor={searchId} className="sr-only">
-          Search localities
-        </label>
-        <div className="relative">
-          <Search
-            className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-muted"
-            aria-hidden="true"
-          />
-          <input
-            id={searchId}
-            type="search"
-            value={query}
-            onChange={(event) => setQuery(event.target.value)}
-            placeholder="Search locality, sector or e.g. GK"
-            autoComplete="off"
-            spellCheck={false}
-            aria-describedby={hintId}
-            className="h-12 w-full rounded-xl border border-navy-100 bg-cream/40 pl-11 pr-12 text-sm font-semibold text-navy-900 outline-none transition [&::-webkit-search-cancel-button]:hidden placeholder:font-normal placeholder:text-muted focus:border-gold-500 focus:bg-white focus:ring-4 focus:ring-gold-500/10"
-          />
-          {query.length > 0 ? (
-            <button
-              type="button"
-              onClick={() => setQuery("")}
-              aria-label="Clear search"
-              className="absolute right-3 top-1/2 inline-flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full text-muted transition hover:bg-cream hover:text-navy-900"
-            >
-              <X className="h-4 w-4" aria-hidden="true" />
-            </button>
-          ) : null}
-        </div>
-        <p id={hintId} className="mt-2 text-xs leading-relaxed text-muted">
-          Try “GK”, “Sector 62”, “Indirapuram”, “Gurugram” or “Noida
-          Extension”.
-        </p>
-
-        <div className="-mx-1 mt-4 flex gap-2 overflow-x-auto px-1 pb-1 sm:flex-wrap sm:overflow-visible">
+    <div
+      id="locality-directory"
+      className="catalog loc-dir scroll-mt-24"
+      data-reveal="fade"
+    >
+      <div className="catalog-bar">
+        <div
+          className="catalog-tabs"
+          role="group"
+          aria-label="Filter localities by city"
+        >
           <button
             type="button"
             onClick={() => setActiveCity("all")}
             aria-pressed={activeCity === "all"}
             className={cn(
-              "inline-flex shrink-0 items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-bold transition",
-              activeCity === "all"
-                ? "border-navy-900 bg-navy-900 text-white"
-                : "border-navy-100 bg-white text-navy-700 hover:border-navy-300 hover:bg-cream",
+              "catalog-tab",
+              activeCity === "all" && "is-active",
             )}
           >
             All
-            <span
-              className={cn(
-                "rounded-full px-1.5 py-0.5 text-[10px]",
-                activeCity === "all"
-                  ? "bg-white/15 text-white"
-                  : "bg-cream text-muted",
-              )}
-            >
-              {totalAreas}
-            </span>
+            <span className="catalog-tab-count">{totalAreas}</span>
           </button>
           {cities.map((city) => (
             <button
@@ -205,65 +164,81 @@ export function LocationsDirectory({
               onClick={() => setActiveCity(city.slug)}
               aria-pressed={activeCity === city.slug}
               className={cn(
-                "inline-flex shrink-0 items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-bold transition",
-                activeCity === city.slug
-                  ? "border-navy-900 bg-navy-900 text-white"
-                  : "border-navy-100 bg-white text-navy-700 hover:border-navy-300 hover:bg-cream",
+                "catalog-tab",
+                activeCity === city.slug && "is-active",
               )}
             >
               {city.name}
-              <span
-                className={cn(
-                  "rounded-full px-1.5 py-0.5 text-[10px]",
-                  activeCity === city.slug
-                    ? "bg-white/15 text-white"
-                    : "bg-cream text-muted",
-                )}
-              >
-                {city.areas.length}
-              </span>
+              <span className="catalog-tab-count">{city.areas.length}</span>
             </button>
           ))}
         </div>
 
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-2">
-          <p
-            role="status"
-            aria-live="polite"
-            className="text-xs font-bold text-muted"
-          >
-            {resultLabel}
-          </p>
-          {hasFilters ? (
+        <label className="catalog-search" htmlFor={searchId}>
+          <Search className="ico" aria-hidden="true" />
+          <input
+            id={searchId}
+            type="search"
+            value={query}
+            onChange={(event) => setQuery(event.target.value)}
+            placeholder="Search locality, sector or e.g. GK"
+            aria-label="Search localities"
+            aria-describedby={hintId}
+            autoComplete="off"
+            spellCheck={false}
+          />
+          {query.length > 0 ? (
             <button
               type="button"
-              onClick={clearFilters}
-              className="text-xs font-bold text-navy-900 underline decoration-navy-200 underline-offset-2 transition hover:text-gold-700"
+              className="catalog-search-clear"
+              onClick={() => setQuery("")}
+              aria-label="Clear search"
             >
-              Clear filters
+              <X className="ico" aria-hidden="true" />
             </button>
           ) : null}
-        </div>
+        </label>
+      </div>
+
+      <p id={hintId} className="loc-search-hint">
+        Try “GK”, “Sector 62”, “Indirapuram”, “Gurugram” or “Noida Extension”.
+      </p>
+
+      <div className="catalog-meta">
+        <p role="status" aria-live="polite">
+          {resultLabel}
+        </p>
+        {hasFilters ? (
+          <button type="button" onClick={clearFilters} className="loc-clear-btn">
+            Clear filters
+          </button>
+        ) : (
+          <span className="catalog-meta-note">
+            <MapPin className="ico" aria-hidden="true" />
+            Home tutors across {cities.length} cities
+          </span>
+        )}
       </div>
 
       {visibleCities.length === 0 ? (
-        <div className="mt-6 rounded-2xl border border-dashed border-navy-200 bg-cream/50 p-8 text-center">
-          <p className="font-display text-xl font-semibold text-navy-900">
-            No locality found for “{trimmedQuery}”
-          </p>
-          <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-muted">
+        <div className="catalog-empty">
+          <span className="catalog-empty-ico">
+            <MapPin className="ico" aria-hidden="true" />
+          </span>
+          <h3>No locality found for “{trimmedQuery}”</h3>
+          <p>
             We may still have a tutor nearby. Tell us your sector, society or
             nearest landmark.
           </p>
-          <div className="mt-5 flex flex-wrap justify-center gap-2">
-            <Link href="/contact" className="btn btn-navy">
+          <div className="catalog-empty-actions">
+            <Link href="/contact" className="btn-navy">
               Ask about your area
             </Link>
             <a
               href={siteConfig.whatsapp}
               target="_blank"
               rel="noreferrer"
-              className="btn btn-outline"
+              className="btn-outline"
             >
               WhatsApp us
             </a>
@@ -271,49 +246,58 @@ export function LocationsDirectory({
           <button
             type="button"
             onClick={clearFilters}
-            className="mt-3 text-xs font-bold text-muted underline underline-offset-2 transition hover:text-navy-900"
+            className="loc-empty-clear"
           >
             Clear filters
           </button>
         </div>
       ) : (
         <>
-          <div className="mt-6 grid grid-cols-2 items-start gap-3 sm:gap-5 xl:grid-cols-3">
-            {visibleCities.map((city, index) => {
+          <div className="loc-dir-grid">
+            {visibleCities.map((city) => {
               const expanded = expandedCities.has(city.slug);
+              const listId = `areas-${city.slug}`;
+              const titleId = `city-${city.slug}-title`;
 
               return (
                 <section
                   key={city.slug}
-                  className={cn(
-                    "rounded-2xl border border-navy-100 bg-cream/60 p-4 sm:p-5",
-                    index === visibleCities.length - 1 &&
-                      visibleCities.length % 2 === 1 &&
-                      "col-span-2 xl:col-span-1",
-                  )}
+                  className="loc-dir-panel"
+                  aria-labelledby={titleId}
                 >
-                  <div className="flex items-start justify-between gap-3">
-                    <h3 className="font-display text-base font-semibold leading-tight text-navy-900 sm:text-lg">
-                      <Link
-                        href={`/locations/${city.slug}`}
-                        className="transition hover:text-gold-700"
-                      >
-                        {city.name}
-                      </Link>
-                    </h3>
-                    <span
-                      className="shrink-0 rounded-full bg-white px-2 py-0.5 text-[10px] font-extrabold text-navy-700 ring-1 ring-navy-100 sm:px-2.5 sm:py-1"
-                      aria-label={`${city.areas.length} localities`}
+                  <div className="loc-dir-head">
+                    <div className="loc-dir-title">
+                      <span className="loc-dir-pin" aria-hidden="true">
+                        <MapPin className="ico" />
+                      </span>
+                      <div>
+                        <h3 id={titleId}>
+                          <Link href={`/locations/${city.slug}`}>
+                            {city.name}
+                          </Link>
+                        </h3>
+                        <p>
+                          {city.areas.length}{" "}
+                          {city.areas.length === 1
+                            ? "locality"
+                            : "localities"}{" "}
+                          {isSearching ? "matched" : "covered"}
+                        </p>
+                      </div>
+                    </div>
+                    <Link
+                      href={`/locations/${city.slug}`}
+                      className="loc-dir-city-link"
                     >
-                      {city.areas.length}
-                    </span>
+                      City page
+                      <ArrowRight className="ico" aria-hidden="true" />
+                    </Link>
                   </div>
 
+                  <p className="loc-dir-tagline">{city.tagline}</p>
+
                   {city.areas.length > 0 ? (
-                    <ul
-                      id={`areas-${city.slug}`}
-                      className="mt-3 grid gap-x-3 gap-y-1 sm:mt-4 sm:gap-x-4 md:grid-cols-2"
-                    >
+                    <ul id={listId} className="loc-dir-areas">
                       {city.areas.map((area, index) => {
                         const hidden =
                           !isSearching &&
@@ -323,12 +307,12 @@ export function LocationsDirectory({
                         return (
                           <li
                             key={area.slug}
-                            className={cn(hidden && "hidden")}
+                            className={cn(hidden && "is-hidden")}
                           >
                             <Link
                               href={`/locations/${city.slug}/${area.slug}`}
                               title={`Home tuition in ${area.name}`}
-                              className="block rounded-md px-1 py-0.5 text-xs font-semibold leading-snug break-words text-navy-700 transition hover:bg-white hover:text-gold-700 sm:px-1.5 sm:py-1 sm:text-[13px]"
+                              className="loc-dir-area"
                             >
                               {area.name}
                             </Link>
@@ -337,7 +321,7 @@ export function LocationsDirectory({
                       })}
                     </ul>
                   ) : (
-                    <p className="mt-3 text-[13px] leading-relaxed text-muted">
+                    <p className="loc-dir-note">
                       City-wide coverage. Contact us with your sector or
                       society.
                     </p>
@@ -348,17 +332,14 @@ export function LocationsDirectory({
                       type="button"
                       onClick={() => toggleCity(city.slug)}
                       aria-expanded={expanded}
-                      aria-controls={`areas-${city.slug}`}
-                      className="mt-3 inline-flex items-center gap-1.5 text-xs font-extrabold text-navy-900 transition hover:text-gold-700 sm:mt-4"
+                      aria-controls={listId}
+                      className="loc-dir-toggle"
                     >
                       {expanded
                         ? "Show fewer"
                         : `View all ${city.areas.length} localities`}
                       <ChevronDown
-                        className={cn(
-                          "h-3.5 w-3.5 transition-transform",
-                          expanded && "rotate-180",
-                        )}
+                        className={cn(expanded && "rotate-180")}
                         aria-hidden="true"
                       />
                     </button>
@@ -366,21 +347,6 @@ export function LocationsDirectory({
                 </section>
               );
             })}
-          </div>
-
-          <div className="mt-8 flex flex-col gap-4 rounded-2xl bg-navy-900 p-5 text-white sm:flex-row sm:items-center sm:justify-between sm:p-6">
-            <div>
-              <p className="font-display text-lg font-semibold">
-                Can&apos;t find your locality?
-              </p>
-              <p className="mt-1 text-sm leading-relaxed text-navy-200">
-                Tell us your sector, society or nearest landmark and we will
-                check tutor availability.
-              </p>
-            </div>
-            <Link href="/contact" className="btn btn-gold shrink-0">
-              Ask about your area
-            </Link>
           </div>
         </>
       )}

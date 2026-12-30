@@ -8,8 +8,8 @@ import { EnquiryForm } from "@/components/forms/EnquiryForm";
 import { FinalCta } from "@/components/home/FinalCta";
 import { DetailShell } from "@/components/page/DetailShell";
 import { PageHero } from "@/components/page/PageHero";
-import { QuickFactsCard } from "@/components/page/QuickFactsCard";
-import { SidebarNavCard } from "@/components/page/SidebarNavCard";
+/* import { QuickFactsCard } from "@/components/page/QuickFactsCard"; */
+/* import { SidebarNavCard } from "@/components/page/SidebarNavCard"; */
 import { StepsGrid } from "@/components/page/StepsGrid";
 import { FaqList } from "@/components/ui/FaqList";
 import { courses, featuredCourses } from "@/data/courses";
@@ -135,7 +135,7 @@ export default async function ServicePage({ params }: Props) {
       <DetailShell
         sidebar={
           <>
-            <SidebarNavCard
+            {/* <SidebarNavCard
               title="Related services"
               parent={{ label: "services", href: "/services" }}
               items={services.map((item) => ({
@@ -152,7 +152,7 @@ export default async function ServicePage({ params }: Props) {
                 { label: "Demo class", value: "Free" },
                 { label: "Start", value: "24–48 hours" },
               ]}
-            />
+            /> */}
             <EnquiryForm
               variant="compact"
               source={`Service — ${service.shortName}`}

@@ -1,3 +1,5 @@
+import type { CSSProperties } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -6,10 +8,9 @@ import {
   LineChart,
   Repeat2,
   ShieldCheck,
-  Users,
+  Sparkles,
 } from "lucide-react";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { siteConfig } from "@/data/site";
 
 const reasons = [
   {
@@ -40,93 +41,79 @@ const reasons = [
 
 export function WhyUs() {
   return (
-    <section className="relative overflow-hidden bg-navy-950 py-16 text-white sm:py-20 lg:py-24">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-24 right-0 h-96 w-96 rounded-full bg-gold-500/10 blur-3xl"
-      />
-      <div className="container-site relative grid gap-12 lg:grid-cols-[0.95fr_1.05fr] lg:items-center">
-        <div>
-          <SectionHeading
-            tone="dark"
-            eyebrow="Why RBM Tuition"
-            title="A tuition service that actually follows up"
-            description="Finding a tutor is easy. Finding one who understands your child's level, school and exam timeline is the hard part. That is the part we manage."
-          />
-
-          <ul className="mt-8 space-y-5">
-            {reasons.map(({ icon: Icon, title, description }) => (
-              <li key={title} className="flex gap-4">
-                <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/10 text-gold-400">
-                  <Icon className="h-5 w-5" />
+    <section id="why-us" className="section-pad tone-cream">
+      <div className="container-site">
+        <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:gap-14">
+          <div className="relative pb-10 sm:pb-12" data-reveal="left">
+            <div className="relative aspect-[4/4.4] overflow-hidden rounded-[30px] bg-[#e7e0d3] shadow-[0_40px_90px_-46px_rgba(9,12,17,0.55)] sm:aspect-[4/4]">
+              <Image
+                src="/photos/home-tuition-session.avif"
+                alt="A tutor explaining a concept to a school student during a home tuition session"
+                fill
+                quality={60}
+                sizes="(min-width: 1024px) 480px, 100vw"
+                className="object-cover"
+              />
+            </div>
+            <div className="absolute right-3 bottom-0 flex items-center gap-3 rounded-[20px] border-2 border-white bg-navy-950 px-4 py-3.5 text-white shadow-[0_24px_50px_-20px_rgba(9,12,17,0.7)] sm:right-5 sm:px-5">
+              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-gold-600 text-white">
+                <BadgeCheck className="h-5 w-5" />
+              </span>
+              <span>
+                <span className="block text-sm font-extrabold tracking-[-0.02em]">
+                  ID-verified tutors
                 </span>
-                <div>
-                  <h3 className="text-[15px] font-bold text-white">{title}</h3>
-                  <p className="mt-1 text-sm leading-relaxed text-navy-200">
-                    {description}
-                  </p>
+                <span className="block text-xs text-[#a8b2c1]">
+                  23,000+ across Delhi NCR
+                </span>
+              </span>
+            </div>
+          </div>
+
+          <div>
+            <div data-reveal>
+              <p className="eyebrow">
+                <Sparkles className="ico" />
+                Why RBM Tuition
+              </p>
+              <SectionHeading
+                reveal={false}
+                className="mt-0"
+                title="A tuition service that actually follows up"
+                description="Finding a tutor is easy. Finding one who understands your child's level, school and exam timeline is the hard part. That is the part we manage."
+              />
+            </div>
+
+            <div className="reasons">
+              {reasons.map(({ icon: Icon, title, description }, index) => (
+                <div
+                  key={title}
+                  data-reveal="scale"
+                  style={
+                    { "--reveal-delay": `${index * 70}ms` } as CSSProperties
+                  }
+                  className="h-full"
+                >
+                  <div className="reason">
+                    <span className="r-ico">
+                      <Icon className="h-[19px] w-[19px]" />
+                    </span>
+                    <h3>{title}</h3>
+                    <p>{description}</p>
+                  </div>
                 </div>
-              </li>
-            ))}
-          </ul>
+              ))}
+            </div>
 
-          <Link href="/about" className="btn-gold mt-8">
-            More about RBM
-            <ArrowRight className="h-4 w-4" />
-          </Link>
-        </div>
-
-        <div className="grid grid-cols-2 gap-3 sm:gap-4">
-          <div className="rounded-2xl border border-white/10 bg-white/5 p-4 backdrop-blur sm:p-6">
-            <Users className="h-6 w-6 text-gold-400" />
-            <p className="mt-4 font-display text-2xl font-semibold text-white sm:text-4xl">
-              23,000+
-            </p>
-            <p className="mt-1 text-sm font-semibold text-navy-100">
-              Registered tutors
-            </p>
-            <p className="mt-2 text-xs leading-relaxed text-navy-300">
-              Across Delhi NCR and online, covering every major subject and
-              board.
-            </p>
-          </div>
-
-          <div className="rounded-2xl border border-gold-400/30 bg-gold-500 p-4 text-navy-950 sm:p-6">
-            <BadgeCheck className="h-6 w-6" />
-            <p className="mt-4 font-display text-2xl font-semibold sm:text-4xl">Free</p>
-            <p className="mt-1 text-sm font-bold">Demo class</p>
-            <p className="mt-2 text-xs leading-relaxed text-navy-900/80">
-              Meet the tutor, judge the teaching, then decide. No advance
-              payment and no obligation.
-            </p>
-          </div>
-
-          <div className="rounded-2xl border border-white/10 bg-white/5 p-4 backdrop-blur sm:p-6">
-            <span className="font-display text-xl font-semibold text-gold-400 sm:text-3xl">
-              30 min
-            </span>
-            <p className="mt-2 text-sm font-bold text-white">
-              Average callback time
-            </p>
-            <p className="mt-3 text-xs leading-relaxed text-navy-300">
-              Share your requirement and our team calls back with a tutor
-              recommendation, any day of the week.
-            </p>
-          </div>
-
-          <div className="rounded-2xl border border-white/10 bg-white/5 p-4 backdrop-blur sm:p-6">
-            <span className="font-display text-xl font-semibold text-gold-400 sm:text-3xl">
-              6 cities
-            </span>
-            <p className="mt-2 text-sm font-bold text-white">
-              Across Delhi NCR
-            </p>
-            <p className="mt-3 text-xs leading-relaxed text-navy-300">
-              Delhi, Noida, Greater Noida, Gurgaon, Ghaziabad and Faridabad.
-            </p>
-            <p className="mt-4 text-[11px] font-semibold text-gold-200">
-              {siteConfig.email}
-            </p>
+            <div
+              data-reveal="fade"
+              style={{ "--reveal-delay": "300ms" } as CSSProperties}
+            >
+              <Link href="/about" className="btn-navy mt-7">
+                More about RBM
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+            </div>
           </div>
         </div>
       </div>

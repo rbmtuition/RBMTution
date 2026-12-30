@@ -1,28 +1,59 @@
+import type { CSSProperties } from "react";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowUpRight, BookOpen } from "lucide-react";
 import { CourseCard } from "@/components/cards/CourseCard";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { featuredCourses } from "@/data/courses";
+import { courses } from "@/data/courses";
+
+const homeCourseSlugs = [
+  "class-9-10",
+  "class-11-12-science",
+  "jee",
+  "neet",
+];
+
+const homeCourses = homeCourseSlugs.flatMap((slug) => {
+  const course = courses.find((item) => item.slug === slug);
+  return course ? [course] : [];
+});
 
 export function CoursesSection() {
   return (
-    <section className="section-pad">
+    <section id="courses" className="section-lean tone-paper">
       <div className="container-site">
-        <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-          <SectionHeading
-            eyebrow="Courses"
-            title="Tuition for every class and milestone"
-            description="From primary school foundations to board exams and competitive entrances — choose a programme and we will match a tutor who teaches it well."
-          />
-          <Link href="/courses" className="btn-outline self-start lg:self-auto">
+        <div className="sec-head" data-reveal>
+          <div className="sec-head-copy">
+            <p className="eyebrow">
+              <BookOpen className="ico" />
+              Courses
+            </p>
+            <SectionHeading
+              reveal={false}
+              className="mt-0"
+              title="Tuition for every class and milestone"
+              description="From primary school foundations to board exams and competitive entrances — choose a programme and we will match a tutor who teaches it well."
+            />
+          </div>
+          <Link href="/courses" className="view-link">
             View all courses
-            <ArrowRight className="h-4 w-4" />
+            <ArrowUpRight className="ico" />
           </Link>
         </div>
 
-        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {featuredCourses.map((course) => (
-            <CourseCard key={course.slug} course={course} />
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {homeCourses.map((course, index) => (
+            <div
+              key={course.slug}
+              data-reveal="scale"
+              style={
+                {
+                  "--reveal-delay": `${index * 60}ms`,
+                } as CSSProperties
+              }
+              className="h-full"
+            >
+              <CourseCard course={course} />
+            </div>
           ))}
         </div>
       </div>

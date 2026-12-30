@@ -2,16 +2,24 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import {
+  ArrowRight,
+  ArrowUpRight,
+  BadgeCheck,
+  CheckCircle2,
   Clock,
+  Clock3,
   CreditCard,
   GraduationCap,
+  Home,
   Mail,
   MapPin,
+  MessageCircle,
   Phone,
 } from "lucide-react";
 import { EnquiryForm } from "@/components/forms/EnquiryForm";
-import { PageHero } from "@/components/page/PageHero";
+import { DirectoryHero } from "@/components/page/DirectoryHero";
 import { FaqSection } from "@/components/ui/FaqSection";
+import { SectionHeading } from "@/components/ui/SectionHeading";
 import {
   FacebookIcon,
   InstagramIcon,
@@ -20,7 +28,12 @@ import {
 } from "@/components/ui/SocialIcons";
 import type { Faq } from "@/data/faqs";
 import { siteConfig } from "@/data/site";
-import { absoluteUrl, breadcrumbSchema, buildPageMetadata } from "@/lib/seo";
+import {
+  absoluteUrl,
+  breadcrumbSchema,
+  buildPageMetadata,
+  faqSchema,
+} from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "Contact Us — Home Tutors in Delhi NCR",
@@ -79,6 +92,12 @@ const socialLinks = [
   },
 ];
 
+const mapEmbedUrl =
+  "https://www.google.com/maps?q=Urbtech%20Trade%20Center%2C%20Sector%20132%2C%20Noida%2C%20Uttar%20Pradesh%20201304&output=embed";
+
+const directionsUrl =
+  "https://www.google.com/maps/dir/?api=1&destination=Urbtech%20Trade%20Center%2C%20Sector%20132%2C%20Noida%2C%20Uttar%20Pradesh%20201304";
+
 export default function ContactPage() {
   const contactSchema = {
     "@context": "https://schema.org",
@@ -98,6 +117,7 @@ export default function ContactPage() {
         dangerouslySetInnerHTML={{
           __html: JSON.stringify([
             contactSchema,
+            faqSchema(faqs),
             breadcrumbSchema([
               { name: "Home", path: "/" },
               { name: "Contact", path: "/contact" },
@@ -106,195 +126,338 @@ export default function ContactPage() {
         }}
       />
 
-      <PageHero
-        eyebrow="Contact"
-        title="Tell us what your child needs"
-        description="Share the class, subjects and locality. We will confirm tutor availability and arrange a free demo class."
-        enquireHref="#contact-form"
+      <DirectoryHero
         breadcrumbs={[
           { label: "Home", href: "/" },
           { label: "Contact" },
         ]}
-        highlights={[
-          "Callback within 30 minutes",
-          "Free demo class",
-          "Open 24 hours, 7 days a week",
-          "Home or online",
+        chips={[
+          { icon: Clock3, label: "Callback within 30 minutes" },
+          { icon: BadgeCheck, label: "Free demo class" },
+          { icon: Clock, label: "Open 24/7" },
+          { icon: Home, label: "Home or online" },
+        ]}
+        title={
+          <>
+            Tell us what your child needs.{" "}
+            <span className="text-gold-500">We&rsquo;ll take it from there.</span>
+          </>
+        }
+        description="Share the class, subjects and locality. Our team will confirm tutor availability and arrange a free demo class — usually with a callback within 30 minutes."
+        image={{
+          src: "/photos/hero-home-tuition.avif",
+          alt: "A tutor and parent discussing a study plan over a laptop at home",
+        }}
+        topTag={{ icon: MessageCircle, label: "Real people, not scripts" }}
+        bottomTag={{ icon: Clock3, label: "30-min callback" }}
+        primaryCta={{ href: "#contact-form", label: "Send an enquiry" }}
+        stats={[
+          {
+            value: (
+              <>
+                <em>30</em> min
+              </>
+            ),
+            label: "Typical callback time",
+          },
+          {
+            value: (
+              <>
+                <em>24/7</em>
+              </>
+            ),
+            label: "Phone, WhatsApp & email",
+          },
+          {
+            value: (
+              <>
+                <em>23,000+</em>
+              </>
+            ),
+            label: "Registered tutors",
+          },
+          {
+            value: (
+              <>
+                <em>₹0</em> demo
+              </>
+            ),
+            label: "No obligation to continue",
+          },
         ]}
       />
 
-      <section className="section-pad">
-        <div className="container-site grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:items-start lg:gap-12">
-          <div className="grid grid-cols-2 gap-3 sm:gap-4">
-            <div className="col-span-2">
-              <h2 className="text-2xl font-semibold sm:text-[1.7rem]">
-                Talk to a real person
-              </h2>
-              <p className="mt-2 text-sm leading-relaxed text-muted">
-                No call centre scripts. Our team knows the classes, boards and
-                localities we cover.
-              </p>
-            </div>
+      <section className="section-pad tone-cream contact-main">
+        <div className="container-site">
+          <div className="contact-head" data-reveal>
+            <p className="eyebrow">
+              <MessageCircle className="ico" />
+              Choose how we can help
+            </p>
+            <SectionHeading
+              reveal={false}
+              className="mt-0"
+              title="One team, two phone lines, zero scripts"
+              description="Whether you are a parent looking for a tutor or a teacher looking for assignments, start with the route that fits you."
+            />
+          </div>
 
-            <a
-              href={siteConfig.phoneHref}
-              className="flex h-full flex-col gap-2.5 rounded-xl border border-navy-100 bg-white p-3 transition hover:border-gold-300 hover:bg-cream/50 sm:flex-row sm:items-start sm:gap-3 sm:p-4"
+          <div className="contact-layout">
+            <aside
+              className="contact-quick"
+              aria-label="Quick contact options"
+              data-reveal="left"
             >
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg sm:h-10 sm:w-10 bg-navy-900 text-gold-400">
-                <Phone className="h-4 w-4 sm:h-5 sm:w-5" />
-              </span>
-              <span className="min-w-0">
-                <span className="block text-[9px] font-extrabold tracking-[0.12em] text-muted uppercase sm:text-[10px] sm:tracking-[0.16em]">
-                  Student enquiries
-                </span>
-                <span className="mt-0.5 block text-[13px] leading-snug font-bold break-words text-navy-900 sm:text-base">
-                  {siteConfig.phone}
-                </span>
-                <span className="mt-0.5 block text-[11px] text-muted sm:text-xs">
-                  Call or WhatsApp
-                </span>
-              </span>
-            </a>
+              <article className="contact-card contact-card-parent">
+                <div className="contact-card-top">
+                  <span className="contact-card-ico" aria-hidden="true">
+                    <Phone className="h-5 w-5" />
+                  </span>
+                  <p className="contact-card-kicker">Parents &amp; students</p>
+                </div>
+                <h3>Talk to us about a tutor</h3>
+                <p className="contact-card-copy">
+                  Call or WhatsApp to check availability in your locality. We
+                  will arrange a free demo class with no obligation to continue.
+                </p>
+                <div className="contact-card-actions">
+                  <a
+                    href={siteConfig.phoneHref}
+                    className="btn-gold contact-btn"
+                  >
+                    <Phone className="h-4 w-4" />
+                    Call {siteConfig.phone}
+                  </a>
+                  <a
+                    href={siteConfig.whatsapp}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-outline contact-btn"
+                  >
+                    <MessageCircle className="h-4 w-4" />
+                    WhatsApp
+                  </a>
+                </div>
+                <p className="contact-card-note">
+                  <Clock3 className="ico" aria-hidden="true" />
+                  {siteConfig.hours} · callbacks within 30 minutes
+                </p>
+              </article>
 
-            <a
-              href={siteConfig.tutorPhoneHref}
-              className="flex h-full flex-col gap-2.5 rounded-xl border border-navy-100 bg-white p-3 transition hover:border-gold-300 hover:bg-cream/50 sm:flex-row sm:items-start sm:gap-3 sm:p-4"
+              <article className="contact-card contact-card-tutor">
+                <div className="contact-card-top">
+                  <span className="contact-card-ico" aria-hidden="true">
+                    <GraduationCap className="h-5 w-5" />
+                  </span>
+                  <p className="contact-card-kicker">Teachers &amp; tutors</p>
+                </div>
+                <h3>Looking for tuition assignments?</h3>
+                <p className="contact-card-copy">
+                  Send your subjects, classes and preferred localities. We
+                  handle the family conversations, matching and demo
+                  coordination.
+                </p>
+                <div className="contact-card-actions">
+                  <Link
+                    href="/tutor-registration#tutor-application-form"
+                    className="btn-gold contact-btn"
+                  >
+                    Apply as a tutor
+                    <ArrowRight className="h-4 w-4" />
+                  </Link>
+                  <a
+                    href={siteConfig.tutorPhoneHref}
+                    className="btn-ghost-light contact-btn"
+                  >
+                    <Phone className="h-4 w-4" />
+                    Call {siteConfig.tutorPhone}
+                  </a>
+                </div>
+                <p className="contact-card-note">
+                  <BadgeCheck className="ico" aria-hidden="true" />
+                  Applications reviewed within 24–48 hours
+                </p>
+              </article>
+            </aside>
+
+            <div
+              id="contact-form"
+              className="contact-form-col scroll-mt-24"
+              data-reveal="fade"
             >
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg sm:h-10 sm:w-10 bg-gold-100 text-navy-900">
-                <GraduationCap className="h-4 w-4 sm:h-5 sm:w-5" />
-              </span>
-              <span className="min-w-0">
-                <span className="block text-[9px] font-extrabold tracking-[0.12em] text-muted uppercase sm:text-[10px] sm:tracking-[0.16em]">
-                  Tutor applications
-                </span>
-                <span className="mt-0.5 block text-[13px] leading-snug font-bold break-words text-navy-900 sm:text-base">
-                  {siteConfig.tutorPhone}
-                </span>
-                <span className="mt-0.5 block text-[11px] text-muted sm:text-xs">
-                  Teachers joining the network
-                </span>
-              </span>
-            </a>
-
-            <a
-              href={siteConfig.emailHref}
-              className="flex h-full flex-col gap-2.5 rounded-xl border border-navy-100 bg-white p-3 transition hover:border-gold-300 hover:bg-cream/50 sm:flex-row sm:items-start sm:gap-3 sm:p-4"
-            >
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg sm:h-10 sm:w-10 bg-navy-50 text-navy-800">
-                <Mail className="h-4 w-4 sm:h-5 sm:w-5" />
-              </span>
-              <span className="min-w-0">
-                <span className="block text-[9px] font-extrabold tracking-[0.12em] text-muted uppercase sm:text-[10px] sm:tracking-[0.16em]">
-                  Email
-                </span>
-                <span className="mt-0.5 block text-[13px] leading-snug font-bold break-all text-navy-900 sm:text-base">
-                  {siteConfig.email}
-                </span>
-              </span>
-            </a>
-
-            <Link
-              href="/payment"
-              className="flex h-full flex-col gap-2.5 rounded-xl border border-gold-200 bg-gold-50 p-3 transition hover:border-gold-400 hover:bg-gold-100 sm:flex-row sm:items-start sm:gap-3 sm:p-4"
-            >
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg sm:h-10 sm:w-10 bg-gold-400 text-navy-950">
-                <CreditCard className="h-4 w-4 sm:h-5 sm:w-5" />
-              </span>
-              <span>
-                <span className="block text-[9px] font-extrabold tracking-[0.12em] text-gold-800 uppercase sm:text-[10px] sm:tracking-[0.16em]">
-                  Fees
-                </span>
-                <span className="mt-0.5 block text-[13px] leading-snug font-bold break-words text-navy-900 sm:text-base">
-                  Pay Fees
-                </span>
-                <span className="mt-0.5 block text-[11px] text-muted sm:text-xs">
-                  Bank transfer details and payment confirmation
-                </span>
-              </span>
-            </Link>
-
-            <div className="col-span-2 flex items-start gap-2.5 rounded-xl border border-navy-100 bg-white p-3 sm:col-span-1 sm:gap-3 sm:p-4">
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg sm:h-10 sm:w-10 bg-navy-50 text-navy-800">
-                <MapPin className="h-4 w-4 sm:h-5 sm:w-5" />
-              </span>
-              <span className="min-w-0">
-                <span className="block text-[9px] font-extrabold tracking-[0.12em] text-muted uppercase sm:text-[10px] sm:tracking-[0.16em]">
-                  Office
-                </span>
-                <span className="mt-0.5 block text-sm font-semibold text-navy-900">
-                  {siteConfig.address.full}
-                </span>
-                <span className="mt-1 block text-xs text-muted">
-                  Visits by appointment only.
-                </span>
-              </span>
-            </div>
-
-            <div className="col-span-2 flex items-start gap-2.5 rounded-xl border border-navy-100 bg-white p-3 sm:col-span-1 sm:gap-3 sm:p-4">
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg sm:h-10 sm:w-10 bg-navy-50 text-navy-800">
-                <Clock className="h-4 w-4 sm:h-5 sm:w-5" />
-              </span>
-              <span className="min-w-0">
-                <span className="block text-[9px] font-extrabold tracking-[0.12em] text-muted uppercase sm:text-[10px] sm:tracking-[0.16em]">
-                  Hours
-                </span>
-                <span className="mt-0.5 block text-sm font-semibold text-navy-900">
-                  {siteConfig.hours}
-                </span>
-              </span>
-            </div>
-
-            <div className="col-span-2 flex items-center gap-2 pt-1">
-              {socialLinks.map(({ label, href, Icon }) => (
-                <a
-                  key={label}
-                  href={href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`RBM Tuition on ${label}`}
-                  className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-navy-200 text-navy-700 transition hover:border-gold-400 hover:text-gold-700"
-                >
-                  <Icon className="h-4 w-4" />
-                </a>
-              ))}
+              <div className="contact-prep">
+                <span className="contact-prep-label">Have this handy</span>
+                <ul className="contact-prep-list">
+                  <li>
+                    <CheckCircle2 className="ico" aria-hidden="true" />
+                    Class or exam
+                  </li>
+                  <li>
+                    <CheckCircle2 className="ico" aria-hidden="true" />
+                    Subject
+                  </li>
+                  <li>
+                    <CheckCircle2 className="ico" aria-hidden="true" />
+                    Locality
+                  </li>
+                  <li>
+                    <CheckCircle2 className="ico" aria-hidden="true" />
+                    Preferred time &amp; mode
+                  </li>
+                </ul>
+              </div>
+              <EnquiryForm
+                variant="full"
+                source="Contact page"
+                eyebrow="Send an enquiry"
+                title="Tell us what your child needs"
+                description="Share a few details and our team will call you back — usually within 30 minutes — to confirm availability and arrange a free demo."
+              />
             </div>
           </div>
 
-          <div id="contact-form" className="scroll-mt-24">
-            <EnquiryForm variant="full" source="Contact page" />
+          <div className="contact-strip" data-reveal="fade">
+            <div className="contact-strip-grid">
+              <a href={siteConfig.emailHref} className="contact-strip-item">
+                <span className="contact-strip-ico" aria-hidden="true">
+                  <Mail className="h-4 w-4" />
+                </span>
+                <span>
+                  <small>Email</small>
+                  <strong>{siteConfig.email}</strong>
+                </span>
+              </a>
+              <Link href="/payment" className="contact-strip-item">
+                <span className="contact-strip-ico" aria-hidden="true">
+                  <CreditCard className="h-4 w-4" />
+                </span>
+                <span>
+                  <small>Already a family?</small>
+                  <strong>Pay fees</strong>
+                </span>
+              </Link>
+              <div className="contact-strip-item contact-strip-static">
+                <span className="contact-strip-ico" aria-hidden="true">
+                  <Clock className="h-4 w-4" />
+                </span>
+                <span>
+                  <small>Hours</small>
+                  <strong>{siteConfig.hours}</strong>
+                </span>
+              </div>
+            </div>
+            <div className="contact-strip-social">
+              <span className="contact-strip-small">Follow RBM Tuition</span>
+              <div className="contact-social-links">
+                {socialLinks.map(({ label, href, Icon }) => (
+                  <a
+                    key={label}
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`RBM Tuition on ${label}`}
+                    className="contact-social-link"
+                  >
+                    <Icon className="h-4 w-4" aria-hidden="true" />
+                    {label}
+                  </a>
+                ))}
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
-      <section className="pb-4">
+      <section className="section-pad contact-visit">
         <div className="container-site">
-          <div className="mb-4 overflow-hidden rounded-2xl border border-navy-100">
-            <Image
-              src="/photos/office-centre.avif"
-              alt="RBM Tuition office desk and consultation space with natural light"
-              width={1600}
-              height={1067}
-              quality={55}
-              sizes="(min-width: 1024px) 1216px, 100vw"
-              className="h-[240px] w-full object-cover object-[center_60%] sm:h-[320px] lg:h-[400px]"
-            />
+          <div className="contact-visit-grid">
+            <figure className="contact-visit-photo" data-reveal="fade">
+              <Image
+                src="/photos/office-centre.avif"
+                alt="The RBM Tuition office desk and consultation space in Sector 132, Noida"
+                fill
+                quality={60}
+                sizes="(min-width: 1024px) 560px, 100vw"
+                className="object-cover object-[center_60%]"
+              />
+              <figcaption className="contact-visit-badge">
+                <MapPin className="ico" aria-hidden="true" />
+                Urbtech Trade Center, Sector 132
+              </figcaption>
+            </figure>
+
+            <div className="contact-visit-copy" data-reveal="right">
+              <p className="eyebrow">
+                <MapPin className="ico" />
+                Visit our office
+              </p>
+              <SectionHeading
+                reveal={false}
+                className="mt-0"
+                title="Prefer to meet in person?"
+                description="Our Noida office is open for scheduled consultations. Call ahead so we can keep time aside for your child's class, subject and locality."
+              />
+              <dl className="contact-office-facts">
+                <div>
+                  <dt>
+                    <MapPin className="ico" aria-hidden="true" />
+                    Address
+                  </dt>
+                  <dd>{siteConfig.address.full}</dd>
+                </div>
+                <div>
+                  <dt>
+                    <Clock className="ico" aria-hidden="true" />
+                    Hours
+                  </dt>
+                  <dd>{siteConfig.hours}</dd>
+                </div>
+                <div>
+                  <dt>
+                    <BadgeCheck className="ico" aria-hidden="true" />
+                    Visits
+                  </dt>
+                  <dd>By appointment only</dd>
+                </div>
+              </dl>
+              <div className="contact-visit-actions">
+                <a
+                  href={directionsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-gold"
+                >
+                  Get directions
+                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                </a>
+                <a href={siteConfig.phoneHref} className="btn-outline">
+                  <Phone className="h-4 w-4" aria-hidden="true" />
+                  Call before visiting
+                </a>
+              </div>
+            </div>
           </div>
-          <div className="overflow-hidden rounded-2xl border border-navy-100">
+
+          <div className="contact-map-panel" data-reveal="fade">
             <iframe
               title="RBM Tuition office location in Sector 132, Noida"
-              src="https://www.google.com/maps?q=Urbtech%20Trade%20Center%2C%20Sector%20132%2C%20Noida%2C%20Uttar%20Pradesh%20201304&output=embed"
-              width="100%"
-              height="360"
+              src={mapEmbedUrl}
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
               allowFullScreen
-              className="block w-full border-0"
+              className="contact-map-frame"
             />
           </div>
         </div>
       </section>
 
-      <FaqSection items={faqs} />
+      <FaqSection
+        items={faqs}
+        id="contact-faqs"
+        eyebrow="Contact FAQs"
+        title="Questions before you call"
+        description="Quick answers about callbacks, demo classes and tutor applications."
+      />
     </>
   );
 }

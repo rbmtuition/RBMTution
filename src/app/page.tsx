@@ -1,16 +1,13 @@
 import type { Metadata } from "next";
-import { BlogSection } from "@/components/home/BlogSection";
 import { CoursesSection } from "@/components/home/CoursesSection";
 import { FinalCta } from "@/components/home/FinalCta";
 import { Hero } from "@/components/home/Hero";
-import { LocationsSection } from "@/components/home/LocationsSection";
 import { ProcessSection } from "@/components/home/ProcessSection";
 import { ServicesSection } from "@/components/home/ServicesSection";
 import { SubjectsSection } from "@/components/home/SubjectsSection";
 import { TestimonialsSection } from "@/components/home/TestimonialsSection";
 import { TrustBar } from "@/components/home/TrustBar";
 import { TutorBand } from "@/components/home/TutorBand";
-import { WhyUs } from "@/components/home/WhyUs";
 import { FaqSection } from "@/components/ui/FaqSection";
 import { homeFaqs } from "@/data/faqs";
 import { faqSchema } from "@/lib/seo";
@@ -50,14 +47,11 @@ export default function HomePage() {
       <TrustBar />
       <CoursesSection />
       <ServicesSection />
-      <WhyUs />
       <ProcessSection />
       <SubjectsSection />
-      <LocationsSection />
       <TestimonialsSection />
       <TutorBand />
-      <BlogSection />
-      <FaqSection items={homeFaqs} />
+      <FaqSection items={homeFaqs} className="section-lean tone-cream" />
       <FinalCta />
     </>
   );

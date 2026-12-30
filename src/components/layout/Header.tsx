@@ -140,30 +140,30 @@ export function Header() {
 
   return (
     <>
-      <div className="relative z-50 bg-navy-950 text-white">
-        <div className="container-site flex h-9 items-center justify-between gap-3 text-[11px] font-semibold">
-          <p className="flex items-center gap-1.5 text-navy-100">
+      <div className="relative z-50 bg-navy-900 text-[#c8d0dc]">
+        <div className="container-site flex h-10 items-center justify-between gap-3 text-[11px] font-semibold">
+          <p className="flex items-center gap-1.5 whitespace-nowrap text-[#dbe2ec]">
             <ShieldCheck className="h-3.5 w-3.5 text-gold-400" />
             <span className="hidden sm:inline">
               ISO 9001:2015 certified · 23,000+ verified tutors
             </span>
             <span className="sm:hidden">23,000+ verified tutors</span>
           </p>
-          <div className="flex items-center gap-4">
-            <span className="hidden items-center gap-1.5 text-navy-200 md:flex">
+          <div className="flex shrink-0 items-center gap-4">
+            <span className="hidden items-center gap-1.5 whitespace-nowrap md:flex">
               <Clock className="h-3.5 w-3.5 text-gold-400" />
               {siteConfig.hours}
             </span>
             <a
               href={siteConfig.emailHref}
-              className="hidden items-center gap-1.5 text-navy-200 transition hover:text-gold-300 sm:flex"
+              className="hidden items-center gap-1.5 whitespace-nowrap transition hover:text-white sm:flex"
             >
               <Mail className="h-3.5 w-3.5 text-gold-400" />
               {siteConfig.email}
             </a>
             <a
               href={siteConfig.phoneHref}
-              className="flex items-center gap-1.5 text-gold-300"
+              className="flex shrink-0 items-center gap-1.5 font-bold whitespace-nowrap text-gold-300 transition hover:text-white"
             >
               <Phone className="h-3.5 w-3.5 text-gold-400" />
               {siteConfig.phone}
@@ -174,39 +174,42 @@ export function Header() {
 
       <header
         className={cn(
-          "sticky top-0 z-50 border-b border-navy-100 bg-white/95 backdrop-blur transition-shadow duration-300",
-          scrolled && "shadow-[0_10px_30px_-18px_rgba(6,21,48,0.35)]",
+          "sticky top-0 z-50 border-b border-white/[0.06] bg-navy-950/90 backdrop-blur-xl transition-shadow duration-300",
+          scrolled && "shadow-[0_24px_50px_-28px_rgba(0,0,0,0.85)]",
         )}
       >
-        <div className="container-site flex h-[4.6rem] items-center justify-between gap-4">
-          <Link href="/" className="flex items-center gap-2.5">
-            <span className="relative flex h-11 w-11 overflow-hidden rounded-xl ring-1 ring-navy-900/10">
-              <Image
-                src="/rbm-mark.png"
-                alt="RBM Tuition logo"
-                fill
-                sizes="44px"
-                className="object-cover"
-              />
-            </span>
-            <span className="leading-none">
-              <span className="block font-display text-[1.35rem] font-semibold tracking-tight text-navy-900">
+        <div className="header-inner-drop container-site flex h-[4.6rem] items-center justify-between gap-3">
+          <Link
+            href="/"
+            className="group flex flex-none items-center gap-2.5"
+            aria-label="RBM Tuition home"
+          >
+            <Image
+              src="/rbm-mark.svg"
+              alt=""
+              width={44}
+              height={44}
+              sizes="44px"
+              className="h-11 w-11 shrink-0 object-contain"
+            />
+            <span className="flex flex-col leading-none">
+              <span className="block text-[1.2rem] font-extrabold tracking-[-0.035em] text-white">
                 RBM{" "}
-                <span className="text-gold-600">
+                <span className="bg-gradient-to-r from-gold-300 via-gold-400 to-gold-500 bg-clip-text text-transparent">
                   Tuition
-                  <sup className="ml-0.5 align-super text-[0.45em] font-semibold">
-                    ™
-                  </sup>
                 </span>
+                <sup className="ml-0.5 align-super text-[0.42em] font-extrabold tracking-normal text-gold-300/85">
+                  ™
+                </sup>
               </span>
-              <span className="mt-1 block text-[9px] font-extrabold tracking-[0.16em] text-muted uppercase">
+              <span className="mt-1.5 block text-[8.5px] font-bold tracking-[0.13em] whitespace-nowrap text-[#8f9bad] uppercase">
                 Delhi NCR · Home &amp; Online
               </span>
             </span>
           </Link>
 
-          <div ref={navRef} className="hidden items-center gap-1 xl:flex">
-            <nav aria-label="Primary" className="flex items-center gap-1">
+          <div ref={navRef} className="hidden items-center gap-0.5 xl:flex">
+            <nav aria-label="Primary" className="flex items-center gap-0.5">
               {navOrder.map((item) => {
                 const active = isActive(item.href);
 
@@ -216,19 +219,13 @@ export function Header() {
                       key={item.href}
                       href={item.href}
                       className={cn(
-                        "inline-flex items-center gap-1.5 rounded-full px-3 py-2 text-[13px] font-bold whitespace-nowrap transition",
+                        "inline-flex items-center gap-1.5 rounded-full px-2.5 py-2 text-[13px] font-bold whitespace-nowrap transition",
                         active
-                          ? "bg-navy-900 text-white hover:bg-navy-800"
-                          : "text-navy-900 hover:bg-cream hover:text-gold-700",
+                          ? "bg-gold-600 text-white"
+                          : "text-[#c8d0dc] hover:bg-white/[0.07] hover:text-white",
                       )}
-                      aria-current={pathname === item.href ? "page" : undefined}
+                      aria-current={pathname === pathOf(item.href) ? "page" : undefined}
                     >
-                      {active && (
-                        <span
-                          aria-hidden
-                          className="h-1.5 w-1.5 rounded-full bg-gold-400"
-                        />
-                      )}
                       {item.label}
                     </Link>
                   );
@@ -253,21 +250,15 @@ export function Header() {
                     <button
                       type="button"
                       className={cn(
-                        "inline-flex items-center gap-1 rounded-full px-3 py-2 text-[13px] font-bold whitespace-nowrap transition",
+                        "inline-flex items-center gap-1 rounded-full px-2.5 py-2 text-[13px] font-bold whitespace-nowrap transition",
                         open || active
-                          ? "bg-navy-900 text-white hover:bg-navy-800"
-                          : "text-navy-900 hover:bg-cream hover:text-gold-700",
+                          ? "bg-gold-600 text-white"
+                          : "text-[#c8d0dc] hover:bg-white/[0.07] hover:text-white",
                       )}
                       aria-expanded={open}
                       aria-controls={`mega-${key}`}
                       onClick={() => setOpenMenu(open ? null : key)}
                     >
-                      {active && (
-                        <span
-                          aria-hidden
-                          className="h-1.5 w-1.5 rounded-full bg-gold-400"
-                        />
-                      )}
                       {item.label}
                       <ChevronDown
                         className={cn(
@@ -280,15 +271,15 @@ export function Header() {
                     <div
                       id={`mega-${key}`}
                       className={cn(
-                        "absolute top-full left-1/2 z-50 -translate-x-1/2 pt-3 transition duration-150",
+                        "absolute top-full left-1/2 z-50 origin-top -translate-x-1/2 pt-3 transition duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]",
                         open
-                          ? "visible translate-y-0 opacity-100"
-                          : "invisible pointer-events-none -translate-y-1 opacity-0",
+                          ? "visible translate-y-0 scale-100 opacity-100"
+                          : "invisible pointer-events-none -translate-y-1.5 scale-[0.98] opacity-0",
                       )}
                     >
-                      <div className="w-[min(92vw,700px)] rounded-2xl border border-navy-100 bg-white p-5 shadow-soft">
-                        <div className="flex items-center justify-between border-b border-slate-100 pb-3">
-                          <p className="text-[10px] font-extrabold tracking-[0.22em] text-gold-600 uppercase">
+                      <div className="w-[min(92vw,700px)] rounded-[22px] border border-navy-100 bg-white p-5 shadow-soft">
+                        <div className="flex items-center justify-between border-b border-navy-100 pb-3">
+                          <p className="text-[10px] font-extrabold tracking-[0.2em] text-gold-600 uppercase">
                             {menu.title}
                           </p>
                           <Link
@@ -297,7 +288,7 @@ export function Header() {
                             className={cn(
                               "inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-bold transition",
                               pathname === menu.allHref
-                                ? "bg-navy-900 text-white"
+                                ? "bg-navy-950 text-white"
                                 : "text-navy-800 hover:text-gold-600",
                             )}
                             aria-current={
@@ -309,21 +300,16 @@ export function Header() {
                           </Link>
                         </div>
 
-                        <div
-                          className={cn(
-                            "mt-3 grid gap-1",
-                            key === "courses" ? "grid-cols-2" : "grid-cols-2",
-                          )}
-                        >
+                        <div className="mt-3 grid grid-cols-2 gap-1">
                           {menu.links.map((link) => (
                             <Link
                               key={link.href}
                               href={link.href}
                               onClick={() => setOpenMenu(null)}
                               className={cn(
-                                "group flex items-center justify-between gap-2 rounded-lg px-3 py-2 transition",
+                                "group flex items-center justify-between gap-2 rounded-[10px] px-3 py-2 transition",
                                 pathname === link.href
-                                  ? "bg-gold-100 ring-1 ring-gold-300"
+                                  ? "bg-gold-50 ring-1 ring-gold-300"
                                   : "hover:bg-cream",
                               )}
                               aria-current={
@@ -334,14 +320,14 @@ export function Header() {
                                 className={cn(
                                   "text-[13px] leading-snug",
                                   pathname === link.href
-                                    ? "font-bold text-navy-900"
+                                    ? "font-bold text-navy-950"
                                     : "font-semibold text-navy-900 group-hover:text-gold-700",
                                 )}
                               >
                                 {link.label}
                               </span>
                               {link.hint ? (
-                                <span className="shrink-0 rounded-full bg-navy-50 px-2 py-0.5 text-[9px] font-extrabold tracking-wide text-navy-600 uppercase">
+                                <span className="shrink-0 rounded-full bg-cream px-2 py-0.5 text-[9px] font-extrabold tracking-wide text-muted uppercase">
                                   {link.hint}
                                 </span>
                               ) : null}
@@ -350,7 +336,7 @@ export function Header() {
                         </div>
 
                         {key === "locations" ? (
-                          <div className="mt-3 border-t border-slate-100 pt-3">
+                          <div className="mt-3 border-t border-navy-100 pt-3">
                             <p className="text-[10px] font-extrabold tracking-[0.18em] text-muted uppercase">
                               Popular areas
                             </p>
@@ -363,7 +349,7 @@ export function Header() {
                                   className={cn(
                                     "rounded-full px-2.5 py-1 text-[11px] font-semibold transition",
                                     pathname === area.href
-                                      ? "bg-navy-900 text-white"
+                                      ? "bg-navy-950 text-white"
                                       : "bg-cream text-navy-800 hover:bg-gold-100",
                                   )}
                                   aria-current={
@@ -384,31 +370,34 @@ export function Header() {
             </nav>
           </div>
 
-          <div className="hidden items-center gap-2.5 lg:flex">
-            <a
-              href={siteConfig.phoneHref}
-              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-navy-100 text-navy-900 transition hover:border-gold-400 hover:text-gold-700"
-              aria-label={`Call ${siteConfig.phone}`}
-            >
-              <Phone className="h-4 w-4" />
-            </a>
-            <EnquireLink
-              href="/#enquire"
-              className="btn-gold px-5 py-2.5 text-[13px]"
-            >
-              Book Free Demo
-            </EnquireLink>
-          </div>
+          <div className="flex shrink-0 items-center gap-2 lg:gap-2.5">
+            <div className="hidden items-center gap-2 lg:flex">
+              <a
+                href={siteConfig.phoneHref}
+                className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/[0.14] bg-white/[0.04] text-gold-300 transition hover:border-gold-400/70 hover:bg-gold-600 hover:text-white"
+                title={`Call ${siteConfig.phone}`}
+                aria-label={`Call ${siteConfig.phone}`}
+              >
+                <Phone className="h-4 w-4" />
+              </a>
+              <EnquireLink
+                href="/#enquire"
+                className="btn-gold px-4 py-2.5 text-[13px]"
+              >
+                Book Free Demo
+              </EnquireLink>
+            </div>
 
-          <button
-            type="button"
-            onClick={() => setMobileOpen(true)}
-            className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-navy-100 text-navy-900 xl:hidden"
-            aria-label="Open menu"
-            aria-expanded={mobileOpen}
-          >
-            <Menu className="h-5 w-5" />
-          </button>
+            <button
+              type="button"
+              onClick={() => setMobileOpen(true)}
+              className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-[13px] border border-white/[0.12] bg-white/[0.05] text-white transition hover:bg-white/[0.09] lg:h-10 lg:w-10 xl:hidden"
+              aria-label="Open menu"
+              aria-expanded={mobileOpen}
+            >
+              <Menu className="h-5 w-5" />
+            </button>
+          </div>
         </div>
       </header>
 
@@ -418,59 +407,58 @@ export function Header() {
             type="button"
             aria-label="Close menu"
             onClick={() => setMobileOpen(false)}
-            className="absolute inset-0 bg-navy-950/60 backdrop-blur-sm"
+            className="absolute inset-0 bg-black/65 backdrop-blur-sm"
           />
           <div
             role="dialog"
             aria-modal="true"
             aria-label="Site menu"
-            className="absolute top-0 right-0 flex h-full w-[88%] max-w-sm flex-col bg-white shadow-2xl"
+            className="absolute top-0 right-0 flex h-full w-[88%] max-w-sm flex-col bg-navy-900 text-white shadow-2xl"
           >
-            <div className="flex items-center justify-between border-b border-slate-100 px-5 py-4">
+            <div className="flex items-center justify-between border-b border-white/10 px-5 py-4">
               <Link
                 href="/"
                 className="flex items-center gap-2.5"
                 onClick={() => setMobileOpen(false)}
               >
-                <span className="relative flex h-10 w-10 overflow-hidden rounded-lg ring-1 ring-navy-900/10">
-                  <Image
-                    src="/rbm-mark.png"
-                    alt=""
-                    fill
-                    sizes="40px"
-                    className="object-cover"
-                  />
-                </span>
-                <span className="font-display text-xl font-semibold text-navy-900">
+                <Image
+                  src="/rbm-mark.svg"
+                  alt=""
+                  width={40}
+                  height={40}
+                  sizes="40px"
+                  className="h-10 w-10 shrink-0 object-contain"
+                />
+                <span className="text-[1.2rem] font-extrabold tracking-[-0.035em] text-white">
                   RBM{" "}
-                  <span className="text-gold-600">
+                  <span className="bg-gradient-to-r from-gold-300 via-gold-400 to-gold-500 bg-clip-text text-transparent">
                     Tuition
-                    <sup className="ml-0.5 align-super text-[0.45em] font-semibold">
-                      ™
-                    </sup>
                   </span>
+                  <sup className="ml-0.5 align-super text-[0.42em] font-extrabold tracking-normal text-gold-300/85">
+                    ™
+                  </sup>
                 </span>
               </Link>
               <button
                 type="button"
                 onClick={() => setMobileOpen(false)}
-                className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-navy-100 text-navy-900"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-[13px] border border-white/10 bg-white/[0.05] text-white"
                 aria-label="Close menu"
               >
                 <X className="h-5 w-5" />
               </button>
             </div>
 
-            <div className="flex-1 overflow-y-auto px-5 py-3">
+            <div className="flex-1 overflow-y-auto px-4 py-3">
               <nav aria-label="Mobile primary">
                 <Link
                   href="/"
                   onClick={() => setMobileOpen(false)}
                   className={cn(
-                    "block border-b border-slate-100 py-3 text-sm font-bold",
+                    "block rounded-[14px] px-3 py-3 text-[15px] font-bold transition",
                     pathname === "/"
-                      ? "bg-navy-900 text-white"
-                      : "text-navy-900",
+                      ? "bg-gold-600 text-white"
+                      : "text-white hover:bg-white/[0.06]",
                   )}
                   aria-current={pathname === "/" ? "page" : undefined}
                 >
@@ -487,7 +475,7 @@ export function Header() {
                     <details
                       key={key}
                       open={parentActive}
-                      className="group border-b border-slate-100"
+                      className="group border-b border-white/[0.06]"
                     >
                       <summary
                         aria-current={
@@ -498,21 +486,21 @@ export function Header() {
                               : undefined
                         }
                         className={cn(
-                          "flex cursor-pointer list-none items-center justify-between border-l-4 py-3 pr-3 pl-2.5 text-sm font-bold [&::-webkit-details-marker]:hidden",
+                          "flex cursor-pointer list-none items-center justify-between rounded-[14px] px-3 py-3 text-[15px] font-bold [&::-webkit-details-marker]:hidden",
                           parentActive
-                            ? "border-gold-500 bg-gold-100 text-navy-900"
-                            : "border-transparent text-navy-900",
+                            ? "bg-white/[0.06] text-white"
+                            : "text-white hover:bg-white/[0.04]",
                         )}
                       >
                         {menu.title}
                         <ChevronDown
                           className={cn(
                             "h-4 w-4 transition group-open:rotate-180",
-                            parentActive ? "text-gold-700" : "text-muted",
+                            parentActive ? "text-gold-400" : "text-[#8b95a5]",
                           )}
                         />
                       </summary>
-                      <div className="grid grid-cols-2 gap-1 pb-3">
+                      <div className="grid grid-cols-2 gap-1 px-1 pb-3">
                         {menu.links.map((link) => {
                           const selected = isCurrent(link.href);
                           return (
@@ -521,10 +509,10 @@ export function Header() {
                               href={link.href}
                               onClick={() => setMobileOpen(false)}
                               className={cn(
-                                "rounded-lg px-2.5 py-2 text-[12px] leading-snug transition",
+                                "rounded-[10px] px-2.5 py-2 text-[12px] leading-snug transition",
                                 selected
-                                  ? "bg-navy-900 font-bold text-white"
-                                  : "bg-cream/70 font-semibold text-navy-900 hover:bg-gold-100",
+                                  ? "bg-gold-600 font-bold text-white"
+                                  : "bg-white/[0.05] font-semibold text-[#dbe2ec] hover:bg-white/[0.1]",
                               )}
                               aria-current={selected ? "page" : undefined}
                             >
@@ -537,10 +525,10 @@ export function Header() {
                         href={menu.allHref}
                         onClick={() => setMobileOpen(false)}
                         className={cn(
-                          "mb-3 inline-flex items-center gap-1 text-[12px] font-bold",
+                          "mb-3 ml-1 inline-flex items-center gap-1 text-[12px] font-bold",
                           parentCurrent
-                            ? "rounded-full bg-navy-900 px-2.5 py-1 text-white"
-                            : "text-gold-700",
+                            ? "rounded-full bg-gold-600 px-2.5 py-1 text-white"
+                            : "text-gold-400",
                         )}
                         aria-current={parentCurrent ? "page" : undefined}
                       >
@@ -565,12 +553,12 @@ export function Header() {
                       href={item.href}
                       onClick={() => setMobileOpen(false)}
                       className={cn(
-                        "block border-b border-l-4 border-slate-100 py-3 pr-3 pl-2.5 text-sm font-bold",
+                        "block rounded-[14px] px-3 py-3 text-[15px] font-bold transition",
                         current
-                          ? "border-navy-900 bg-navy-900 text-white"
+                          ? "bg-gold-600 text-white"
                           : active
-                            ? "border-gold-500 bg-gold-50 text-gold-700"
-                            : "border-transparent text-navy-900",
+                            ? "bg-white/[0.06] text-gold-300"
+                            : "text-white hover:bg-white/[0.06]",
                       )}
                       aria-current={
                         current ? "page" : active ? "location" : undefined
@@ -583,7 +571,7 @@ export function Header() {
               </nav>
             </div>
 
-            <div className="space-y-2 border-t border-slate-100 px-5 py-4">
+            <div className="space-y-2 border-t border-white/10 px-5 py-4">
               <EnquireLink
                 href="/#enquire"
                 onNavigate={() => setMobileOpen(false)}
@@ -592,7 +580,7 @@ export function Header() {
                 Book Free Demo
               </EnquireLink>
               <div className="grid grid-cols-2 gap-2">
-                <a href={siteConfig.phoneHref} className="btn-navy">
+                <a href={siteConfig.phoneHref} className="btn-ghost-light">
                   <Phone className="h-4 w-4" />
                   Call
                 </a>
@@ -600,13 +588,13 @@ export function Header() {
                   href={siteConfig.whatsapp}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn-outline"
+                  className="btn-ghost-light"
                 >
                   <MessageCircle className="h-4 w-4" />
                   WhatsApp
                 </a>
               </div>
-              <p className="pt-1 text-center text-[11px] font-semibold text-muted">
+              <p className="pt-1 text-center text-[11px] font-semibold text-[#909bab]">
                 {siteConfig.hours}
               </p>
             </div>

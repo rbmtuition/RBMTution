@@ -6,8 +6,8 @@ import { EnquiryForm } from "@/components/forms/EnquiryForm";
 import { FinalCta } from "@/components/home/FinalCta";
 import { DetailShell } from "@/components/page/DetailShell";
 import { PageHero } from "@/components/page/PageHero";
-import { QuickFactsCard } from "@/components/page/QuickFactsCard";
-import { SidebarNavCard } from "@/components/page/SidebarNavCard";
+/* import { QuickFactsCard } from "@/components/page/QuickFactsCard"; */
+/* import { SidebarNavCard } from "@/components/page/SidebarNavCard"; */
 import { FaqList } from "@/components/ui/FaqList";
 import { EnquireLink } from "@/components/ui/EnquireLink";
 import { courses } from "@/data/courses";
@@ -134,7 +134,7 @@ export default async function CityPage({ params }: Props) {
       <DetailShell
         sidebar={
           <>
-            <SidebarNavCard
+            {/* <SidebarNavCard
               title="Explore cities"
               parent={{ label: "locations", href: "/locations" }}
               items={cities.map((item) => ({
@@ -157,7 +157,7 @@ export default async function CityPage({ params }: Props) {
                 { label: "Boards", value: "CBSE · ICSE · IB" },
                 { label: "Demo class", value: "Free" },
               ]}
-            />
+            /> */}
             <EnquiryForm
               variant="compact"
               source={`Location — ${city.name}`}

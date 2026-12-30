@@ -1,4 +1,12 @@
-import { SectionHeading } from "@/components/ui/SectionHeading";
+import type { CSSProperties } from "react";
+import {
+  BadgeCheck,
+  CalendarCheck,
+  LineChart,
+  Repeat2,
+  ShieldCheck,
+  Sparkles,
+} from "lucide-react";
 
 const steps = [
   {
@@ -23,39 +31,93 @@ const steps = [
   },
 ];
 
+const reasons = [
+  {
+    icon: ShieldCheck,
+    title: "Screened, verified tutors",
+    description:
+      "Qualification checks, subject demos and ID verification before a tutor is recommended.",
+  },
+  {
+    icon: CalendarCheck,
+    title: "Flexible scheduling",
+    description:
+      "Morning, after-school or weekend slots — at home or online, around your routine.",
+  },
+  {
+    icon: LineChart,
+    title: "Progress you can see",
+    description:
+      "Chapter tests, sample papers and regular feedback so you know tuition is working.",
+  },
+  {
+    icon: Repeat2,
+    title: "Free tutor replacement",
+    description:
+      "If the teaching style is not the right fit, we arrange another tutor at no extra cost.",
+  },
+];
+
 export function ProcessSection() {
   return (
-    <section className="section-pad">
-      <div className="container-site">
-        <SectionHeading
-          align="center"
-          eyebrow="How it works"
-          title="From enquiry to first class in 24–48 hours"
-          description="A simple, human process — no endless forms and no payment before you meet the tutor."
-        />
+    <section id="process" className="match section-lean">
+      <div className="container-site relative">
+        <div className="lean-head" data-reveal>
+          <div>
+            <p className="eyebrow">
+              <Sparkles className="ico" />
+              How it works
+            </p>
+            <h2>From enquiry to first class in 24–48 hours</h2>
+          </div>
+          <p className="lean-lede">
+            A simple, human process — no endless forms and no payment before you
+            meet the tutor.
+          </p>
+        </div>
 
-        <ol className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <ol className="lean-steps">
           {steps.map((step, index) => (
             <li
               key={step.title}
-              className="relative rounded-2xl border border-navy-100 bg-white p-6"
+              data-reveal="scale"
+              style={{ "--reveal-delay": `${index * 60}ms` } as CSSProperties}
+              className="h-full"
             >
-              <span className="flex h-10 w-10 items-center justify-center rounded-full bg-navy-900 font-display text-lg font-semibold text-gold-400">
-                {index + 1}
-              </span>
-              <h3 className="mt-5 text-lg font-semibold">{step.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted">
-                {step.description}
-              </p>
-              {index < steps.length - 1 ? (
-                <span
-                  aria-hidden="true"
-                  className="absolute top-11 -right-3 hidden h-px w-6 bg-gold-300 lg:block"
-                />
-              ) : null}
+              <div className="lean-step">
+                <span className="num">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <h3>{step.title}</h3>
+                <p>{step.description}</p>
+              </div>
             </li>
           ))}
         </ol>
+
+        <div className="lean-why">
+          <p className="eyebrow" data-reveal="fade">
+            <BadgeCheck className="ico" />
+            Why RBM Tuition
+          </p>
+          <ul className="lean-reasons">
+            {reasons.map(({ icon: Icon, title, description }, index) => (
+              <li
+                key={title}
+                data-reveal="fade"
+                style={{ "--reveal-delay": `${index * 60}ms` } as CSSProperties}
+              >
+                <span className="r-ico">
+                  <Icon />
+                </span>
+                <div>
+                  <h3>{title}</h3>
+                  <p>{description}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </section>
   );

@@ -1,13 +1,25 @@
+import type { CSSProperties } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
-import Image from "next/image";
 import { notFound } from "next/navigation";
-import { CheckCircle2, Phone } from "lucide-react";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  BookOpen,
+  CheckCircle2,
+  Phone,
+} from "lucide-react";
 import { BlogCard } from "@/components/cards/BlogCard";
 import { FinalCta } from "@/components/home/FinalCta";
 import { PageHero } from "@/components/page/PageHero";
 import { EnquireLink } from "@/components/ui/EnquireLink";
-import { blogPosts, getBlogImage, getPost } from "@/data/blog";
+import { SectionHeading } from "@/components/ui/SectionHeading";
+import {
+  blogPosts,
+  getBlogImage,
+  getPost,
+  getRelatedPosts,
+} from "@/data/blog";
 import { blogContent } from "@/data/blogContent";
 import { siteConfig } from "@/data/site";
 import {
@@ -19,6 +31,13 @@ import {
 type Props = { params: Promise<{ slug: string }> };
 
 export const dynamicParams = false;
+
+function sectionId(heading: string) {
+  return `section-${heading
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/(^-|-$)/g, "")}`;
+}
 
 export function generateStaticParams() {
   return blogPosts.map((post) => ({ slug: post.slug }));
@@ -34,7 +53,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: post.title,
     description: post.excerpt,
     path,
-    keywords: [post.category.toLowerCase(), "home tuition Delhi NCR"],
+    keywords: [post.category.toLowerCase(), ...post.tags, "home tuition Delhi NCR"],
   });
 
   return {
@@ -69,9 +88,11 @@ export default async function BlogPostPage({ params }: Props) {
 
   const path = `/blog/${post.slug}`;
   const image = getBlogImage(post.slug);
-  const related = blogPosts
-    .filter((item) => item.slug !== post.slug)
-    .slice(0, 2);
+  const related = getRelatedPosts(post, 3);
+  const sections = article.sections.map((section) => ({
+    ...section,
+    id: sectionId(section.heading),
+  }));
 
   const articleSchema = {
     "@context": "https://schema.org",
@@ -87,6 +108,7 @@ export default async function BlogPostPage({ params }: Props) {
     dateModified: post.date,
     articleSection: post.category,
     inLanguage: "en-IN",
+    keywords: post.tags.join(", "),
     author: {
       "@type": "Organization",
       name: siteConfig.name,
@@ -118,6 +140,7 @@ export default async function BlogPostPage({ params }: Props) {
         description={post.excerpt}
         meta={`${post.displayDate} · ${post.readingTime} · By RBM Tuition`}
         showCta={false}
+        image={{ src: image.src, alt: image.alt }}
         breadcrumbs={[
           { label: "Home", href: "/" },
           { label: "Blog", href: "/blog" },
@@ -126,135 +149,195 @@ export default async function BlogPostPage({ params }: Props) {
       />
 
       <section className="section-pad">
-        <div className="container-site max-w-3xl">
-          <div className="relative aspect-[3/2] overflow-hidden rounded-2xl border border-navy-100">
-            <Image
-              src={image.src}
-              alt={image.alt}
-              fill
-              quality={55}
-              sizes="(min-width: 768px) 768px, 100vw"
-              className="object-cover"
-            />
-          </div>
+        <div className="container-site">
+          <div className="blog-article-layout">
+            <article className="blog-article">
+              <details className="blog-toc-mobile">
+                <summary>
+                  <BookOpen className="ico" aria-hidden="true" />
+                  In this article
+                </summary>
+                <nav aria-label="Article sections">
+                  <ol>
+                    {sections.map((section) => (
+                      <li key={section.id}>
+                        <a href={`#${section.id}`}>{section.heading}</a>
+                      </li>
+                    ))}
+                  </ol>
+                </nav>
+              </details>
 
-          <article className="mt-8">
-            <div className="space-y-5 text-[15px] leading-relaxed text-navy-700 sm:text-base">
-              {article.intro.map((paragraph) => (
-                <p key={paragraph.slice(0, 32)}>{paragraph}</p>
-              ))}
-            </div>
-
-            {article.sections.map((section) => (
-              <section key={section.heading} className="mt-10">
-                <h2 className="font-display text-xl font-semibold text-navy-900 sm:text-2xl">
-                  {section.heading}
-                </h2>
-                {section.paragraphs.map((paragraph) => (
-                  <p
-                    key={paragraph.slice(0, 32)}
-                    className="mt-3 text-sm leading-relaxed text-muted sm:text-[15px]"
-                  >
+              <div className="blog-article-body">
+                {article.intro.map((paragraph) => (
+                  <p key={paragraph.slice(0, 32)} className="blog-lead">
                     {paragraph}
                   </p>
                 ))}
-                {section.bullets ? (
-                  <ul className="mt-4 space-y-2.5">
-                    {section.bullets.map((bullet) => (
-                      <li
-                        key={bullet}
-                        className="flex items-start gap-2.5 text-sm leading-relaxed text-muted"
-                      >
-                        <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-gold-600" />
-                        {bullet}
+
+                <div className="blog-takeaways">
+                  <p className="blog-takeaways-title">Key takeaways</p>
+                  <ul>
+                    {article.takeaways.map((item) => (
+                      <li key={item}>
+                        <CheckCircle2
+                          className="ico"
+                          aria-hidden="true"
+                        />
+                        {item}
                       </li>
                     ))}
                   </ul>
-                ) : null}
-              </section>
-            ))}
+                </div>
 
-            <div className="mt-12 rounded-2xl border border-navy-100 bg-cream p-6 sm:p-7">
-              <p className="text-[10px] font-extrabold tracking-[0.18em] text-gold-700 uppercase">
-                Key takeaways
-              </p>
-              <ul className="mt-4 space-y-2.5">
-                {article.takeaways.map((item) => (
-                  <li
-                    key={item}
-                    className="flex items-start gap-2.5 text-sm leading-relaxed text-navy-800"
+                {sections.map((section) => (
+                  <section
+                    key={section.id}
+                    id={section.id}
+                    className="blog-section scroll-mt-24"
                   >
-                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-gold-600" />
-                    {item}
-                  </li>
+                    <h2>{section.heading}</h2>
+                    {section.paragraphs.map((paragraph) => (
+                      <p key={paragraph.slice(0, 32)}>{paragraph}</p>
+                    ))}
+                    {section.bullets ? (
+                      <ul className="blog-bullets">
+                        {section.bullets.map((bullet) => (
+                          <li key={bullet}>
+                            <CheckCircle2
+                              className="ico"
+                              aria-hidden="true"
+                            />
+                            {bullet}
+                          </li>
+                        ))}
+                      </ul>
+                    ) : null}
+                  </section>
                 ))}
-              </ul>
-            </div>
-
-            <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-navy-100 pt-6">
-              <div>
-                <p className="text-sm font-bold text-navy-900">
-                  Written by the RBM Tuition team
-                </p>
-                <p className="mt-1 text-xs text-muted">
-                  Based on questions families ask us across Delhi NCR.
-                </p>
               </div>
-              <Link
-                href="/blog"
-                className="text-xs font-bold text-navy-900 hover:text-gold-700"
-              >
-                Back to all articles
-              </Link>
-            </div>
 
-            <div className="mt-10 rounded-2xl bg-navy-950 p-6 text-white sm:p-8">
-              <p className="text-[10px] font-extrabold tracking-[0.2em] text-gold-400 uppercase">
-                Next step
-              </p>
-              <h2 className="mt-2 text-2xl font-semibold text-white">
-                Want help applying this to your child?
-              </h2>
-              <p className="mt-2 max-w-xl text-sm leading-relaxed text-navy-200">
-                Share the class, subject and locality. We will suggest a tutor
-                and arrange a free demo class at home or online.
-              </p>
-              <div className="mt-5 flex flex-wrap gap-2.5">
+              <div className="blog-author-row">
+                <div>
+                  <p>Written by the RBM Tuition team</p>
+                  <p>
+                    Based on questions families ask us across Delhi NCR.
+                  </p>
+                </div>
+                <Link href="/blog" className="blog-text-link">
+                  Back to all articles
+                </Link>
+              </div>
+
+              <div
+                className="catalog-help blog-next-step"
+                data-reveal="fade"
+              >
+                <div className="catalog-help-copy">
+                  <span className="catalog-help-ico" aria-hidden="true">
+                    <Phone className="ico" />
+                  </span>
+                  <div>
+                    <h3>Want help applying this to your child?</h3>
+                    <p>
+                      Share the class, subject and locality. We will suggest a
+                      tutor and arrange a free demo class at home or online.
+                    </p>
+                  </div>
+                </div>
+                <div className="catalog-help-actions">
+                  <EnquireLink href="/#enquire" className="btn-gold">
+                    Book a free demo
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  </EnquireLink>
+                  <a
+                    href={siteConfig.phoneHref}
+                    className="btn-ghost-light"
+                  >
+                    <Phone className="h-4 w-4" aria-hidden="true" />
+                    {siteConfig.phone}
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <aside className="blog-article-aside" aria-label="Article sidebar">
+              <nav className="blog-toc" aria-label="Article sections">
+                <p className="blog-toc-title">
+                  <BookOpen className="ico" aria-hidden="true" />
+                  In this article
+                </p>
+                <ol>
+                  {sections.map((section) => (
+                    <li key={section.id}>
+                      <a href={`#${section.id}`}>{section.heading}</a>
+                    </li>
+                  ))}
+                </ol>
+              </nav>
+
+              <div className="blog-side-cta">
+                <p className="blog-side-cta-kicker">Free demo class</p>
+                <p className="blog-side-cta-title">
+                  Want a tutor who fits your child?
+                </p>
+                <p className="blog-side-cta-copy">
+                  Share the class, subject and locality — we will match a
+                  verified tutor.
+                </p>
                 <EnquireLink
                   href="/#enquire"
-                  className="btn-gold px-5 py-2.5 text-[13px]"
+                  className="btn-gold blog-side-cta-btn"
                 >
                   Book a free demo
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </EnquireLink>
                 <a
                   href={siteConfig.phoneHref}
-                  className="btn-ghost-light px-5 py-2.5 text-[13px]"
+                  className="blog-side-cta-phone"
                 >
-                  <Phone className="h-4 w-4" />
+                  <Phone className="h-4 w-4" aria-hidden="true" />
                   {siteConfig.phone}
                 </a>
               </div>
-            </div>
-          </article>
+            </aside>
+          </div>
         </div>
       </section>
 
-      <section className="section-pad bg-cream pt-0">
+      <section className="section-pad tone-cream">
         <div className="container-site">
-          <div className="flex items-end justify-between gap-4">
-            <h2 className="text-2xl font-semibold sm:text-[1.7rem]">
-              Keep reading
-            </h2>
-            <Link
-              href="/blog"
-              className="text-xs font-bold text-navy-900 hover:text-gold-700"
-            >
+          <div className="sec-head" data-reveal>
+            <div className="sec-head-copy">
+              <p className="eyebrow">
+                <BookOpen className="ico" />
+                Keep reading
+              </p>
+              <SectionHeading
+                reveal={false}
+                className="mt-0"
+                title="More guides for parents"
+                description="Practical next reads based on the questions families ask us."
+              />
+            </div>
+            <Link href="/blog" className="view-link">
               All articles
+              <ArrowUpRight className="ico" aria-hidden="true" />
             </Link>
           </div>
-          <div className="mt-5 grid gap-4 md:grid-cols-2">
-            {related.map((item) => (
-              <BlogCard key={item.slug} post={item} />
+
+          <div className="blog-grid">
+            {related.map((item, index) => (
+              <div
+                key={item.slug}
+                data-reveal="scale"
+                style={
+                  { "--reveal-delay": `${index * 70}ms` } as CSSProperties
+                }
+                className="h-full"
+              >
+                <BlogCard post={item} />
+              </div>
             ))}
           </div>
         </div>
