@@ -6,6 +6,7 @@ import {
   Users,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
+import { FormatScenes } from "@/components/illustrations/FormatScenes";
 
 type FormatRow = {
   icon: LucideIcon;
@@ -62,6 +63,8 @@ export function FormatComparison() {
           learns best.
         </p>
       </div>
+
+      <FormatScenes />
 
       <div className="format-table-wrap">
         <table className="format-table">

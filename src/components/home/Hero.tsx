@@ -1,5 +1,6 @@
 import { ArrowRight, CheckCircle2, GraduationCap, Phone } from "lucide-react";
 import { EnquiryForm } from "@/components/forms/EnquiryForm";
+import { HeroStudyScene } from "@/components/illustrations/HeroStudyScene";
 import { EnquireLink } from "@/components/ui/EnquireLink";
 import { siteConfig } from "@/data/site";
 
@@ -71,6 +72,10 @@ export function Hero() {
               </li>
             ))}
           </ul>
+
+          <div className="animate-fade-up mt-8 hidden max-w-[540px] lg:block [animation-delay:470ms]">
+            <HeroStudyScene className="h-auto w-full" />
+          </div>
         </div>
 
         <div

@@ -1,4 +1,5 @@
 import { MapPin } from "lucide-react";
+import { NcrCoverageMap } from "@/components/illustrations/NcrCoverageMap";
 
 const steps = [
   {
@@ -28,6 +29,9 @@ export function LocalityMatch() {
           We confirm nearby tutor availability first, then arrange a demo at
           home or online.
         </p>
+        <div className="loc-match-map">
+          <NcrCoverageMap className="loc-map-svg" />
+        </div>
       </div>
       <ol className="loc-match-steps">
         {steps.map((step, index) => (

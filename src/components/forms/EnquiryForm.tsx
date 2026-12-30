@@ -34,6 +34,8 @@ import { cn } from "@/lib/utils";
 import { ConsentCheckbox } from "@/components/forms/ConsentCheckbox";
 import { RequiredMark } from "@/components/forms/RequiredMark";
 import { SearchableSelect } from "@/components/forms/SearchableSelect";
+import { PaperPlaneSuccess } from "@/components/illustrations/PaperPlaneSuccess";
+import { StudyBuddyMascot } from "@/components/illustrations/StudyBuddyMascot";
 
 type FormState = {
   name: string;
@@ -138,6 +140,8 @@ export function EnquiryForm({
   source = "Home",
   className,
   headerPhoto,
+  headerOwl = false,
+  successArt = "mascot",
   eyebrow = "Free demo class",
   title = "Find the right tutor for your child",
   description = "Tell us what you need. We are available 24 hours a day, 7 days a week and usually call back within 30 minutes.",
@@ -146,6 +150,8 @@ export function EnquiryForm({
   source?: string;
   className?: string;
   headerPhoto?: { src: string; alt: string };
+  headerOwl?: boolean;
+  successArt?: "mascot" | "plane";
   eyebrow?: string;
   title?: string;
   description?: string;
@@ -272,10 +278,20 @@ export function EnquiryForm({
           className,
         )}
       >
-        <span className="flex h-12 w-12 items-center justify-center rounded-full bg-green-100 text-green-700">
-          <CheckCircle2 className="h-6 w-6" />
-        </span>
-        <h3 className="mt-5 text-2xl font-extrabold tracking-[-0.03em]">
+        <div className="flex items-start justify-between gap-3">
+          <span className="flex h-12 w-12 items-center justify-center rounded-full bg-green-100 text-green-700">
+            <CheckCircle2 className="h-6 w-6" />
+          </span>
+          {successArt === "plane" ? (
+            <PaperPlaneSuccess className="plane-success-art -mr-3 -mt-4 h-[104px] w-[190px] shrink-0 sm:-mr-4 sm:h-[118px] sm:w-[214px]" />
+          ) : (
+            <StudyBuddyMascot
+              pose="celebrate"
+              className="-mr-1 -mt-4 h-24 w-24 shrink-0 sm:h-28 sm:w-28"
+            />
+          )}
+        </div>
+        <h3 className="mt-3 text-2xl font-extrabold tracking-[-0.03em]">
           {submittedName ? `Thank you, ${submittedName}.` : "Thank you."}
         </h3>
         <p className="mt-2 text-sm leading-relaxed text-muted">
@@ -367,15 +383,25 @@ export function EnquiryForm({
       ) : null}
 
       <div className={headerPhoto ? "px-2.5 pb-2 pt-5 sm:px-4 sm:pb-3" : undefined}>
-      <p className="text-[11px] font-extrabold tracking-[0.18em] text-gold-600 uppercase">
-        {eyebrow}
-      </p>
-      <h3 className="mt-2 text-2xl leading-tight font-extrabold tracking-[-0.03em] sm:text-[1.55rem]">
-        {title}
-      </h3>
-      <p className="mt-1.5 text-[13px] leading-relaxed text-muted">
-        {description}
-      </p>
+      <div className={cn(headerOwl && "flex items-start justify-between gap-2")}>
+        <div className={cn(headerOwl && "min-w-0")}>
+          <p className="text-[11px] font-extrabold tracking-[0.18em] text-gold-600 uppercase">
+            {eyebrow}
+          </p>
+          <h3 className="mt-2 text-2xl leading-tight font-extrabold tracking-[-0.03em] sm:text-[1.55rem]">
+            {title}
+          </h3>
+          <p className="mt-1.5 text-[13px] leading-relaxed text-muted">
+            {description}
+          </p>
+        </div>
+        {headerOwl ? (
+          <StudyBuddyMascot
+            pose="wave"
+            className="listing-form-owl -mr-2 -mt-3 h-[70px] w-[70px] shrink-0 sm:-mr-3 sm:-mt-4 sm:h-24 sm:w-24"
+          />
+        ) : null}
+      </div>
 
       <form
         onSubmit={handleSubmit}

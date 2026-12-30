@@ -7,6 +7,7 @@ import {
   ShieldCheck,
   Sparkles,
 } from "lucide-react";
+import { StepArt } from "@/components/illustrations/StepArt";
 
 const steps = [
   {
@@ -85,9 +86,15 @@ export function ProcessSection() {
               className="h-full"
             >
               <div className="lean-step">
-                <span className="num">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
+                <div className="lean-step-head">
+                  <span className="num">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <StepArt
+                    step={(index + 1) as 1 | 2 | 3 | 4}
+                    className="step-art"
+                  />
+                </div>
                 <h3>{step.title}</h3>
                 <p>{step.description}</p>
               </div>

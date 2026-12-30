@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, BookOpen, Home, MapPin, Phone } from "lucide-react";
+import { StudyBuddyMascot } from "@/components/illustrations/StudyBuddyMascot";
 
 export const metadata: Metadata = {
   title: "Page not found",
@@ -41,7 +42,11 @@ export default function NotFound() {
         aria-hidden="true"
         className="pointer-events-none absolute -top-24 right-0 h-72 w-72 rounded-full border border-gold-400/15"
       />
-      <div className="container-site relative py-16 text-center sm:py-20">
+      <div className="container-site relative py-14 text-center sm:py-16">
+        <StudyBuddyMascot
+          pose="search"
+          className="mx-auto mb-1 h-28 w-28 sm:h-36 sm:w-36"
+        />
         <p className="text-[11px] font-extrabold tracking-[0.24em] text-gold-400 uppercase">
           404
         </p>

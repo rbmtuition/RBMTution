@@ -61,6 +61,8 @@ export function ListingDemoForm({
             <EnquiryForm
               variant="compact"
               source={source}
+              headerOwl
+              successArt="plane"
               eyebrow="Request a free demo"
               title="Tell us what your child needs"
               description="Share a few details and our team will call you back within 30 minutes to arrange a free demo at home or online."
